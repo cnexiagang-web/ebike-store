@@ -3,7 +3,7 @@ export const STORE_CONFIG = {
   legalBusinessName: "E-Bike",
   domain: "electric-e-bike.co",
   siteUrl: (
-    process.env.NEXT_PUBLIC_SITE_URL || "https://electric-e-bike.co"
+    process.env.NEXT_PUBLIC_SITE_URL || "https://www.electric-e-bike.co"
   ).replace(/\/+$/, ""),
   supportEmail: "support@electric-e-bike.co",
   businessAddress: {
@@ -49,7 +49,8 @@ export const STORE_CONFIG = {
     refundMethod: "Bankoverføring til oppgitt kontonummer",
   },
   googleSiteVerification:
-    process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "",
+    process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
+    "Z8JNFqBpUBvcomP94WjZJYNJr13Y2k4p2DvQhiycBxY",
 } as const;
 
 export function formatPrice(amount: number): string {
