@@ -8,6 +8,7 @@ import {
   ProductAddToCart,
   ProductGallery,
 } from "@/components/ProductPurchaseBox";
+import { ProductCard } from "@/components/ProductCard";
 
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
@@ -307,6 +308,33 @@ export default async function ProductPage({ params }: ProductPageProps) {
           </div>
         </div>
       </div>
+
+      {/* Related Models */}
+      <section className="mt-16 border-t border-slate-200 pt-12">
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <h2 className="text-xl font-bold text-slate-900">
+              Andre el-sykler du kanskje liker
+            </h2>
+            <p className="mt-1 text-sm text-slate-600">
+              Samme trygge vilkår: gratis frakt i Norge og 0 kr oppkravsgebyr.
+            </p>
+          </div>
+          <Link
+            href="/shop"
+            className="text-sm font-semibold text-emerald-700 hover:underline"
+          >
+            Se alle modeller
+          </Link>
+        </div>
+        <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {PRODUCTS.filter((p) => p.id !== product.id)
+            .slice(0, 3)
+            .map((related) => (
+              <ProductCard key={related.id} product={related} />
+            ))}
+        </div>
+      </section>
     </div>
   );
 }
