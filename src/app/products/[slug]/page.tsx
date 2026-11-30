@@ -54,6 +54,15 @@ export default async function ProductPage({ params }: ProductPageProps) {
       .map((img) => `${STORE_CONFIG.siteUrl}${img}`),
   ];
 
+  // Prioritize same-category bikes for related models
+  const sameCategory = PRODUCTS.filter(
+    (p) => p.id !== product.id && p.category === product.category
+  );
+  const otherCategory = PRODUCTS.filter(
+    (p) => p.id !== product.id && p.category !== product.category
+  );
+  const relatedProducts = [...sameCategory, ...otherCategory].slice(0, 3);
+
   // Server-rendered Product JSON-LD matching store.ts & products.ts (GMC compliant)
   const productJsonLd = {
     "@context": "https://schema.org",
@@ -324,15 +333,13 @@ export default async function ProductPage({ params }: ProductPageProps) {
             href="/shop"
             className="text-sm font-semibold text-emerald-700 hover:underline"
           >
-            Se alle modeller
+            Se alle {PRODUCTS.length} modeller
           </Link>
         </div>
         <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {PRODUCTS.filter((p) => p.id !== product.id)
-            .slice(0, 3)
-            .map((related) => (
-              <ProductCard key={related.id} product={related} />
-            ))}
+          {relatedProducts.map((related) => (
+            <ProductCard key={related.id} product={related} />
+          ))}
         </div>
       </section>
     </div>
