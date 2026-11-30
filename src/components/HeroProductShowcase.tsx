@@ -1,0 +1,190 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import {
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Pause,
+  Play,
+} from "lucide-react";
+import { CATEGORY_LABELS, Product } from "@/data/products";
+import { formatPrice } from "@/config/store";
+
+interface HeroProductShowcaseProps {
+  products: Product[];
+  minPrice: number;
+  intervalMs?: number;
+}
+
+export function HeroProductShowcase({
+  products,
+  minPrice,
+  intervalMs = 3400,
+}: HeroProductShowcaseProps) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  const count = products.length;
+  const activeProduct = products[activeIndex] ?? products[0];
+
+  useEffect(() => {
+    if (isPaused || count <= 1) return;
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % count);
+    }, intervalMs);
+    return () => window.clearInterval(timer);
+  }, [isPaused, count, intervalMs]);
+
+  if (!activeProduct) return null;
+
+  const handlePrev = () => {
+    setActiveIndex((prev) => (prev - 1 + count) % count);
+  };
+
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev + 1) % count);
+  };
+
+  return (
+    <div
+      className="overflow-hidden rounded-3xl border border-white/10 bg-slate-900/85 p-3.5 shadow-2xl backdrop-blur"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+    >
+      {/* Top status bar: live product counter & controls */}
+      <div className="mb-2.5 flex items-center justify-between gap-2 px-1">
+        <div className="flex items-center gap-2">
+          <span className="inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+          <span className="text-xs font-medium text-slate-300">
+            Modell {activeIndex + 1} av {count} ·{" "}
+            <span className="text-emerald-300">
+              {CATEGORY_LABELS[activeProduct.category]}
+            </span>
+          </span>
+        </div>
+
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={() => setIsPaused((prev) => !prev)}
+            className="rounded-lg border border-white/10 bg-white/5 p-1.5 text-slate-300 transition-colors hover:bg-white/15 hover:text-white"
+            aria-label={isPaused ? "Start automatisk visning" : "Pause visning"}
+            title={isPaused ? "Start automatisk visning" : "Pause visning"}
+          >
+            {isPaused ? (
+              <Play className="h-3.5 w-3.5" />
+            ) : (
+              <Pause className="h-3.5 w-3.5" />
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={handlePrev}
+            className="rounded-lg border border-white/10 bg-white/5 p-1.5 text-slate-300 transition-colors hover:bg-white/15 hover:text-white"
+            aria-label="Forrige el-sykkel"
+          >
+            <ChevronLeft className="h-3.5 w-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={handleNext}
+            className="rounded-lg border border-white/10 bg-white/5 p-1.5 text-slate-300 transition-colors hover:bg-white/15 hover:text-white"
+            aria-label="Neste el-sykkel"
+          >
+            <ChevronRight className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      </div>
+
+      {/* Animated Product Showcase Card */}
+      <div key={activeProduct.id} className="animate-hero-showcase">
+        <Link
+          href={`/products/${activeProduct.slug}`}
+          className="group block overflow-hidden rounded-2xl bg-white"
+        >
+          <img
+            src={activeProduct.images.primary}
+            alt={activeProduct.title}
+            className="aspect-[3/2] w-full object-contain p-2 transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+        </Link>
+
+        <div className="mt-3 flex items-center justify-between gap-3 px-1">
+          <div className="min-w-0">
+            <Link
+              href={`/products/${activeProduct.slug}`}
+              className="block truncate text-sm font-bold text-white transition-colors hover:text-emerald-300 sm:text-base"
+            >
+              {activeProduct.title}
+            </Link>
+            <p className="mt-0.5 truncate text-xs text-slate-400">
+              {activeProduct.color} · {activeProduct.weightKg} kg ·{" "}
+              {activeProduct.specs.range.split(" ")[0]} km
+            </p>
+          </div>
+          <Link
+            href={`/products/${activeProduct.slug}`}
+            className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-emerald-500 px-3.5 py-2 text-xs font-bold text-slate-950 transition-colors hover:bg-emerald-400 sm:text-sm"
+          >
+            {formatPrice(activeProduct.price)}
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+      </div>
+
+      {/* Progress bar */}
+      <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-white/10">
+        {!isPaused ? (
+          <div
+            key={`progress-${activeProduct.id}`}
+            className="animate-hero-progress h-full w-full rounded-full bg-emerald-400"
+            style={{ animationDuration: `${intervalMs}ms` }}
+          />
+        ) : (
+          <div className="h-full w-1/3 rounded-full bg-emerald-400/60" />
+        )}
+      </div>
+
+      {/* Clickable dots */}
+      <div className="mt-3 flex items-center justify-center gap-1.5">
+        {products.map((item, idx) => (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => setActiveIndex(idx)}
+            aria-label={`Vis ${item.title}`}
+            className={`h-1.5 rounded-full transition-all duration-300 ${
+              idx === activeIndex
+                ? "w-6 bg-emerald-400"
+                : "w-1.5 bg-white/25 hover:bg-white/50"
+            }`}
+          />
+        ))}
+      </div>
+
+      {/* Bottom quick highlights */}
+      <div className="mt-3 grid grid-cols-3 gap-2 px-0.5 pb-0.5 text-center">
+        <div className="rounded-xl bg-white/5 px-2.5 py-2">
+          <p className="text-[11px] text-slate-400">Motor</p>
+          <p className="mt-0.5 text-xs font-bold text-white sm:text-sm">
+            250W · 25 km/t
+          </p>
+        </div>
+        <div className="rounded-xl bg-white/5 px-2.5 py-2">
+          <p className="text-[11px] text-slate-400">Rekkevidde</p>
+          <p className="mt-0.5 text-xs font-bold text-emerald-400 sm:text-sm">
+            Opptil 140 km
+          </p>
+        </div>
+        <div className="rounded-xl bg-white/5 px-2.5 py-2">
+          <p className="text-[11px] text-slate-400">Fra pris</p>
+          <p className="mt-0.5 text-xs font-bold text-white sm:text-sm">
+            {formatPrice(minPrice)}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}

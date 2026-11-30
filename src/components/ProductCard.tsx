@@ -23,16 +23,16 @@ export function ProductCard({ product }: ProductCardProps) {
   };
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-emerald-200 hover:shadow-xl">
-      {/* Clean product image with zero text/badge overlays (GMC compliant) */}
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-emerald-300/80 hover:shadow-xl hover:shadow-emerald-950/10">
+      {/* Clean studio product image with zero text/badge overlays (GMC compliant) */}
       <Link
         href={`/products/${product.slug}`}
-        className="block aspect-[4/3] w-full overflow-hidden bg-slate-100"
+        className="block aspect-[3/2] w-full overflow-hidden border-b border-slate-100 bg-white p-2"
       >
         <img
           src={product.images.primary}
           alt={product.title}
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
           loading="lazy"
         />
       </Link>
