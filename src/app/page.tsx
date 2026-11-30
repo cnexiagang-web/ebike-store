@@ -9,8 +9,10 @@ import {
   Truck,
 } from "lucide-react";
 import { CATEGORY_LABELS, ProductCategory, PRODUCTS } from "@/data/products";
-import { formatPrice, STORE_CONFIG } from "@/config/store";
-import { ProductCard } from "@/components/ProductCard";
+import { STORE_CONFIG } from "@/config/store";
+import { HeroProductShowcase } from "@/components/HeroProductShowcase";
+import { HomepageCatalogSection } from "@/components/HomepageCatalogSection";
+import { ComparisonTable } from "@/components/ComparisonTable";
 import { RangeCalculator } from "@/components/RangeCalculator";
 import { FaqAccordion } from "@/components/FaqAccordion";
 
@@ -22,27 +24,53 @@ const CATEGORY_CARDS: Array<{
   {
     category: "city",
     subtitle: "Komfortabel pendling og oppreist sittestilling",
-    image: "/images/bikes/ebk-001-main.jpg",
+    image: "/images/bikes/ebike-01.jpg",
   },
   {
     category: "mountain",
-    subtitle: "80 Nm krankmotor for skogssti og bratte bakker",
-    image: "/images/bikes/ebk-002-main.jpg",
+    subtitle: "Opptil 85 Nm krankmotor for skogssti og fjell",
+    image: "/images/bikes/ebike-11.jpg",
   },
   {
     category: "folding",
-    subtitle: "Foldes på 15 sek – perfekt for bobil, båt og tog",
-    image: "/images/bikes/ebk-004-main.jpg",
+    subtitle: "Foldes på sekunder – perfekt for bobil, båt og tog",
+    image: "/images/bikes/ebike-21.jpg",
+  },
+  {
+    category: "fatbike",
+    subtitle: "Brede helårsdekk og retro cruiser-komfort",
+    image: "/images/bikes/ebike-31.jpg",
+  },
+  {
+    category: "cargo",
+    subtitle: "Opptil 200 kg lastekapasitet for familie og frakt",
+    image: "/images/bikes/ebike-33.jpg",
   },
   {
     category: "hybrid",
-    subtitle: "Lettvekts sportshybrid for lange landeveisturer",
-    image: "/images/bikes/ebk-005-main.jpg",
+    subtitle: "Karbon landevei, gravel og touring-hybrid",
+    image: "/images/bikes/ebike-41.jpg",
   },
 ];
 
+const HERO_SHOWCASE_IDS = [
+  "EBK-01",
+  "EBK-11",
+  "EBK-21",
+  "EBK-31",
+  "EBK-33",
+  "EBK-41",
+  "EBK-02",
+  "EBK-14",
+  "EBK-24",
+  "EBK-47",
+];
+
 export default function HomePage() {
-  const heroBike = PRODUCTS[0];
+  const minPrice = Math.min(...PRODUCTS.map((p) => p.price));
+  const heroProducts = HERO_SHOWCASE_IDS.map((id) =>
+    PRODUCTS.find((p) => p.id === id)
+  ).filter((p): p is (typeof PRODUCTS)[number] => Boolean(p));
 
   return (
     <div>
@@ -53,20 +81,21 @@ export default function HomePage() {
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(16,185,129,0.22),_transparent_55%),radial-gradient(ellipse_at_bottom_left,_rgba(15,23,42,0.9),_transparent_60%)]"
         />
 
-        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+        <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
               <p className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-300">
                 <Sparkles className="h-3.5 w-3.5" />
-                EN 15194 Godkjent i Norge · Gratis levering
+                EN 15194 Godkjent i Norge · {PRODUCTS.length} modeller på lager
               </p>
               <h1 className="mt-5 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:leading-[1.1]">
                 El-sykler bygget for norske veier — betal trygt ved levering.
               </h1>
               <p className="mt-5 text-base leading-relaxed text-slate-300 sm:text-lg">
                 Utforsk våre {PRODUCTS.length} nøye utvalgte 250W el-sykler for
-                bypendling, terreng, sammenleggbar transport og landevei. Alle
-                modeller leveres rett hjem i Norge med{" "}
+                bypendling, terreng, fatbike, lastesykkel, sammenleggbar
+                transport og landevei. Alle modeller leveres rett hjem i Norge
+                med{" "}
                 <strong className="font-semibold text-white">
                   {STORE_CONFIG.payment.methodLabel}
                 </strong>{" "}
@@ -74,13 +103,13 @@ export default function HomePage() {
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3.5">
-                <Link
-                  href="/shop"
+                <a
+                  href="#alle-modeller"
                   className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/20 transition-all hover:bg-emerald-400"
                 >
-                  Utforsk alle el-sykler
+                  Utforsk alle {PRODUCTS.length} el-sykler
                   <ArrowRight className="h-4 w-4" />
-                </Link>
+                </a>
                 <a
                   href="#kalkulator"
                   className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/10"
@@ -105,40 +134,12 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Hero Visual Showcase Card */}
+            {/* Automatic One-After-Another Hero Product Showcase */}
             <div className="lg:col-span-6">
-              <div className="overflow-hidden rounded-3xl border border-white/10 bg-slate-900/80 p-3 shadow-2xl backdrop-blur">
-                <Link
-                  href={`/products/${heroBike.slug}`}
-                  className="block overflow-hidden rounded-2xl bg-slate-800"
-                >
-                  <img
-                    src={heroBike.images.primary}
-                    alt={heroBike.title}
-                    className="aspect-[4/3] w-full object-cover transition-transform duration-500 hover:scale-105"
-                  />
-                </Link>
-                <div className="mt-3 grid grid-cols-3 gap-2.5 px-1 pb-1 text-center">
-                  <div className="rounded-xl bg-white/5 px-3 py-2.5">
-                    <p className="text-[11px] text-slate-400">Motor</p>
-                    <p className="mt-0.5 text-sm font-bold text-white">
-                      250W · 25 km/t
-                    </p>
-                  </div>
-                  <div className="rounded-xl bg-white/5 px-3 py-2.5">
-                    <p className="text-[11px] text-slate-400">Rekkevidde</p>
-                    <p className="mt-0.5 text-sm font-bold text-emerald-400">
-                      Opptil 120 km
-                    </p>
-                  </div>
-                  <div className="rounded-xl bg-white/5 px-3 py-2.5">
-                    <p className="text-[11px] text-slate-400">Fra pris</p>
-                    <p className="mt-0.5 text-sm font-bold text-white">
-                      {formatPrice(15490)}
-                    </p>
-                  </div>
-                </div>
-              </div>
+              <HeroProductShowcase
+                products={heroProducts.length > 0 ? heroProducts : PRODUCTS.slice(0, 10)}
+                minPrice={minPrice}
+              />
             </div>
           </div>
 
@@ -217,24 +218,28 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {CATEGORY_CARDS.map((card) => (
             <Link
               key={card.category}
               href={`/shop?category=${card.category}`}
-              className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-900"
+              className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-lg"
             >
-              <img
-                src={card.image}
-                alt={CATEGORY_LABELS[card.category]}
-                className="aspect-[4/3] w-full object-cover opacity-80 transition-all duration-500 group-hover:scale-105 group-hover:opacity-65"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-4 text-white">
-                <h3 className="text-base font-bold">
-                  {CATEGORY_LABELS[card.category]}
-                </h3>
+              <div className="aspect-[3/2] overflow-hidden bg-white p-3">
+                <img
+                  src={card.image}
+                  alt={CATEGORY_LABELS[card.category]}
+                  className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
+                  loading="lazy"
+                />
+              </div>
+              <div className="border-t border-slate-100 bg-slate-950 px-5 py-3.5 text-white">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-base font-bold group-hover:text-emerald-300">
+                    {CATEGORY_LABELS[card.category]}
+                  </h3>
+                  <ArrowRight className="h-4 w-4 text-emerald-400 transition-transform duration-300 group-hover:translate-x-1" />
+                </div>
                 <p className="mt-0.5 text-xs text-slate-300">{card.subtitle}</p>
               </div>
             </Link>
@@ -242,36 +247,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Featured bikes */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
-              På lager i Norge
-            </p>
-            <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-              Våre {PRODUCTS.length} el-sykler
-            </h2>
-            <p className="mt-2 text-sm text-slate-600">
-              Alle priser inkluderer 25 % mva og gratis levering til din adresse
-              i Norge.
-            </p>
-          </div>
-          <Link
-            href="/shop"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 hover:text-emerald-800"
-          >
-            Filtrer &amp; sorter alle modeller
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-
-        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {PRODUCTS.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
-      </section>
+      {/* 50-Product Auto-Reveal Catalog with Category Filter Pills */}
+      <HomepageCatalogSection products={PRODUCTS} />
 
       {/* Interactive Range & Commute Savings Calculator */}
       <section
@@ -283,73 +260,18 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Side-by-side Comparison Table */}
+      {/* Expandable Side-by-Side Comparison Table */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
             Sammenlign spesifikasjoner
           </p>
           <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-            Rask sammenligning av alle modeller
+            Rask sammenligning av våre el-sykler
           </h2>
         </div>
 
-        <div className="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
-          <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
-            <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
-              <tr>
-                <th className="px-5 py-3.5">Modell</th>
-                <th className="px-5 py-3.5">Kategori</th>
-                <th className="px-5 py-3.5">Batteri</th>
-                <th className="px-5 py-3.5">Rekkevidde</th>
-                <th className="px-5 py-3.5">Vekt</th>
-                <th className="px-5 py-3.5">Pris (inkl. mva)</th>
-                <th className="px-5 py-3.5 text-right">Handling</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-200">
-              {PRODUCTS.map((p) => (
-                <tr key={p.id} className="hover:bg-slate-50/70">
-                  <td className="px-5 py-4 font-semibold text-slate-900">
-                    <Link
-                      href={`/products/${p.slug}`}
-                      className="flex items-center gap-3 hover:text-emerald-700"
-                    >
-                      <img
-                        src={p.images.primary}
-                        alt={p.title}
-                        className="h-10 w-14 rounded-md object-cover"
-                        loading="lazy"
-                      />
-                      <span>{p.title.replace("E-Bike ", "")}</span>
-                    </Link>
-                  </td>
-                  <td className="px-5 py-4 text-slate-600">
-                    {CATEGORY_LABELS[p.category]}
-                  </td>
-                  <td className="px-5 py-4 text-slate-600">
-                    {p.specs.battery.split("(")[0].trim()}
-                  </td>
-                  <td className="px-5 py-4 font-medium text-emerald-700">
-                    {p.specs.range.split(" ")[0]} km
-                  </td>
-                  <td className="px-5 py-4 text-slate-600">{p.weightKg} kg</td>
-                  <td className="px-5 py-4 font-bold text-slate-900">
-                    {formatPrice(p.price)}
-                  </td>
-                  <td className="px-5 py-4 text-right">
-                    <Link
-                      href={`/products/${p.slug}`}
-                      className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700"
-                    >
-                      Se sykkel
-                    </Link>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <ComparisonTable products={PRODUCTS} />
       </section>
 
       {/* How COD works + FAQ */}

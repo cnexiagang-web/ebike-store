@@ -7,7 +7,7 @@ import {
   Product,
   ProductCategory,
 } from "@/data/products";
-import { ProductCard } from "@/components/ProductCard";
+import { AutoRevealProductGrid } from "@/components/AutoRevealProductGrid";
 
 interface ShopCatalogProps {
   products: Product[];
@@ -21,6 +21,8 @@ const CATEGORIES: Array<{ value: ProductCategory | "all"; label: string }> = [
   { value: "city", label: CATEGORY_LABELS.city },
   { value: "mountain", label: CATEGORY_LABELS.mountain },
   { value: "folding", label: CATEGORY_LABELS.folding },
+  { value: "fatbike", label: CATEGORY_LABELS.fatbike },
+  { value: "cargo", label: CATEGORY_LABELS.cargo },
   { value: "hybrid", label: CATEGORY_LABELS.hybrid },
 ];
 
@@ -33,6 +35,14 @@ export function ShopCatalog({
   >(initialCategory);
   const [sortBy, setSortBy] = useState<SortKey>("featured");
   const [query, setQuery] = useState("");
+
+  const counts = useMemo(() => {
+    const map: Record<string, number> = { all: products.length };
+    for (const p of products) {
+      map[p.category] = (map[p.category] ?? 0) + 1;
+    }
+    return map;
+  }, [products]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -67,18 +77,28 @@ export function ShopCatalog({
         >
           {CATEGORIES.map((cat) => {
             const active = selectedCategory === cat.value;
+            const count = counts[cat.value] ?? 0;
             return (
               <button
                 key={cat.value}
                 type="button"
                 onClick={() => setSelectedCategory(cat.value)}
-                className={`rounded-full px-4 py-2 text-sm font-medium transition-all ${
+                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium transition-all ${
                   active
                     ? "bg-emerald-600 text-white shadow-sm"
                     : "border border-slate-200 bg-white text-slate-700 hover:border-emerald-600 hover:text-emerald-700"
                 }`}
               >
-                {cat.label}
+                <span>{cat.label}</span>
+                <span
+                  className={`rounded-full px-1.5 py-0.5 text-xs ${
+                    active
+                      ? "bg-white/20 text-white"
+                      : "bg-slate-100 text-slate-600"
+                  }`}
+                >
+                  {count}
+                </span>
               </button>
             );
           })}
@@ -135,10 +155,11 @@ export function ShopCatalog({
           </button>
         </div>
       ) : (
-        <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
+        <div className="mt-6">
+          <AutoRevealProductGrid
+            products={filtered}
+            resetKey={`${selectedCategory}-${sortBy}-${query}`}
+          />
         </div>
       )}
     </div>

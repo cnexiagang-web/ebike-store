@@ -20,12 +20,12 @@ export function ProductGallery({ product }: ProductPurchaseBoxProps) {
 
   return (
     <div className="space-y-4">
-      <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
+      <div className="group relative aspect-[3/2] w-full overflow-hidden rounded-2xl border border-slate-200 bg-white p-3">
         <img
           src={activeImage}
           alt={product.title}
           onClick={() => setZoomOpen(true)}
-          className="h-full w-full cursor-zoom-in object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+          className="h-full w-full cursor-zoom-in object-contain transition-transform duration-300 group-hover:scale-[1.02]"
         />
         <button
           type="button"
@@ -45,7 +45,7 @@ export function ProductGallery({ product }: ProductPurchaseBoxProps) {
               key={`${src}-${idx}`}
               type="button"
               onClick={() => setActiveImage(src)}
-              className={`aspect-[4/3] overflow-hidden rounded-xl border bg-slate-100 transition-all ${
+              className={`aspect-[3/2] overflow-hidden rounded-xl border bg-white p-1.5 transition-all ${
                 activeImage === src
                   ? "border-emerald-600 ring-2 ring-emerald-600/25"
                   : "border-slate-200 opacity-80 hover:border-slate-300 hover:opacity-100"
@@ -54,7 +54,7 @@ export function ProductGallery({ product }: ProductPurchaseBoxProps) {
               <img
                 src={src}
                 alt={`${product.title} – bilde ${idx + 1}`}
-                className="h-full w-full object-cover"
+                className="h-full w-full object-contain"
               />
             </button>
           ))}
@@ -82,7 +82,7 @@ export function ProductGallery({ product }: ProductPurchaseBoxProps) {
             src={activeImage}
             alt={product.title}
             onClick={(e) => e.stopPropagation()}
-            className="max-h-[85vh] max-w-[92vw] rounded-2xl object-contain shadow-2xl"
+            className="max-h-[85vh] max-w-[92vw] rounded-2xl bg-white object-contain p-2 shadow-2xl"
           />
         </div>
       )}

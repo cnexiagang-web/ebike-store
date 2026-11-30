@@ -14,13 +14,18 @@ const TERRAIN_FACTOR = {
 
 type TerrainKey = keyof typeof TERRAIN_FACTOR;
 
-const BASE_RANGE_KM: Record<string, number> = {
-  "EBK-001": 85,
-  "EBK-002": 95,
-  "EBK-003": 80,
-  "EBK-004": 60,
-  "EBK-005": 100,
-};
+function parseBaseRangeKm(rangeText: string): number {
+  const match = rangeText.match(/(\d+)\s*[–-]\s*(\d+)/);
+  if (match) {
+    const low = Number(match[1]);
+    const high = Number(match[2]);
+    if (!Number.isNaN(low) && !Number.isNaN(high)) {
+      return Math.round((low + high) / 2);
+    }
+  }
+  const single = rangeText.match(/(\d+)/);
+  return single ? Number(single[1]) : 85;
+}
 
 export function RangeCalculator() {
   const [selectedId, setSelectedId] = useState(PRODUCTS[0].id);
@@ -28,7 +33,7 @@ export function RangeCalculator() {
   const [terrain, setTerrain] = useState<TerrainKey>("hilly");
 
   const product = PRODUCTS.find((p) => p.id === selectedId) || PRODUCTS[0];
-  const baseRange = BASE_RANGE_KM[product.id] ?? 80;
+  const baseRange = parseBaseRangeKm(product.specs.range);
   const estimatedRange = Math.round(
     baseRange * TERRAIN_FACTOR[terrain].multiplier
   );
@@ -60,7 +65,7 @@ export function RangeCalculator() {
                 htmlFor="calc-model"
                 className="block text-xs font-semibold uppercase tracking-wider text-slate-500"
               >
-                Velg el-sykkel
+                Velg el-sykkel ({PRODUCTS.length} modeller)
               </label>
               <select
                 id="calc-model"
@@ -140,7 +145,7 @@ export function RangeCalculator() {
               <img
                 src={product.images.primary}
                 alt={product.title}
-                className="h-14 w-20 rounded-lg object-cover ring-1 ring-white/15"
+                className="h-14 w-20 rounded-lg bg-white object-contain p-1 ring-1 ring-white/15"
               />
               <div>
                 <p className="text-xs text-emerald-400">{product.color}</p>

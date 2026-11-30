@@ -12,6 +12,8 @@ const VALID_CATEGORIES = new Set<string>([
   "city",
   "mountain",
   "folding",
+  "fatbike",
+  "cargo",
   "hybrid",
 ]);
 
@@ -33,7 +35,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
           Katalog · Norge (NOK)
         </p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-          Alle el-sykler
+          Alle el-sykler ({PRODUCTS.length})
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-slate-600">
           Samtlige el-sykler er godkjent for bruk på offentlig vei i Norge (250W
