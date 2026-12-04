@@ -55,81 +55,87 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                 Handlekurven er tom
               </p>
               <p className="mt-1 text-xs text-slate-500">
-                Legg til en el-sykkel for gratis levering i Norge.
+                Legg til et produkt for gratis levering i hele Norge.
               </p>
               <Link
                 href="/shop"
                 onClick={onClose}
                 className="mt-5 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
               >
-                Se alle el-sykler
+                Se alle produkter
               </Link>
             </div>
           ) : (
             <ul className="divide-y divide-slate-200">
-              {items.map(({ product, quantity, lineTotal }) => (
-                <li key={product.id} className="flex gap-4 py-4">
-                  <Link
-                    href={`/products/${product.slug}`}
-                    onClick={onClose}
-                    className="h-16 w-20 shrink-0 overflow-hidden rounded-lg bg-slate-100"
-                  >
-                    <img
-                      src={product.images.primary}
-                      alt={product.title}
-                      className="h-full w-full object-cover"
-                    />
-                  </Link>
-                  <div className="flex flex-1 flex-col">
-                    <div className="flex items-start justify-between gap-2">
-                      <Link
-                        href={`/products/${product.slug}`}
-                        onClick={onClose}
-                        className="text-sm font-semibold text-slate-900 hover:text-emerald-700"
-                      >
-                        {product.title}
-                      </Link>
-                      <button
-                        type="button"
-                        onClick={() => removeItem(product.id)}
-                        className="text-slate-400 hover:text-red-600"
-                        aria-label={`Fjern ${product.title}`}
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </button>
-                    </div>
-                    <p className="text-xs text-slate-500">{product.color}</p>
-                    <div className="mt-2 flex items-center justify-between">
-                      <div className="inline-flex items-center rounded-md border border-slate-200 text-xs">
+              {items.map(({ key, product, variant, quantity, lineTotal }) => {
+                const href =
+                  product.variants.length > 1
+                    ? `/products/${product.slug}?variant=${encodeURIComponent(
+                        variant.sku
+                      )}`
+                    : `/products/${product.slug}`;
+                return (
+                  <li key={key} className="flex gap-4 py-4">
+                    <Link
+                      href={href}
+                      onClick={onClose}
+                      className="h-16 w-20 shrink-0 overflow-hidden rounded-lg border border-slate-100 bg-white p-1"
+                    >
+                      <img
+                        src={variant.image || product.images.primary}
+                        alt={product.title}
+                        className="h-full w-full object-contain"
+                      />
+                    </Link>
+                    <div className="flex flex-1 flex-col">
+                      <div className="flex items-start justify-between gap-2">
+                        <Link
+                          href={href}
+                          onClick={onClose}
+                          className="text-sm font-semibold text-slate-900 hover:text-emerald-700"
+                        >
+                          {product.title}
+                        </Link>
                         <button
                           type="button"
-                          onClick={() =>
-                            updateQuantity(product.id, quantity - 1)
-                          }
-                          className="px-2 py-1 font-semibold hover:bg-slate-50"
+                          onClick={() => removeItem(key)}
+                          className="text-slate-400 hover:text-red-600"
+                          aria-label={`Fjern ${product.title}`}
                         >
-                          −
-                        </button>
-                        <span className="px-2.5 py-1 font-medium">
-                          {quantity}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            updateQuantity(product.id, quantity + 1)
-                          }
-                          className="px-2 py-1 font-semibold hover:bg-slate-50"
-                        >
-                          +
+                          <Trash2 className="h-4 w-4" />
                         </button>
                       </div>
-                      <span className="text-sm font-bold text-slate-900">
-                        {formatPrice(lineTotal)}
-                      </span>
+                      <p className="text-xs text-slate-500">
+                        {variant.color} · SKU: {variant.sku}
+                      </p>
+                      <div className="mt-2 flex items-center justify-between">
+                        <div className="inline-flex items-center rounded-md border border-slate-200 text-xs">
+                          <button
+                            type="button"
+                            onClick={() => updateQuantity(key, quantity - 1)}
+                            className="px-2 py-1 font-semibold hover:bg-slate-50"
+                          >
+                            −
+                          </button>
+                          <span className="px-2.5 py-1 font-medium">
+                            {quantity}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => updateQuantity(key, quantity + 1)}
+                            className="px-2 py-1 font-semibold hover:bg-slate-50"
+                          >
+                            +
+                          </button>
+                        </div>
+                        <span className="text-sm font-bold text-slate-900">
+                          {formatPrice(lineTotal)}
+                        </span>
+                      </div>
                     </div>
-                  </div>
-                </li>
-              ))}
+                  </li>
+                );
+              })}
             </ul>
           )}
         </div>
@@ -145,7 +151,9 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
               </div>
               <div className="flex justify-between text-slate-600">
                 <span>Frakt &amp; oppkrav (COD)</span>
-                <span className="font-medium text-emerald-700">Gratis (0 kr)</span>
+                <span className="font-medium text-emerald-700">
+                  Gratis (0 kr)
+                </span>
               </div>
               <div className="flex justify-between border-t border-slate-200 pt-2 text-base font-bold text-slate-900">
                 <span>Totalt ved levering</span>

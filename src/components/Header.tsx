@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Menu, ShoppingBag, X, Zap } from "lucide-react";
+import { Home, Menu, ShoppingBag, X } from "lucide-react";
 import { STORE_CONFIG } from "@/config/store";
 import { useCart } from "@/context/CartContext";
 import { CartDrawer } from "@/components/CartDrawer";
 
 const NAV_LINKS = [
   { href: "/", label: "Hjem" },
-  { href: "/shop", label: "El-sykler" },
+  { href: "/shop", label: "Produkter" },
   { href: "/about", label: "Om oss" },
   { href: "/shipping-policy", label: "Frakt" },
   { href: "/return-policy", label: "Retur" },
@@ -38,7 +38,7 @@ export function Header() {
             className="flex items-center gap-2.5 text-xl font-bold tracking-tight text-slate-900"
           >
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 text-white shadow-sm">
-              <Zap className="h-5 w-5" />
+              <Home className="h-5 w-5" />
             </span>
             <span>{STORE_CONFIG.brandName}</span>
           </Link>
