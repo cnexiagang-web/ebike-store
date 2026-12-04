@@ -15,6 +15,115 @@ import { useCart } from "@/context/CartContext";
 import { formatPrice, STORE_CONFIG } from "@/config/store";
 import { sendEvent } from "@/components/admin/Tracker";
 
+interface StripeEmbeddedInstance {
+  mount: (element: string | HTMLElement) => void;
+  unmount: () => void;
+  destroy: () => void;
+}
+
+type StripeConstructor = (publishableKey: string) => {
+  initEmbeddedCheckout: (options: {
+    fetchClientSecret: () => Promise<string>;
+  }) => Promise<StripeEmbeddedInstance>;
+};
+
+let stripeScriptPromise: Promise<StripeConstructor> | null = null;
+
+function loadStripeJs(): Promise<StripeConstructor> {
+  if (typeof window !== "undefined") {
+    const w = window as unknown as { Stripe?: StripeConstructor };
+    if (w.Stripe) return Promise.resolve(w.Stripe);
+  }
+  if (stripeScriptPromise) return stripeScriptPromise;
+  stripeScriptPromise = new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = "https://js.stripe.com/v3/";
+    script.async = true;
+    script.onload = () => {
+      const w = window as unknown as { Stripe?: StripeConstructor };
+      if (w.Stripe) {
+        resolve(w.Stripe);
+      } else {
+        stripeScriptPromise = null;
+        reject(new Error("Stripe.js ble ikke lastet inn."));
+      }
+    };
+    script.onerror = () => {
+      stripeScriptPromise = null;
+      reject(new Error("Kunne ikke laste inn Stripes betalingsskjemascript."));
+    };
+    document.head.appendChild(script);
+  });
+  return stripeScriptPromise;
+}
+
+function EmbeddedStripeMount({
+  clientSecret,
+  publishableKey,
+  onReady,
+  onError,
+}: {
+  clientSecret: string;
+  publishableKey: string;
+  onReady: () => void;
+  onError: (msg: string) => void;
+}) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const onReadyRef = useRef(onReady);
+  const onErrorRef = useRef(onError);
+  onReadyRef.current = onReady;
+  onErrorRef.current = onError;
+
+  useEffect(() => {
+    let active = true;
+    let instance: StripeEmbeddedInstance | null = null;
+
+    loadStripeJs()
+      .then(async (StripeFn) => {
+        if (!active) return;
+        const stripe = StripeFn(publishableKey);
+        const checkout = await stripe.initEmbeddedCheckout({
+          fetchClientSecret: async () => clientSecret,
+        });
+        if (!active || !containerRef.current) {
+          try {
+            checkout.destroy();
+          } catch {}
+          return;
+        }
+        instance = checkout;
+        checkout.mount(containerRef.current);
+        onReadyRef.current();
+      })
+      .catch((err) => {
+        if (!active) return;
+        onErrorRef.current(
+          err instanceof Error
+            ? err.message
+            : "Kunne ikke åpne innebygd betaling."
+        );
+      });
+
+    return () => {
+      active = false;
+      if (instance) {
+        try {
+          instance.destroy();
+        } catch {}
+        instance = null;
+      }
+    };
+  }, [clientSecret, publishableKey]);
+
+  return (
+    <div
+      id="stripe-embedded-checkout"
+      ref={containerRef}
+      className="min-h-[380px] w-full overflow-hidden rounded-xl"
+    />
+  );
+}
+
 function addBusinessDays(startDate: Date, businessDays: number): Date {
   const d = new Date(startDate);
   let added = 0;
@@ -44,7 +153,18 @@ function CheckoutContent() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [deliveryRange, setDeliveryRange] = useState<string | null>(null);
+  const [embeddedSession, setEmbeddedSession] = useState<{
+    clientSecret: string;
+    publishableKey: string;
+  } | null>(null);
+  const [embeddedLoading, setEmbeddedLoading] = useState(false);
+  const [embeddedReady, setEmbeddedReady] = useState(false);
+  const [embedError, setEmbedError] = useState<string | null>(null);
   const trackedRef = useRef(false);
+
+  const cartSignature = items
+    .map((i) => `${i.variant.sku}:${i.quantity}`)
+    .join("|");
 
   useEffect(() => {
     const minDays =
@@ -66,6 +186,50 @@ function CheckoutContent() {
       sendEvent({ e: "co", p: "/checkout" });
     }
   }, [isHydrated, items.length]);
+
+  // Auto-initialize Stripe Embedded Checkout when keys are configured
+  useEffect(() => {
+    if (!isHydrated || !cartSignature) return;
+
+    let active = true;
+    setEmbeddedLoading(true);
+    setEmbeddedReady(false);
+    setEmbedError(null);
+    setEmbeddedSession(null);
+
+    const payload = {
+      items: items.map((i) => ({
+        productId: i.product.id,
+        variantSku: i.variant.sku,
+        quantity: i.quantity,
+      })),
+    };
+
+    fetch("/api/checkout", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    })
+      .then(async (res) => {
+        const data = await res.json().catch(() => ({}));
+        if (!active) return;
+        if (res.ok && data.embedded && data.clientSecret && data.publishableKey) {
+          setEmbeddedSession({
+            clientSecret: data.clientSecret,
+            publishableKey: data.publishableKey,
+          });
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (active) setEmbeddedLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isHydrated, cartSignature]);
 
   if (!isHydrated) {
     return (
@@ -94,11 +258,11 @@ function CheckoutContent() {
     );
   }
 
-  const handleSubmit = async (e: FormEvent) => {
+  const handleFallbackSubmit = async (e: FormEvent, forceHosted = false) => {
     e.preventDefault();
     setError(null);
 
-    if (!acceptedTerms) {
+    if (!forceHosted && !acceptedTerms) {
       setError(
         "Du må bekrefte at du har lest salgsbetingelsene, frakt- og returvilkårene."
       );
@@ -112,6 +276,7 @@ function CheckoutContent() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           email: email.trim() || undefined,
+          mode: forceHosted ? "hosted" : undefined,
           items: items.map((i) => ({
             productId: i.product.id,
             variantSku: i.variant.sku,
@@ -121,10 +286,25 @@ function CheckoutContent() {
       });
 
       const data = await response.json();
-      if (!response.ok || !data.url) {
+      if (!response.ok) {
         throw new Error(
           data.error || "Kunne ikke starte sikker betaling. Prøv igjen."
         );
+      }
+
+      if (data.embedded && data.clientSecret && data.publishableKey) {
+        setEmbedError(null);
+        setEmbeddedReady(false);
+        setEmbeddedSession({
+          clientSecret: data.clientSecret,
+          publishableKey: data.publishableKey,
+        });
+        setSubmitting(false);
+        return;
+      }
+
+      if (!data.url) {
+        throw new Error("Kunne ikke starte sikker betaling. Prøv igjen.");
       }
 
       window.location.href = data.url;
@@ -139,6 +319,30 @@ function CheckoutContent() {
   };
 
   const hasBulky = items.some((i) => i.product.bulkyItem);
+
+  const PaymentBadges = () => (
+    <div className="mt-3 flex flex-wrap items-center gap-2">
+      <span className="inline-flex h-7 items-center rounded border border-slate-200 bg-white px-2.5 text-[11px] font-black italic tracking-tight text-[#1a1f71] shadow-sm">
+        VISA
+      </span>
+      <span
+        className="inline-flex h-7 items-center rounded border border-slate-200 bg-white px-2 shadow-sm"
+        aria-label="Mastercard"
+      >
+        <span className="inline-block h-3.5 w-3.5 rounded-full bg-[#eb001b]" />
+        <span className="-ml-1.5 inline-block h-3.5 w-3.5 rounded-full bg-[#f79e1b]/90" />
+      </span>
+      <span className="inline-flex h-7 items-center rounded border border-slate-200 bg-white px-2.5 text-[11px] font-semibold tracking-tight text-slate-900 shadow-sm">
+        Apple Pay
+      </span>
+      <span className="inline-flex h-7 items-center rounded border border-slate-200 bg-white px-2.5 text-[11px] font-semibold tracking-tight text-slate-800 shadow-sm">
+        Google Pay
+      </span>
+      <span className="inline-flex h-7 items-center rounded bg-[#635bff] px-2.5 text-[11px] font-extrabold lowercase tracking-tight text-white shadow-sm">
+        stripe
+      </span>
+    </div>
+  );
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
@@ -169,43 +373,10 @@ function CheckoutContent() {
       )}
 
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-3">
-        <form
-          onSubmit={handleSubmit}
-          className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 lg:col-span-2"
-        >
-          <div>
-            <h2 className="text-lg font-bold text-slate-900">
-              1. Kontaktinformasjon
-            </h2>
-            <p className="mt-1 text-xs text-slate-500">
-              Leveringsadresse og telefonnummer fylles inn trygt i Stripe
-              Checkout (levering kun til Norge).
-            </p>
-            <div className="mt-4">
-              <label
-                htmlFor="email"
-                className="block text-sm font-medium text-slate-700"
-              >
-                E-postadresse for ordrebekreftelse og sporing *
-              </label>
-              <input
-                id="email"
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="ola@eksempel.no"
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900"
-              />
-            </div>
-          </div>
-
-          {/* Delivery summary */}
-          <div className="border-t border-slate-200 pt-6">
-            <h2 className="text-lg font-bold text-slate-900">
-              2. Levering (Fastlands-Norge)
-            </h2>
-            <div className="mt-3 rounded-xl bg-[#eef7f0] px-4 py-3.5 text-sm text-[#14532d]">
+        {embeddedSession && !embedError ? (
+          <div className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 lg:col-span-2">
+            {/* Delivery estimate bar */}
+            <div className="rounded-xl bg-[#eef7f0] px-4 py-3.5 text-sm text-[#14532d]">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="font-medium">
                   🚚 Bestill i dag,{" "}
@@ -226,125 +397,255 @@ function CheckoutContent() {
                   : "Standard levering med sporing rett til utleveringssted eller dør."}
               </p>
             </div>
-          </div>
 
-          {/* Stripe Payment Method */}
-          <div className="border-t border-slate-200 pt-6">
-            <h2 className="text-lg font-bold text-slate-900">
-              3. Betalingsmåte
-            </h2>
-            <div className="mt-3 rounded-2xl border border-[#cde5d3] bg-[#f4fbf6] p-4">
-              <div className="flex items-start gap-3">
-                <CreditCard className="mt-0.5 h-5 w-5 shrink-0 text-[#15803d]" />
-                <div className="text-sm">
-                  <p className="font-semibold text-slate-900">
-                    {STORE_CONFIG.payment.methodLabel} — 0 kr gebyr
+            {/* Embedded Stripe Checkout */}
+            <div>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 className="text-lg font-bold text-slate-900">
+                    Levering og betaling
+                  </h2>
+                  <p className="mt-0.5 text-xs text-slate-500">
+                    Fullfør bestillingen trygt rett på denne siden — 0 kr gebyr.
                   </p>
-                  <p className="mt-1 text-slate-600">
-                    Du sendes videre til Stripes krypterte betalingsside for å
-                    betale{" "}
-                    <strong className="text-slate-900">
-                      {formatPrice(total)}
-                    </strong>{" "}
-                    (inkl. 25 % mva). Beskyttet med TLS/SSL og 3D Secure.
+                </div>
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#15803d]">
+                  <Lock className="h-3.5 w-3.5" />
+                  Kryptert via Stripe
+                </span>
+              </div>
+
+              <PaymentBadges />
+
+              <div className="mt-5 rounded-2xl border border-slate-200 bg-slate-50/40 p-2 sm:p-4">
+                {!embeddedReady && (
+                  <div className="py-12 text-center text-sm text-slate-500">
+                    Laster sikker betaling fra Stripe…
+                  </div>
+                )}
+                <EmbeddedStripeMount
+                  key={embeddedSession.clientSecret}
+                  clientSecret={embeddedSession.clientSecret}
+                  publishableKey={embeddedSession.publishableKey}
+                  onReady={() => setEmbeddedReady(true)}
+                  onError={(msg) => setEmbedError(msg)}
+                />
+              </div>
+            </div>
+
+            <p className="text-xs leading-relaxed text-slate-500">
+              Ved å fullføre betalingen bekrefter du at du har lest og
+              aksepterer{" "}
+              <Link
+                href="/terms-of-service"
+                className="font-medium text-slate-900 underline"
+              >
+                Salgsbetingelser
+              </Link>
+              ,{" "}
+              <Link
+                href="/shipping-policy"
+                className="font-medium text-slate-900 underline"
+              >
+                Frakt og levering
+              </Link>
+              ,{" "}
+              <Link
+                href="/payment-policy"
+                className="font-medium text-slate-900 underline"
+              >
+                Betalingsvilkår
+              </Link>{" "}
+              og{" "}
+              <Link
+                href="/return-policy"
+                className="font-medium text-slate-900 underline"
+              >
+                Retur og angrerett
+              </Link>
+              .
+            </p>
+
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-slate-200 pt-4 text-xs text-slate-500">
+              <span className="inline-flex items-center gap-1.5">
+                <ShieldCheck className="h-3.5 w-3.5 text-[#15803d]" />
+                256-bit SSL &amp; 3D Secure
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <RotateCcw className="h-3.5 w-3.5 text-[#15803d]" />
+                {STORE_CONFIG.returns.returnWindowDays} dagers åpent kjøp
+              </span>
+            </div>
+          </div>
+        ) : (
+          <form
+            onSubmit={(e) => handleFallbackSubmit(e, Boolean(embedError))}
+            className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 lg:col-span-2"
+          >
+            {embedError && (
+              <div className="rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-sm text-amber-900">
+                {embedError} Bruk knappen nedenfor for å åpne sikker betaling.
+              </div>
+            )}
+
+            <div>
+              <h2 className="text-lg font-bold text-slate-900">
+                1. Kontaktinformasjon
+              </h2>
+              <p className="mt-1 text-xs text-slate-500">
+                Leveringsadresse og telefonnummer fylles inn trygt i Stripe
+                Checkout (levering kun til Norge).
+              </p>
+              <div className="mt-4">
+                <label
+                  htmlFor="email"
+                  className="block text-sm font-medium text-slate-700"
+                >
+                  E-postadresse for ordrebekreftelse og sporing *
+                </label>
+                <input
+                  id="email"
+                  type="email"
+                  required={!embedError}
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="ola@eksempel.no"
+                  className="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900"
+                />
+              </div>
+            </div>
+
+            {/* Delivery summary */}
+            <div className="border-t border-slate-200 pt-6">
+              <h2 className="text-lg font-bold text-slate-900">
+                2. Levering (Fastlands-Norge)
+              </h2>
+              <div className="mt-3 rounded-xl bg-[#eef7f0] px-4 py-3.5 text-sm text-[#14532d]">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="font-medium">
+                    🚚 Bestill i dag,{" "}
+                    <span className="font-bold">
+                      {deliveryRange
+                        ? `levert hos deg ${deliveryRange}`
+                        : `levert innen ${STORE_CONFIG.shipping.handlingDaysMin + STORE_CONFIG.shipping.transitDaysMin}–${STORE_CONFIG.shipping.handlingDaysMax + STORE_CONFIG.shipping.transitDaysMax} virkedager`}
+                      .
+                    </span>
                   </p>
-                  <div className="mt-3 flex flex-wrap items-center gap-2">
-                    <span className="inline-flex h-7 items-center rounded border border-slate-200 bg-white px-2.5 text-[11px] font-black italic tracking-tight text-[#1a1f71] shadow-sm">
-                      VISA
-                    </span>
-                    <span
-                      className="inline-flex h-7 items-center rounded border border-slate-200 bg-white px-2 shadow-sm"
-                      aria-label="Mastercard"
-                    >
-                      <span className="inline-block h-3.5 w-3.5 rounded-full bg-[#eb001b]" />
-                      <span className="-ml-1.5 inline-block h-3.5 w-3.5 rounded-full bg-[#f79e1b]/90" />
-                    </span>
-                    <span className="inline-flex h-7 items-center rounded border border-slate-200 bg-white px-2.5 text-[11px] font-semibold tracking-tight text-slate-900 shadow-sm">
-                      Apple Pay
-                    </span>
-                    <span className="inline-flex h-7 items-center rounded border border-slate-200 bg-white px-2.5 text-[11px] font-semibold tracking-tight text-slate-800 shadow-sm">
-                      Google Pay
-                    </span>
-                    <span className="inline-flex h-7 items-center rounded bg-[#635bff] px-2.5 text-[11px] font-extrabold lowercase tracking-tight text-white shadow-sm">
-                      stripe
-                    </span>
+                  <span className="shrink-0 font-bold text-[#15803d]">
+                    Gratis (0 kr)
+                  </span>
+                </div>
+                <p className="mt-1 text-xs text-[#166534]">
+                  {hasBulky
+                    ? "Stykkgods / hjemlevering med forhåndsvarsel fra transportør."
+                    : "Standard levering med sporing rett til utleveringssted eller dør."}
+                </p>
+              </div>
+            </div>
+
+            {/* Stripe Payment Method */}
+            <div className="border-t border-slate-200 pt-6">
+              <h2 className="text-lg font-bold text-slate-900">
+                3. Betalingsmåte
+              </h2>
+              <div className="mt-3 rounded-2xl border border-[#cde5d3] bg-[#f4fbf6] p-4">
+                <div className="flex items-start gap-3">
+                  <CreditCard className="mt-0.5 h-5 w-5 shrink-0 text-[#15803d]" />
+                  <div className="text-sm">
+                    <p className="font-semibold text-slate-900">
+                      {STORE_CONFIG.payment.methodLabel} — 0 kr gebyr
+                    </p>
+                    <p className="mt-1 text-slate-600">
+                      {embeddedLoading
+                        ? "Forbereder kryptert Stripe-betaling på denne siden…"
+                        : "Kryptert betaling via Stripe for "}
+                      {!embeddedLoading && (
+                        <>
+                          <strong className="text-slate-900">
+                            {formatPrice(total)}
+                          </strong>{" "}
+                          (inkl. 25 % mva). Beskyttet med TLS/SSL og 3D Secure.
+                        </>
+                      )}
+                    </p>
+                    <PaymentBadges />
                   </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          {/* Consent checkbox */}
-          <div className="border-t border-slate-200 pt-6">
-            <label className="flex items-start gap-3 text-sm text-slate-700">
-              <input
-                type="checkbox"
-                checked={acceptedTerms}
-                onChange={(e) => setAcceptedTerms(e.target.checked)}
-                className="mt-1 h-4 w-4 rounded border-slate-300 text-[#15803d] focus:ring-[#15803d]"
-              />
-              <span>
-                Jeg bekrefter at jeg har lest og aksepterer{" "}
-                <Link
-                  href="/terms-of-service"
-                  className="font-medium text-slate-900 underline"
-                >
-                  Salgsbetingelser
-                </Link>
-                ,{" "}
-                <Link
-                  href="/shipping-policy"
-                  className="font-medium text-slate-900 underline"
-                >
-                  Frakt og levering
-                </Link>
-                ,{" "}
-                <Link
-                  href="/payment-policy"
-                  className="font-medium text-slate-900 underline"
-                >
-                  Betalingsvilkår
-                </Link>{" "}
-                og{" "}
-                <Link
-                  href="/return-policy"
-                  className="font-medium text-slate-900 underline"
-                >
-                  Retur og angrerett
-                </Link>
-                .
-              </span>
-            </label>
-          </div>
-
-          {error && (
-            <div className="rounded-lg border border-red-200 bg-red-50 p-3.5 text-sm text-red-700">
-              {error}
+            {/* Consent checkbox */}
+            <div className="border-t border-slate-200 pt-6">
+              <label className="flex items-start gap-3 text-sm text-slate-700">
+                <input
+                  type="checkbox"
+                  checked={acceptedTerms}
+                  onChange={(e) => setAcceptedTerms(e.target.checked)}
+                  className="mt-1 h-4 w-4 rounded border-slate-300 text-[#15803d] focus:ring-[#15803d]"
+                />
+                <span>
+                  Jeg bekrefter at jeg har lest og aksepterer{" "}
+                  <Link
+                    href="/terms-of-service"
+                    className="font-medium text-slate-900 underline"
+                  >
+                    Salgsbetingelser
+                  </Link>
+                  ,{" "}
+                  <Link
+                    href="/shipping-policy"
+                    className="font-medium text-slate-900 underline"
+                  >
+                    Frakt og levering
+                  </Link>
+                  ,{" "}
+                  <Link
+                    href="/payment-policy"
+                    className="font-medium text-slate-900 underline"
+                  >
+                    Betalingsvilkår
+                  </Link>{" "}
+                  og{" "}
+                  <Link
+                    href="/return-policy"
+                    className="font-medium text-slate-900 underline"
+                  >
+                    Retur og angrerett
+                  </Link>
+                  .
+                </span>
+              </label>
             </div>
-          )}
 
-          <button
-            type="submit"
-            disabled={submitting}
-            className="flex w-full items-center justify-center gap-2 rounded-full bg-[#111111] px-6 py-4 text-base font-bold text-white shadow-sm transition-colors hover:bg-black disabled:cursor-not-allowed disabled:bg-slate-400"
-          >
-            <Lock className="h-4 w-4" />
-            {submitting
-              ? "Åpner sikker betaling…"
-              : `Gå til sikker betaling (${formatPrice(total)})`}
-          </button>
+            {error && (
+              <div className="rounded-lg border border-red-200 bg-red-50 p-3.5 text-sm text-red-700">
+                {error}
+              </div>
+            )}
 
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-500">
-            <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#15803d]" />
-              256-bit SSL &amp; 3D Secure
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <RotateCcw className="h-3.5 w-3.5 text-[#15803d]" />
-              {STORE_CONFIG.returns.returnWindowDays} dagers åpent kjøp
-            </span>
-          </div>
-        </form>
+            <button
+              type="submit"
+              disabled={submitting}
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-[#111111] px-6 py-4 text-base font-bold text-white shadow-sm transition-colors hover:bg-black disabled:cursor-not-allowed disabled:bg-slate-400"
+            >
+              <Lock className="h-4 w-4" />
+              {submitting
+                ? "Åpner sikker betaling…"
+                : `Gå til sikker betaling (${formatPrice(total)})`}
+            </button>
+
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-500">
+              <span className="inline-flex items-center gap-1.5">
+                <ShieldCheck className="h-3.5 w-3.5 text-[#15803d]" />
+                256-bit SSL &amp; 3D Secure
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <RotateCcw className="h-3.5 w-3.5 text-[#15803d]" />
+                {STORE_CONFIG.returns.returnWindowDays} dagers åpent kjøp
+              </span>
+            </div>
+          </form>
+        )}
 
         {/* Order summary + Trust card */}
         <aside className="space-y-6">
