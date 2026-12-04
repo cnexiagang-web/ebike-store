@@ -38,7 +38,7 @@ function OrderConfirmationContent() {
 
   useEffect(() => {
     try {
-      const raw = window.sessionStorage.getItem("ebike_last_order");
+      const raw = window.sessionStorage.getItem("renform_last_order");
       if (raw) {
         const parsed = JSON.parse(raw) as StoredOrder;
         if (!orderIdParam || parsed.orderId === orderIdParam) {
@@ -95,8 +95,8 @@ function OrderConfirmationContent() {
           <div className="flex items-start gap-2.5">
             <Truck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
             <p>
-              <strong>Neste steg:</strong> Vi pakker og sender el-sykkelen innen{" "}
-              {STORE_CONFIG.shipping.handlingDaysMin}–
+              <strong>Neste steg:</strong> Vi pakker og sender bestillingen din
+              innen {STORE_CONFIG.shipping.handlingDaysMin}–
               {STORE_CONFIG.shipping.handlingDaysMax} virkedager. Forventet
               leveringstid er {STORE_CONFIG.shipping.transitDaysMin}–
               {STORE_CONFIG.shipping.transitDaysMax} virkedager. Du betaler ved
