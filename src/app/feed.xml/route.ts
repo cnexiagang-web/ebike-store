@@ -1,5 +1,7 @@
-import { PRODUCTS } from "@/data/products";
+import { getLiveProducts } from "@/data/live-catalog";
 import { formatFeedPrice, STORE_CONFIG } from "@/config/store";
+
+export const dynamic = "force-dynamic";
 
 function escapeXml(value: string): string {
   return value
@@ -16,58 +18,63 @@ function cleanDescription(text: string): string {
 
 export async function GET() {
   const baseUrl = STORE_CONFIG.siteUrl;
+  const products = await getLiveProducts();
 
-  const itemsXml = PRODUCTS.flatMap((product) => {
-    const isMultiVariant = product.variants.length > 1;
+  const toAbs = (img: string) =>
+    img.startsWith("http") ? img : `${baseUrl}${img}`;
 
-    return product.variants.map((variant) => {
-      const productLink = isMultiVariant
-        ? `${baseUrl}/products/${product.slug}?variant=${encodeURIComponent(
-            variant.sku
-          )}`
-        : `${baseUrl}/products/${product.slug}`;
+  const itemsXml = products
+    .flatMap((product) => {
+      const isMultiVariant = product.variants.length > 1;
 
-      const itemTitle =
-        isMultiVariant && variant.title && variant.title !== "Standard"
-          ? `${product.title} – ${variant.title}`
-          : product.title;
+      return product.variants.map((variant) => {
+        const productLink = isMultiVariant
+          ? `${baseUrl}/products/${product.slug}?variant=${encodeURIComponent(
+              variant.sku
+            )}`
+          : `${baseUrl}/products/${product.slug}`;
 
-      const primaryImagePath = variant.image || product.images.primary;
-      const primaryImage = `${baseUrl}${primaryImagePath}`;
+        const itemTitle =
+          isMultiVariant && variant.title && variant.title !== "Standard"
+            ? `${product.title} – ${variant.title}`
+            : product.title;
 
-      // Google Merchant Center allows up to 10 additional_image_link entries per item
-      const additionalImages = product.images.gallery
-        .filter((img) => img !== primaryImagePath)
-        .slice(0, 10)
-        .map(
-          (img) =>
-            `      <g:additional_image_link>${escapeXml(
-              `${baseUrl}${img}`
-            )}</g:additional_image_link>`
-        )
-        .join("\n");
+        const primaryImagePath = variant.image || product.images.primary;
+        const primaryImage = toAbs(primaryImagePath);
 
-      const hasSale =
-        variant.compareAtPrice !== null &&
-        variant.compareAtPrice > variant.price;
+        // Google Merchant Center allows up to 10 additional_image_link entries per item
+        const additionalImages = product.images.gallery
+          .filter((img) => img !== primaryImagePath)
+          .slice(0, 10)
+          .map(
+            (img) =>
+              `      <g:additional_image_link>${escapeXml(
+                toAbs(img)
+              )}</g:additional_image_link>`
+          )
+          .join("\n");
 
-      const priceXml = hasSale
-        ? `      <g:price>${escapeXml(
-            formatFeedPrice(variant.compareAtPrice as number)
-          )}</g:price>
+        const hasSale =
+          variant.compareAtPrice !== null &&
+          variant.compareAtPrice > variant.price;
+
+        const priceXml = hasSale
+          ? `      <g:price>${escapeXml(
+              formatFeedPrice(variant.compareAtPrice as number)
+            )}</g:price>
       <g:sale_price>${escapeXml(formatFeedPrice(variant.price))}</g:sale_price>`
-        : `      <g:price>${escapeXml(formatFeedPrice(variant.price))}</g:price>`;
+          : `      <g:price>${escapeXml(formatFeedPrice(variant.price))}</g:price>`;
 
-      const itemGroupXml = isMultiVariant
-        ? `\n      <g:item_group_id>${escapeXml(product.sku)}</g:item_group_id>`
-        : "";
+        const itemGroupXml = isMultiVariant
+          ? `\n      <g:item_group_id>${escapeXml(product.sku)}</g:item_group_id>`
+          : "";
 
-      const colorValue = variant.color || product.color || "Standard";
-      const shippingService = product.bulkyItem
-        ? "Stykkgods / hjemlevering (Norge)"
-        : "Standard levering (Norge)";
+        const colorValue = variant.color || product.color || "Standard";
+        const shippingService = product.bulkyItem
+          ? "Stykkgods / hjemlevering (Norge)"
+          : "Standard levering (Norge)";
 
-      return `    <item>
+        return `    <item>
       <g:id>${escapeXml(variant.sku)}</g:id>${itemGroupXml}
       <g:title>${escapeXml(itemTitle.slice(0, 150))}</g:title>
       <g:description>${escapeXml(
@@ -75,8 +82,8 @@ export async function GET() {
       )}</g:description>
       <g:link>${escapeXml(productLink)}</g:link>
       <g:image_link>${escapeXml(primaryImage)}</g:image_link>${
-        additionalImages ? `\n${additionalImages}` : ""
-      }
+          additionalImages ? `\n${additionalImages}` : ""
+        }
       <g:availability>${escapeXml(variant.availability)}</g:availability>
 ${priceXml}
       <g:condition>${escapeXml(product.condition)}</g:condition>
@@ -101,8 +108,9 @@ ${priceXml}
         )}</g:price>
       </g:shipping>
     </item>`;
-    });
-  }).join("\n");
+      });
+    })
+    .join("\n");
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
@@ -119,7 +127,7 @@ ${itemsXml}
   return new Response(xml, {
     headers: {
       "Content-Type": "application/xml; charset=utf-8",
-      "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=600",
+      "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
     },
   });
 }
