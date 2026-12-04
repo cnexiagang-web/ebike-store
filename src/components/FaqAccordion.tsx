@@ -6,12 +6,12 @@ import { STORE_CONFIG } from "@/config/store";
 
 const FAQ_ITEMS = [
   {
-    q: "Hvordan fungerer Kontant ved levering (COD)?",
-    a: `Du legger inn bestillingen helt uten å oppgi kortinformasjon på nett. Du mottar ordrebekreftelse på e-post med ditt ordrenummer, og betaler totalbeløpet i NOK først når varene leveres (${STORE_CONFIG.payment.codFee} kr i oppkravsgebyr og ${STORE_CONFIG.shipping.shippingRate} kr i frakt).`,
+    q: "Hvilke betalingsmåter godtar dere?",
+    a: "Vi tilbyr sikker og kryptert nettbetaling via Stripe med Visa, Mastercard, Apple Pay og Google Pay (0 kr i betalingsgebyr). Alle betalinger er beskyttet med TLS/SSL-kryptering og 3D Secure. Vi lagrer aldri kortinformasjonen din.",
   },
   {
     q: "Hvordan leveres hvitevarer og større produkter?",
-    a: "Mindre produkter sendes som sporet pakke til utleveringssted eller dør. Større hvitevarer som kjøleskap, side-by-side og mobile klimaanlegg leveres gratis som stykkgods til fortauskant eller avtalt leveringspunkt. Transportøren kontakter deg på forhånd for å avtale tidspunkt.",
+    a: "Frakt er gratis (0 kr) i hele Fastlands-Norge. Mindre produkter sendes som sporet pakke til utleveringssted eller dør. Større hvitevarer som kjøleskap, side-by-side og mobile klimaanlegg leveres gratis som stykkgods til fortauskant eller avtalt leveringspunkt. Transportøren kontakter deg på forhånd for å avtale tidspunkt.",
   },
   {
     q: "Passer alle elektriske produkter til norsk strømnett?",
@@ -19,7 +19,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Hva skjer hvis jeg angrer eller ønsker å returnere en vare?",
-    a: `Du har ${STORE_CONFIG.returns.returnWindowDays} dagers åpent kjøp og 0 kr i returgebyr. Send oss en e-post på ${STORE_CONFIG.supportEmail} med ordrenummeret ditt. Ved retur av COD-bestillinger tilbakebetaler vi via bankoverføring innen ${STORE_CONFIG.returns.refundProcessingDays} virkedager etter mottak.`,
+    a: `Du har ${STORE_CONFIG.returns.returnWindowDays} dagers åpent kjøp og 0 kr i returgebyr. Send oss en e-post på ${STORE_CONFIG.supportEmail} med ordrenummeret ditt. Når returen er mottatt og kontrollert, tilbakebetaler vi hele beløpet til din opprinnelige betalingsmåte innen ${STORE_CONFIG.returns.refundProcessingDays} virkedager.`,
   },
   {
     q: "Hvilken garanti og reklamasjonsrett får jeg?",

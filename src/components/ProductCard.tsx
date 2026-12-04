@@ -21,7 +21,17 @@ export function ProductCard({ product }: ProductCardProps) {
 
   const handleQuickAdd = () => {
     if (product.availability !== "in_stock") return;
-    addItem(product.id, 1, product.variants[0]?.sku);
+    const v = product.variants[0];
+    addItem(product.id, 1, v?.sku, {
+      slug: product.slug,
+      title: product.title,
+      brand: product.brand,
+      color: v?.color || product.color,
+      price: v?.price ?? product.price,
+      image: v?.image || product.images.primary,
+      bulkyItem: product.bulkyItem,
+      multiVariant: product.variants.length > 1,
+    });
     setJustAdded(true);
     setTimeout(() => setJustAdded(false), 1800);
   };

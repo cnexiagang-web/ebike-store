@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Clock, Home, Mail, MapPin, Truck } from "lucide-react";
+import { Clock, CreditCard, Home, Mail, MapPin } from "lucide-react";
 import { STORE_CONFIG } from "@/config/store";
 
 export function Footer() {
@@ -26,8 +26,18 @@ export function Footer() {
               inkluderer 25 % mva og gratis levering i hele Norge.
             </p>
             <div className="inline-flex items-center gap-2 rounded-md border border-slate-800 bg-slate-900 px-3 py-2 text-xs text-emerald-400">
-              <Truck className="h-4 w-4 shrink-0" />
-              <span>Betalingsmåte: {STORE_CONFIG.payment.methodLabel}</span>
+              <CreditCard className="h-4 w-4 shrink-0" />
+              <span>Sikker betaling via Stripe</span>
+            </div>
+            <div className="flex flex-wrap gap-1.5 text-[11px] font-semibold text-slate-300">
+              {STORE_CONFIG.payment.methods.map((method) => (
+                <span
+                  key={method}
+                  className="rounded border border-slate-700 bg-slate-900 px-2 py-0.5"
+                >
+                  {method}
+                </span>
+              ))}
             </div>
           </div>
 
@@ -134,7 +144,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/payment-policy" className="hover:text-white">
-                  Betaling (Kontant ved levering)
+                  Betalingsvilkår
                 </Link>
               </li>
               <li>

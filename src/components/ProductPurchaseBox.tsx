@@ -8,11 +8,11 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  CreditCard,
   Maximize2,
   ShieldCheck,
   ShoppingBag,
   Truck,
-  Wallet,
   X,
 } from "lucide-react";
 import { CATEGORY_LABELS, Product } from "@/data/products";
@@ -108,7 +108,16 @@ export function ProductInteractiveView({
 
   const handleAdd = () => {
     if (!isAvailable) return;
-    addItem(product.id, quantity, activeVariant.sku);
+    addItem(product.id, quantity, activeVariant.sku, {
+      slug: product.slug,
+      title: product.title,
+      brand: product.brand,
+      color: activeVariant.color || activeVariant.title || product.color,
+      price: activeVariant.price,
+      image: activeVariant.image || product.images.primary,
+      bulkyItem: product.bulkyItem,
+      multiVariant: product.variants.length > 1,
+    });
     setAdded(true);
     setTimeout(() => setAdded(false), 3500);
   };
@@ -338,15 +347,15 @@ export function ProductInteractiveView({
           </ul>
         )}
 
-        {/* Transparent shipping & COD box (GMC required) */}
+        {/* Transparent shipping & payment box (GMC required) */}
         <div className="space-y-2.5 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm">
           <div className="flex items-start gap-2.5">
-            <Wallet className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+            <CreditCard className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
             <p className="text-slate-700">
               <strong className="font-semibold text-slate-900">
-                Betalingsmåte: {STORE_CONFIG.payment.methodLabel}
+                Betaling: {STORE_CONFIG.payment.methodLabel}
               </strong>{" "}
-              — 0 kr oppkravsgebyr. Ingen forskuddsbetaling på nett.
+              — kryptert og trygg betaling via Stripe (0 kr i betalingsgebyr).
             </p>
           </div>
           <div className="flex items-start gap-2.5">

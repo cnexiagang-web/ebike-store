@@ -9,6 +9,7 @@ interface ShopCatalogProps {
   products: Product[];
   brands: string[];
   initialCategory?: ProductCategory | "all";
+  initialBrand?: string;
 }
 
 type SortKey =
@@ -24,11 +25,12 @@ export function ShopCatalog({
   products,
   brands,
   initialCategory = "all",
+  initialBrand = "all",
 }: ShopCatalogProps) {
   const [selectedCategory, setSelectedCategory] = useState<
     ProductCategory | "all"
   >(initialCategory);
-  const [selectedBrand, setSelectedBrand] = useState<string>("all");
+  const [selectedBrand, setSelectedBrand] = useState<string>(initialBrand);
   const [sortBy, setSortBy] = useState<SortKey>("featured");
   const [query, setQuery] = useState("");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
