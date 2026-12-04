@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getLiveProducts } from "@/data/live-catalog";
 import { STORE_CONFIG } from "@/config/store";
-import { getStripe } from "@/lib/admin/stripe-config";
+import { getStripe, getStripeConfig } from "@/lib/admin/stripe-config";
 import { getSettings } from "@/lib/admin/settings";
 
 export const runtime = "nodejs";
@@ -14,6 +14,7 @@ interface CheckoutItemInput {
 
 interface CheckoutRequestBody {
   email?: string;
+  mode?: "embedded" | "hosted";
   items?: CheckoutItemInput[];
 }
 
@@ -30,7 +31,10 @@ export async function POST(request: Request) {
       );
     }
 
-    const stripe = await getStripe();
+    const [stripe, stripeCfg] = await Promise.all([
+      getStripe(),
+      getStripeConfig(),
+    ]);
     if (!stripe) {
       return NextResponse.json(
         {
@@ -55,7 +59,10 @@ export async function POST(request: Request) {
     const byId = new Map(liveProducts.map((p) => [p.id, p]));
     const bySku = new Map<
       string,
-      { product: (typeof liveProducts)[number]; variant: (typeof liveProducts)[number]["variants"][number] }
+      {
+        product: (typeof liveProducts)[number];
+        variant: (typeof liveProducts)[number]["variants"][number];
+      }
     >();
     for (const p of liveProducts) {
       for (const v of p.variants) {
@@ -72,7 +79,9 @@ export async function POST(request: Request) {
         (entry.productId ? bySku.get(entry.productId) : undefined) ||
         (() => {
           const p = entry.productId ? byId.get(entry.productId) : undefined;
-          return p && p.variants[0] ? { product: p, variant: p.variants[0] } : undefined;
+          return p && p.variants[0]
+            ? { product: p, variant: p.variants[0] }
+            : undefined;
         })();
 
       if (!hit) {
@@ -93,7 +102,9 @@ export async function POST(request: Request) {
       if (product.bulkyItem) hasBulky = true;
 
       const displayName =
-        product.variants.length > 1 && variant.title && variant.title !== "Standard"
+        product.variants.length > 1 &&
+        variant.title &&
+        variant.title !== "Standard"
           ? `${product.title} – ${variant.title}`
           : product.title;
 
@@ -129,20 +140,20 @@ export async function POST(request: Request) {
         ? body.email.trim()
         : undefined;
 
-    const session = await stripe.checkout.sessions.create({
-      mode: "payment",
-      locale: "nb",
+    const commonParams = {
+      mode: "payment" as const,
+      locale: "nb" as const,
       line_items: lineItems,
       ...(customerEmail ? { customer_email: customerEmail } : {}),
-      billing_address_collection: "auto",
+      billing_address_collection: "auto" as const,
       phone_number_collection: { enabled: true },
       shipping_address_collection: {
-        allowed_countries: ["NO"],
+        allowed_countries: ["NO" as const],
       },
       shipping_options: [
         {
           shipping_rate_data: {
-            type: "fixed_amount",
+            type: "fixed_amount" as const,
             fixed_amount: {
               amount: Math.round(STORE_CONFIG.shipping.shippingRate * 100),
               currency: STORE_CONFIG.currency.toLowerCase(),
@@ -150,13 +161,13 @@ export async function POST(request: Request) {
             display_name: shippingLabel,
             delivery_estimate: {
               minimum: {
-                unit: "business_day",
+                unit: "business_day" as const,
                 value:
                   STORE_CONFIG.shipping.handlingDaysMin +
                   STORE_CONFIG.shipping.transitDaysMin,
               },
               maximum: {
-                unit: "business_day",
+                unit: "business_day" as const,
                 value:
                   STORE_CONFIG.shipping.handlingDaysMax +
                   STORE_CONFIG.shipping.transitDaysMax,
@@ -165,6 +176,34 @@ export async function POST(request: Request) {
           },
         },
       ],
+    };
+
+    const publishableKey = (stripeCfg.publishableKey || "").trim();
+    const useEmbedded = Boolean(publishableKey) && body.mode !== "hosted";
+
+    if (useEmbedded) {
+      const session = await stripe.checkout.sessions.create({
+        ...commonParams,
+        ui_mode: "embedded",
+        return_url: `${baseUrl}/order-confirmation?session_id={CHECKOUT_SESSION_ID}`,
+      });
+
+      if (!session.client_secret) {
+        throw new Error("Kunne ikke opprette innebygd Stripe betalingssesjon.");
+      }
+
+      return NextResponse.json({
+        ok: true,
+        embedded: true,
+        clientSecret: session.client_secret,
+        publishableKey,
+        id: session.id,
+      });
+    }
+
+    const session = await stripe.checkout.sessions.create({
+      ...commonParams,
+      ui_mode: "hosted",
       success_url: `${baseUrl}/order-confirmation?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${baseUrl}/checkout?cancelled=1`,
     });
@@ -173,7 +212,12 @@ export async function POST(request: Request) {
       throw new Error("Kunne ikke opprette Stripe betalingssesjon.");
     }
 
-    return NextResponse.json({ ok: true, url: session.url, id: session.id });
+    return NextResponse.json({
+      ok: true,
+      embedded: false,
+      url: session.url,
+      id: session.id,
+    });
   } catch (err) {
     return NextResponse.json(
       {
