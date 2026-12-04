@@ -47,7 +47,6 @@ export async function POST(request: Request) {
 
     const body = (await request.json()) as CheckoutRequestBody;
     const rawItems = body.items;
-
     if (!Array.isArray(rawItems) || rawItems.length === 0) {
       return NextResponse.json(
         { error: "Handlekurven er tom." },
@@ -96,9 +95,11 @@ export async function POST(request: Request) {
       if (variant.availability !== "in_stock") {
         throw new Error(`Produktet er dessverre utsolgt: ${product.title}`);
       }
+
       if (!Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
         throw new Error(`Ugyldig antall for ${product.title}`);
       }
+
       if (product.bulkyItem) hasBulky = true;
 
       const displayName =
@@ -184,7 +185,9 @@ export async function POST(request: Request) {
     if (useEmbedded) {
       const session = await stripe.checkout.sessions.create({
         ...commonParams,
-        ui_mode: "embedded",
+        ui_mode: "embedded_page" as unknown as NonNullable<
+          Parameters<typeof stripe.checkout.sessions.create>[0]
+        >["ui_mode"],
         return_url: `${baseUrl}/order-confirmation?session_id={CHECKOUT_SESSION_ID}`,
       });
 
@@ -203,7 +206,6 @@ export async function POST(request: Request) {
 
     const session = await stripe.checkout.sessions.create({
       ...commonParams,
-      ui_mode: "hosted",
       success_url: `${baseUrl}/order-confirmation?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${baseUrl}/checkout?cancelled=1`,
     });
