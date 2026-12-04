@@ -1,0 +1,73 @@
+{
+  "shopName": "Renform",
+  "adminLogo": "renform",
+  "siteUrl": "https://www.renform.shop",
+  "email": "support@renform.shop",
+  "address": {
+    "street": "Langfjordsstranda 24",
+    "zip": "6360",
+    "city": "Åfarnes",
+    "country": "Norge"
+  },
+  "locale": "nb-NO",
+  "currency": "NOK",
+  "timeZone": "Europe/Oslo",
+  "vercelProjectUrl": "https://vercel.com/cnexi/ebike-store",
+  "merchantCenterUrl": "https://merchants.google.com/mc/overview?a=5919869851",
+  "googleAdsUrl": "",
+  "emailFrom": "Renform <support@renform.shop>",
+  "carriers": [
+    "Posten",
+    "Bring",
+    "PostNord",
+    "Helthjem",
+    "DHL",
+    "UPS",
+    "Annet"
+  ],
+  "defaults": {
+    "announcement": "Gratis frakt i hele Norge · Trygg betaling med kort, Apple Pay & Google Pay · 30 dagers åpent kjøp",
+    "ticker": "",
+    "heroKicker": "",
+    "heroLine1": "Kvalitetsprodukter for hjem og kjøkken —",
+    "heroLine2": "rask og gratis levering i Norge.",
+    "heroText": "",
+    "shipping": {
+      "standard": {
+        "label": "Standard levering (Norge)",
+        "small": 0,
+        "bulky": 0,
+        "min": 3,
+        "max": 7
+      },
+      "express": {
+        "label": "Ekspresslevering",
+        "small": 0,
+        "bulky": 0,
+        "min": 2,
+        "max": 4
+      }
+    },
+    "googleAdsId": "",
+    "googleAdsPurchaseLabel": "",
+    "checkoutEnabled": true
+  },
+  "sale": {
+    "enabled": false,
+    "percent": 0,
+    "start": "2000-01-01T00:00:00Z",
+    "end": "2000-01-01T00:00:00Z",
+    "label": "Tilbud",
+    "overrides": {}
+  },
+  "shippedEmail": {
+    "lang": "nb",
+    "subject": "Din bestilling #{number} er på vei",
+    "heading": "Bestillingen din er sendt",
+    "body": "Hei {firstName}, bestillingen din <strong>#{number}</strong> er nå sendt fra vårt lager{carrier}.",
+    "carrierPart": " med <strong>{carrier}</strong>",
+    "trackingLabel": "Sporingsnummer",
+    "trackLink": "Spor sendingen din",
+    "questions": "Har du spørsmål? Svar gjerne direkte på denne e-posten."
+  }
+}
