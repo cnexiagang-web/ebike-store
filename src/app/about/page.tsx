@@ -29,11 +29,11 @@ export default function AboutPage() {
           originalemballasje med 2 års garanti og full norsk reklamasjonsrett.
         </p>
         <p>
-          For å gi kundene våre maksimal trygghet tilbyr vi{" "}
-          <strong>{STORE_CONFIG.payment.methodLabel}</strong> uten
-          forskuddsbetaling og med {STORE_CONFIG.payment.codFee} kr i
-          oppkravsgebyr. Du mottar ordrebekreftelse på e-post, følger sendingen
-          med sporing, og betaler først ved levering.
+          For å gi kundene våre en enkel og trygg handleopplevelse tilbyr vi{" "}
+          <strong>{STORE_CONFIG.payment.methodLabel}</strong> gjennom Stripe
+          med {STORE_CONFIG.payment.fee} kr i betalingsgebyr og gratis frakt i
+          hele Fastlands-Norge. Du mottar kvittering på e-post med en gang og
+          følger sendingen med sporing helt frem.
         </p>
       </div>
 
