@@ -1,23 +1,27 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { CheckCircle2, Mail, Truck } from "lucide-react";
+import { AlertCircle, CheckCircle2, Mail, Truck } from "lucide-react";
 import { formatPrice, STORE_CONFIG } from "@/config/store";
+import { useCart } from "@/context/CartContext";
 
-interface StoredOrder {
+interface ConfirmedOrder {
   orderId: string;
-  createdAt: string;
-  paymentMethod: string;
-  customer: {
-    fullName: string;
-    email: string;
-    street: string;
-    postalCode: string;
-    city: string;
-    country: string;
-  };
+  paymentStatus: string;
+  email: string;
+  name: string;
+  address: {
+    line1?: string | null;
+    line2?: string | null;
+    postal_code?: string | null;
+    city?: string | null;
+    country?: string | null;
+  } | null;
+  subtotal: number;
+  shippingCost: number;
+  total: number;
   items: Array<{
     sku: string;
     title: string;
@@ -25,32 +29,99 @@ interface StoredOrder {
     unitPrice: number;
     lineTotal: number;
   }>;
-  subtotal: number;
-  shippingCost: number;
-  codFee: number;
-  total: number;
 }
 
 function OrderConfirmationContent() {
   const searchParams = useSearchParams();
-  const orderIdParam = searchParams.get("orderId");
-  const [order, setOrder] = useState<StoredOrder | null>(null);
+  const sessionId = searchParams.get("session_id");
+  const { clearCart } = useCart();
+
+  const [loading, setLoading] = useState(Boolean(sessionId));
+  const [order, setOrder] = useState<ConfirmedOrder | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const clearedRef = useRef(false);
 
   useEffect(() => {
-    try {
-      const raw = window.sessionStorage.getItem("renform_last_order");
-      if (raw) {
-        const parsed = JSON.parse(raw) as StoredOrder;
-        if (!orderIdParam || parsed.orderId === orderIdParam) {
-          setOrder(parsed);
-        }
-      }
-    } catch {
-      // Ignore storage errors
+    if (!sessionId) {
+      setLoading(false);
+      return;
     }
-  }, [orderIdParam]);
 
-  const displayOrderId = order?.orderId || orderIdParam;
+    let active = true;
+    fetch(`/api/checkout/confirm?session_id=${encodeURIComponent(sessionId)}`)
+      .then(async (res) => {
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || "Kunne ikke bekrefte bestillingen.");
+        }
+        return data.order as ConfirmedOrder;
+      })
+      .then((confirmed) => {
+        if (!active) return;
+        setOrder(confirmed);
+        if (!clearedRef.current) {
+          clearedRef.current = true;
+          clearCart();
+        }
+      })
+      .catch((err) => {
+        if (!active) return;
+        setError(
+          err instanceof Error
+            ? err.message
+            : "Kunne ikke laste ordrebekreftelse."
+        );
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [sessionId, clearCart]);
+
+  if (loading) {
+    return (
+      <div className="mx-auto max-w-3xl px-4 py-20 text-center text-sm text-slate-600">
+        Bekrefter betalingen din…
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="rounded-2xl border border-amber-200 bg-amber-50 p-8">
+          <div className="flex items-center gap-3 text-amber-900">
+            <AlertCircle className="h-7 w-7 text-amber-600" />
+            <h1 className="text-xl font-bold">
+              Kunne ikke hente ordrebekreftelse
+            </h1>
+          </div>
+          <p className="mt-3 text-sm text-amber-900">{error}</p>
+          <p className="mt-2 text-sm text-amber-800">
+            Kontakt oss gjerne på{" "}
+            <a
+              href={`mailto:${STORE_CONFIG.supportEmail}`}
+              className="font-semibold underline"
+            >
+              {STORE_CONFIG.supportEmail}
+            </a>{" "}
+            hvis beløpet er trukket.
+          </p>
+          <div className="mt-6 flex gap-3">
+            <Link
+              href="/shop"
+              className="rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700"
+            >
+              Tilbake til butikken
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8">
@@ -59,7 +130,7 @@ function OrderConfirmationContent() {
           <CheckCircle2 className="h-9 w-9 text-emerald-600" />
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
-              Bestilling mottatt
+              Betaling bekreftet
             </p>
             <h1 className="text-2xl font-bold text-slate-900">
               Takk for din bestilling!
@@ -67,11 +138,11 @@ function OrderConfirmationContent() {
           </div>
         </div>
 
-        {displayOrderId && (
+        {order?.orderId && (
           <div className="mt-6 rounded-xl bg-slate-50 p-4 text-sm">
             <span className="text-slate-600">Ordrenummer: </span>
             <strong className="font-mono text-base text-slate-900">
-              {displayOrderId}
+              #{order.orderId}
             </strong>
           </div>
         )}
@@ -80,9 +151,9 @@ function OrderConfirmationContent() {
           <div className="flex items-start gap-2.5">
             <Mail className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
             <p>
-              En ordrebekreftelse er sendt til{" "}
-              <strong>{order?.customer.email || "din e-postadresse"}</strong>.
-              Har du spørsmål, kontakt oss på{" "}
+              Kvittering og ordrebekreftelse sendes til{" "}
+              <strong>{order?.email || "din e-postadresse"}</strong>. Du mottar
+              også sporingsnummer så snart pakken sendes. Spørsmål? Kontakt{" "}
               <a
                 href={`mailto:${STORE_CONFIG.supportEmail}`}
                 className="font-medium text-emerald-700 underline"
@@ -95,12 +166,11 @@ function OrderConfirmationContent() {
           <div className="flex items-start gap-2.5">
             <Truck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
             <p>
-              <strong>Neste steg:</strong> Vi pakker og sender bestillingen din
-              innen {STORE_CONFIG.shipping.handlingDaysMin}–
+              <strong>Neste steg:</strong> Vi behandler og sender bestillingen
+              din innen {STORE_CONFIG.shipping.handlingDaysMin}–
               {STORE_CONFIG.shipping.handlingDaysMax} virkedager. Forventet
-              leveringstid er {STORE_CONFIG.shipping.transitDaysMin}–
-              {STORE_CONFIG.shipping.transitDaysMax} virkedager. Du betaler ved
-              levering ({STORE_CONFIG.payment.methodLabel}).
+              leveringstid i Norge er {STORE_CONFIG.shipping.transitDaysMin}–
+              {STORE_CONFIG.shipping.transitDaysMax} virkedager.
             </p>
           </div>
         </div>
@@ -111,9 +181,9 @@ function OrderConfirmationContent() {
               Ordresammendrag
             </h2>
             <ul className="mt-3 divide-y divide-slate-200 text-sm">
-              {order.items.map((item) => (
+              {order.items.map((item, idx) => (
                 <li
-                  key={item.sku}
+                  key={`${item.sku || item.title}-${idx}`}
                   className="flex justify-between py-2.5 text-slate-700"
                 >
                   <span>
@@ -128,32 +198,31 @@ function OrderConfirmationContent() {
 
             <dl className="mt-4 space-y-2 border-t border-slate-200 pt-4 text-sm">
               <div className="flex justify-between">
-                <dt className="text-slate-600">Frakt</dt>
+                <dt className="text-slate-600">Frakt (Norge)</dt>
                 <dd className="text-emerald-700">
                   {order.shippingCost === 0
                     ? "Gratis (0 kr)"
                     : formatPrice(order.shippingCost)}
                 </dd>
               </div>
-              <div className="flex justify-between">
-                <dt className="text-slate-600">Oppkravsgebyr (COD)</dt>
-                <dd className="text-emerald-700">0 kr</dd>
-              </div>
               <div className="flex justify-between border-t border-slate-200 pt-2 text-base font-bold text-slate-900">
-                <dt>Totalt å betale ved levering</dt>
+                <dt>Totalt betalt (inkl. 25 % mva)</dt>
                 <dd>{formatPrice(order.total)}</dd>
               </div>
             </dl>
 
-            <div className="mt-6 rounded-xl bg-slate-50 p-4 text-sm text-slate-700">
-              <p className="font-semibold text-slate-900">Leveringsadresse</p>
-              <p className="mt-1">{order.customer.fullName}</p>
-              <p>{order.customer.street}</p>
-              <p>
-                {order.customer.postalCode} {order.customer.city},{" "}
-                {order.customer.country}
-              </p>
-            </div>
+            {order.address && (
+              <div className="mt-6 rounded-xl bg-slate-50 p-4 text-sm text-slate-700">
+                <p className="font-semibold text-slate-900">Leveringsadresse</p>
+                {order.name && <p className="mt-1">{order.name}</p>}
+                {order.address.line1 && <p>{order.address.line1}</p>}
+                {order.address.line2 && <p>{order.address.line2}</p>}
+                <p>
+                  {order.address.postal_code} {order.address.city}
+                  {order.address.country ? `, ${order.address.country}` : ""}
+                </p>
+              </div>
+            )}
           </div>
         )}
 
