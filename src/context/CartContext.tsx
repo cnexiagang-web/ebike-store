@@ -1,17 +1,25 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState } from "react";
-import { getProductById, Product } from "@/data/products";
+import {
+  Product,
+  ProductVariant,
+  resolveProductVariant,
+} from "@/data/products";
 import { STORE_CONFIG } from "@/config/store";
 
 export interface CartEntry {
   productId: string;
+  variantSku: string;
   quantity: number;
 }
 
 export interface HydratedCartItem {
+  key: string;
   product: Product;
+  variant: ProductVariant;
   quantity: number;
+  unitPrice: number;
   lineTotal: number;
 }
 
@@ -23,13 +31,13 @@ interface CartContextValue {
   codFee: number;
   total: number;
   isHydrated: boolean;
-  addItem: (productId: string, quantity?: number) => void;
-  updateQuantity: (productId: string, quantity: number) => void;
-  removeItem: (productId: string) => void;
+  addItem: (productId: string, quantity?: number, variantSku?: string) => void;
+  updateQuantity: (variantSku: string, quantity: number) => void;
+  removeItem: (variantSku: string) => void;
   clearCart: () => void;
 }
 
-const STORAGE_KEY = "ebike_no_cart_v1";
+const STORAGE_KEY = "renform_no_cart_v1";
 
 const CartContext = createContext<CartContextValue | null>(null);
 
@@ -41,17 +49,29 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (raw) {
-        const parsed = JSON.parse(raw) as CartEntry[];
+        const parsed = JSON.parse(raw) as Array<Partial<CartEntry>>;
         if (Array.isArray(parsed)) {
-          setEntries(
-            parsed.filter(
-              (item) =>
-                typeof item.productId === "string" &&
-                typeof item.quantity === "number" &&
-                item.quantity > 0 &&
-                Boolean(getProductById(item.productId))
-            )
-          );
+          const valid: CartEntry[] = [];
+          for (const item of parsed) {
+            if (
+              typeof item.productId !== "string" ||
+              typeof item.quantity !== "number" ||
+              item.quantity <= 0
+            ) {
+              continue;
+            }
+            const resolved = resolveProductVariant(
+              item.productId,
+              typeof item.variantSku === "string" ? item.variantSku : undefined
+            );
+            if (!resolved) continue;
+            valid.push({
+              productId: resolved.product.id,
+              variantSku: resolved.variant.sku,
+              quantity: Math.min(10, Math.floor(item.quantity)),
+            });
+          }
+          setEntries(valid);
         }
       }
     } catch {
@@ -70,37 +90,48 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     }
   }, [entries, isHydrated]);
 
-  const addItem = (productId: string, quantity = 1) => {
-    if (!getProductById(productId) || quantity <= 0) return;
+  const addItem = (productId: string, quantity = 1, variantSku?: string) => {
+    const resolved = resolveProductVariant(productId, variantSku);
+    if (!resolved || quantity <= 0) return;
+    const targetSku = resolved.variant.sku;
+    const targetProductId = resolved.product.id;
+
     setEntries((prev) => {
-      const existing = prev.find((e) => e.productId === productId);
+      const existing = prev.find((e) => e.variantSku === targetSku);
       if (existing) {
         return prev.map((e) =>
-          e.productId === productId
+          e.variantSku === targetSku
             ? { ...e, quantity: Math.min(10, e.quantity + quantity) }
             : e
         );
       }
-      return [...prev, { productId, quantity: Math.min(10, quantity) }];
+      return [
+        ...prev,
+        {
+          productId: targetProductId,
+          variantSku: targetSku,
+          quantity: Math.min(10, quantity),
+        },
+      ];
     });
   };
 
-  const updateQuantity = (productId: string, quantity: number) => {
+  const updateQuantity = (variantSku: string, quantity: number) => {
     if (quantity <= 0) {
-      removeItem(productId);
+      removeItem(variantSku);
       return;
     }
     setEntries((prev) =>
       prev.map((e) =>
-        e.productId === productId
+        e.variantSku === variantSku
           ? { ...e, quantity: Math.min(10, quantity) }
           : e
       )
     );
   };
 
-  const removeItem = (productId: string) => {
-    setEntries((prev) => prev.filter((e) => e.productId !== productId));
+  const removeItem = (variantSku: string) => {
+    setEntries((prev) => prev.filter((e) => e.variantSku !== variantSku));
   };
 
   const clearCart = () => {
@@ -109,12 +140,16 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   const items: HydratedCartItem[] = entries
     .map((entry) => {
-      const product = getProductById(entry.productId);
-      if (!product) return null;
+      const resolved = resolveProductVariant(entry.productId, entry.variantSku);
+      if (!resolved) return null;
+      const { product, variant } = resolved;
       return {
+        key: variant.sku,
         product,
+        variant,
         quantity: entry.quantity,
-        lineTotal: product.price * entry.quantity,
+        unitPrice: variant.price,
+        lineTotal: variant.price * entry.quantity,
       };
     })
     .filter((item): item is HydratedCartItem => item !== null);
