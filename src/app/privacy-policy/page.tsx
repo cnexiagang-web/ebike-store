@@ -40,7 +40,7 @@ export default function PrivacyPolicyPage() {
           <p className="mt-2">
             Personopplysningene behandles for å oppfylle kjøpsavtalen med deg
             (GDPR art. 6 nr. 1 bokstav b), herunder utsendelse av
-            ordrebekreftelse, transport og levering av el-sykkel, samt
+            ordrebekreftelse, transport og levering av bestilte varer, samt
             håndtering av garanti, reklamasjon og retur (GDPR art. 6 nr. 1
             bokstav c).
           </p>
