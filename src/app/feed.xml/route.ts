@@ -10,52 +10,98 @@ function escapeXml(value: string): string {
     .replace(/'/g, "&apos;");
 }
 
+function cleanDescription(text: string): string {
+  return text.replace(/\s+/g, " ").trim().slice(0, 4900);
+}
+
 export async function GET() {
   const baseUrl = STORE_CONFIG.siteUrl;
 
-  const itemsXml = PRODUCTS.map((product) => {
-    const productLink = `${baseUrl}/products/${product.slug}`;
-    const primaryImage = `${baseUrl}${product.images.primary}`;
-    const additionalImages = product.images.gallery
-      .filter((img) => img !== product.images.primary)
-      .map(
-        (img) =>
-          `      <g:additional_image_link>${escapeXml(`${baseUrl}${img}`)}</g:additional_image_link>`
-      )
-      .join("\n");
+  const itemsXml = PRODUCTS.flatMap((product) => {
+    const isMultiVariant = product.variants.length > 1;
 
-    return `    <item>
-      <g:id>${escapeXml(product.sku)}</g:id>
-      <g:title>${escapeXml(product.title)}</g:title>
-      <g:description>${escapeXml(product.description)}</g:description>
+    return product.variants.map((variant) => {
+      const productLink = isMultiVariant
+        ? `${baseUrl}/products/${product.slug}?variant=${encodeURIComponent(
+            variant.sku
+          )}`
+        : `${baseUrl}/products/${product.slug}`;
+
+      const itemTitle =
+        isMultiVariant && variant.title && variant.title !== "Standard"
+          ? `${product.title} – ${variant.title}`
+          : product.title;
+
+      const primaryImagePath = variant.image || product.images.primary;
+      const primaryImage = `${baseUrl}${primaryImagePath}`;
+
+      // Google Merchant Center allows up to 10 additional_image_link entries per item
+      const additionalImages = product.images.gallery
+        .filter((img) => img !== primaryImagePath)
+        .slice(0, 10)
+        .map(
+          (img) =>
+            `      <g:additional_image_link>${escapeXml(
+              `${baseUrl}${img}`
+            )}</g:additional_image_link>`
+        )
+        .join("\n");
+
+      const hasSale =
+        variant.compareAtPrice !== null &&
+        variant.compareAtPrice > variant.price;
+
+      const priceXml = hasSale
+        ? `      <g:price>${escapeXml(
+            formatFeedPrice(variant.compareAtPrice as number)
+          )}</g:price>
+      <g:sale_price>${escapeXml(formatFeedPrice(variant.price))}</g:sale_price>`
+        : `      <g:price>${escapeXml(formatFeedPrice(variant.price))}</g:price>`;
+
+      const itemGroupXml = isMultiVariant
+        ? `\n      <g:item_group_id>${escapeXml(product.sku)}</g:item_group_id>`
+        : "";
+
+      const colorValue = variant.color || product.color || "Standard";
+      const shippingService = product.bulkyItem
+        ? "Stykkgods / hjemlevering (Norge)"
+        : "Standard levering (Norge)";
+
+      return `    <item>
+      <g:id>${escapeXml(variant.sku)}</g:id>${itemGroupXml}
+      <g:title>${escapeXml(itemTitle.slice(0, 150))}</g:title>
+      <g:description>${escapeXml(
+        cleanDescription(product.description)
+      )}</g:description>
       <g:link>${escapeXml(productLink)}</g:link>
       <g:image_link>${escapeXml(primaryImage)}</g:image_link>${
         additionalImages ? `\n${additionalImages}` : ""
       }
-      <g:availability>${escapeXml(product.availability)}</g:availability>
-      <g:price>${escapeXml(formatFeedPrice(product.price))}</g:price>
+      <g:availability>${escapeXml(variant.availability)}</g:availability>
+${priceXml}
       <g:condition>${escapeXml(product.condition)}</g:condition>
       <g:brand>${escapeXml(product.brand)}</g:brand>
-      <g:mpn>${escapeXml(product.mpn)}</g:mpn>${
-        product.gtin
-          ? `\n      <g:gtin>${escapeXml(product.gtin)}</g:gtin>`
-          : ""
-      }
-      <g:identifier_exists>${product.identifierExists ? "yes" : "no"}</g:identifier_exists>
-      <g:color>${escapeXml(product.color)}</g:color>
+      <g:mpn>${escapeXml(variant.sku)}</g:mpn>
+      <g:identifier_exists>${
+        product.identifierExists ? "yes" : "no"
+      }</g:identifier_exists>
+      <g:color>${escapeXml(colorValue)}</g:color>
       <g:google_product_category>${escapeXml(
-        "Sporting Goods > Outdoor Recreation > Cycling > Bicycles"
+        product.googleProductCategory
       )}</g:google_product_category>
       <g:product_type>${escapeXml(product.productType)}</g:product_type>
       <g:shipping_weight>${product.weightKg} kg</g:shipping_weight>
       <g:shipping>
-        <g:country>${escapeXml(STORE_CONFIG.businessAddress.countryCode)}</g:country>
-        <g:service>Standard levering (Norge)</g:service>
+        <g:country>${escapeXml(
+          STORE_CONFIG.businessAddress.countryCode
+        )}</g:country>
+        <g:service>${escapeXml(shippingService)}</g:service>
         <g:price>${escapeXml(
           formatFeedPrice(STORE_CONFIG.shipping.shippingRate)
         )}</g:price>
       </g:shipping>
     </item>`;
+    });
   }).join("\n");
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -64,7 +110,7 @@ export async function GET() {
     <title>${escapeXml(STORE_CONFIG.brandName)} – Produktfeed (Norge)</title>
     <link>${escapeXml(baseUrl)}</link>
     <description>${escapeXml(
-      `Godkjente 250W el-sykler fra ${STORE_CONFIG.brandName} i Norge.`
+      `Hvitevarer, kjøkkenmaskiner, smarthus og elektronikk fra ${STORE_CONFIG.brandName} i Norge.`
     )}</description>
 ${itemsXml}
   </channel>
