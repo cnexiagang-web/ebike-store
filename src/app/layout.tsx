@@ -9,14 +9,65 @@ import { getSettings } from "@/lib/admin/settings";
 
 const inter = Inter({ subsets: ["latin"] });
 
+const DEFAULT_TITLE = `${STORE_CONFIG.brandName} | Hvitevarer, kjøkkenutstyr og smarthus i Norge`;
+const DEFAULT_DESCRIPTION =
+  "Kjøp hvitevarer, kjøkkenmaskiner, kaffemaskiner, støvsugere, inneklima og smarthus i Norge med gratis levering, 30 dagers returrett og sikker betaling med Visa, Mastercard, Apple Pay og Google Pay.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(STORE_CONFIG.siteUrl),
+  applicationName: STORE_CONFIG.brandName,
   title: {
-    default: `${STORE_CONFIG.brandName} | Hvitevarer, kjøkkenutstyr og smarthus i Norge`,
+    default: DEFAULT_TITLE,
     template: `%s | ${STORE_CONFIG.brandName}`,
   },
-  description:
-    "Kjøp hvitevarer, kjøkkenmaskiner, kaffemaskiner, støvsugere, inneklima og smarthus i Norge med gratis levering, 30 dagers returrett og sikker betaling med Visa, Mastercard, Apple Pay og Google Pay.",
+  description: DEFAULT_DESCRIPTION,
+  keywords: [
+    "Renform",
+    "hvitevarer",
+    "hvitevarer på nett",
+    "kjøkkenmaskiner",
+    "espressomaskin",
+    "kombiskap",
+    "robotstøvsuger",
+    "støvsuger",
+    "airfryer",
+    "smarthus",
+    "inneklima",
+    "nettbutikk Norge",
+    "gratis frakt",
+  ],
+  authors: [{ name: STORE_CONFIG.legalBusinessName, url: STORE_CONFIG.siteUrl }],
+  creator: STORE_CONFIG.legalBusinessName,
+  publisher: STORE_CONFIG.legalBusinessName,
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
+  openGraph: {
+    type: "website",
+    locale: "nb_NO",
+    url: STORE_CONFIG.siteUrl,
+    siteName: STORE_CONFIG.brandName,
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   verification: STORE_CONFIG.googleSiteVerification
     ? { google: STORE_CONFIG.googleSiteVerification }
     : undefined,
@@ -33,9 +84,72 @@ export default async function RootLayout({
       ? settings.announcement.trim()
       : undefined;
 
+  const globalJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "OnlineStore",
+        "@id": `${STORE_CONFIG.siteUrl}/#organization`,
+        name: STORE_CONFIG.legalBusinessName,
+        url: STORE_CONFIG.siteUrl,
+        logo: `${STORE_CONFIG.siteUrl}/icon.svg`,
+        email: STORE_CONFIG.supportEmail,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: STORE_CONFIG.businessAddress.street,
+          postalCode: STORE_CONFIG.businessAddress.postalCode,
+          addressLocality: STORE_CONFIG.businessAddress.city,
+          addressRegion: STORE_CONFIG.businessAddress.region,
+          addressCountry: STORE_CONFIG.businessAddress.countryCode,
+        },
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "customer service",
+          email: STORE_CONFIG.supportEmail,
+          availableLanguage: ["nb", "no"],
+          areaServed: STORE_CONFIG.businessAddress.countryCode,
+        },
+        hasMerchantReturnPolicy: {
+          "@type": "MerchantReturnPolicy",
+          applicableCountry: STORE_CONFIG.businessAddress.countryCode,
+          returnPolicyCategory:
+            "https://schema.org/MerchantReturnFiniteReturnWindow",
+          merchantReturnDays: STORE_CONFIG.returns.returnWindowDays,
+          returnMethod: "https://schema.org/ReturnByMail",
+          returnFees:
+            STORE_CONFIG.returns.returnShippingResponsibility === "merchant"
+              ? "https://schema.org/FreeReturn"
+              : "https://schema.org/ReturnShippingFees",
+        },
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${STORE_CONFIG.siteUrl}/#website`,
+        url: STORE_CONFIG.siteUrl,
+        name: STORE_CONFIG.brandName,
+        inLanguage: STORE_CONFIG.locale,
+        publisher: {
+          "@id": `${STORE_CONFIG.siteUrl}/#organization`,
+        },
+        potentialAction: {
+          "@type": "SearchAction",
+          target: {
+            "@type": "EntryPoint",
+            urlTemplate: `${STORE_CONFIG.siteUrl}/shop?q={search_term_string}`,
+          },
+          "query-input": "required name=search_term_string",
+        },
+      },
+    ],
+  };
+
   return (
     <html lang={STORE_CONFIG.language}>
       <body className={`${inter.className} flex min-h-screen flex-col`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(globalJsonLd) }}
+        />
         <CartProvider>
           <StorefrontShell announcement={announcement}>
             {children}
