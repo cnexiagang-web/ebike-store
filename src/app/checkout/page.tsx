@@ -37,7 +37,7 @@ export default function CheckoutPage() {
           Ingen produkter i handlekurven
         </h1>
         <p className="mt-2 text-sm text-slate-600">
-          Legg til en el-sykkel før du går til kassen.
+          Legg til minst ett produkt før du går til kassen.
         </p>
         <Link
           href="/shop"
@@ -77,6 +77,7 @@ export default function CheckoutPage() {
           },
           items: items.map((i) => ({
             productId: i.product.id,
+            variantSku: i.variant.sku,
             quantity: i.quantity,
           })),
         }),
@@ -91,7 +92,7 @@ export default function CheckoutPage() {
 
       try {
         window.sessionStorage.setItem(
-          "ebike_last_order",
+          "renform_last_order",
           JSON.stringify(data.order)
         );
       } catch {
@@ -243,7 +244,7 @@ export default function CheckoutPage() {
             </div>
           </div>
 
-          {/* COD Payment Method (Pre-selected, transparent, no card fields) */}
+          {/* COD Payment Method */}
           <div className="border-t border-slate-200 pt-6">
             <h2 className="text-lg font-semibold text-slate-900">
               2. Betalingsmåte
@@ -260,7 +261,7 @@ export default function CheckoutPage() {
                     <strong className="text-slate-900">
                       {formatPrice(total)}
                     </strong>{" "}
-                    i NOK når el-sykkelen leveres.
+                    i NOK når varene leveres.
                   </p>
                 </div>
               </div>
@@ -328,15 +329,16 @@ export default function CheckoutPage() {
             Din bestilling
           </h2>
           <ul className="mt-4 divide-y divide-slate-200 text-sm">
-            {items.map(({ product, quantity, lineTotal }) => (
+            {items.map(({ key, product, variant, quantity, lineTotal }) => (
               <li
-                key={product.id}
+                key={key}
                 className="flex items-start justify-between gap-3 py-3"
               >
                 <div>
                   <p className="font-medium text-slate-900">{product.title}</p>
                   <p className="text-xs text-slate-500">
-                    Antall: {quantity} · SKU: {product.sku}
+                    {product.variants.length > 1 ? `${variant.title} · ` : ""}
+                    Antall: {quantity} · SKU: {variant.sku}
                   </p>
                 </div>
                 <span className="shrink-0 font-semibold text-slate-900">
@@ -356,7 +358,9 @@ export default function CheckoutPage() {
             <div className="flex justify-between">
               <dt className="text-slate-600">Frakt (Norge)</dt>
               <dd className="font-medium text-emerald-700">
-                {shippingCost === 0 ? "Gratis (0 kr)" : formatPrice(shippingCost)}
+                {shippingCost === 0
+                  ? "Gratis (0 kr)"
+                  : formatPrice(shippingCost)}
               </dd>
             </div>
             <div className="flex justify-between">
