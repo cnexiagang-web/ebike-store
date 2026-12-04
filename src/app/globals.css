@@ -44,6 +44,15 @@
   }
 }
 
+@keyframes brandMarqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
 .animate-product-reveal {
   animation: productRevealIn 0.58s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
@@ -57,13 +66,27 @@
   animation: heroProgressFill linear forwards;
 }
 
+.brand-marquee-track {
+  animation: brandMarqueeScroll 58s linear infinite;
+  will-change: transform;
+}
+
+.brand-marquee-wrap:hover .brand-marquee-track,
+.brand-marquee-wrap:focus-within .brand-marquee-track {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-product-reveal,
   .animate-hero-showcase,
-  .animate-hero-progress {
+  .animate-hero-progress,
+  .brand-marquee-track {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
     filter: none !important;
+  }
+  .brand-marquee-wrap {
+    overflow-x: auto;
   }
 }

@@ -2,23 +2,22 @@ import Link from "next/link";
 import {
   ArrowRight,
   CheckCircle2,
-  Package,
+  CreditCard,
   RotateCcw,
   ShieldCheck,
   Sparkles,
   Truck,
 } from "lucide-react";
-import {
-  CATEGORIES,
-  getAllBrands,
-  PRODUCTS,
-  ProductCategory,
-} from "@/data/products";
+import { CATEGORIES, ProductCategory } from "@/data/products";
+import { getLiveBrands, getLiveProducts } from "@/data/live-catalog";
 import { STORE_CONFIG } from "@/config/store";
 import { HeroProductShowcase } from "@/components/HeroProductShowcase";
+import { BrandMarquee } from "@/components/BrandMarquee";
 import { HomepageCatalogSection } from "@/components/HomepageCatalogSection";
 import { ComparisonTable } from "@/components/ComparisonTable";
 import { FaqAccordion } from "@/components/FaqAccordion";
+
+export const revalidate = 300;
 
 const FEATURED_CATEGORY_IDS: ProductCategory[] = [
   "kjoleskap",
@@ -42,22 +41,23 @@ const HERO_PREFERRED_SLUGS = [
   "ninja-af180euwh",
 ];
 
-export default function HomePage() {
-  const minPrice = Math.min(...PRODUCTS.map((p) => p.price));
-  const brandCount = getAllBrands().length;
+export default async function HomePage() {
+  const products = await getLiveProducts();
+  const brands = await getLiveBrands(products);
+  const minPrice =
+    products.length > 0 ? Math.min(...products.map((p) => p.price)) : 0;
 
   const preferredHero = HERO_PREFERRED_SLUGS.map((slug) =>
-    PRODUCTS.find((p) => p.slug === slug)
-  ).filter((p): p is (typeof PRODUCTS)[number] => Boolean(p));
+    products.find((p) => p.slug === slug)
+  ).filter((p): p is (typeof products)[number] => Boolean(p));
 
   const heroProducts =
-    preferredHero.length >= 6 ? preferredHero : PRODUCTS.slice(0, 10);
+    preferredHero.length >= 6 ? preferredHero : products.slice(0, 10);
 
   const categoryCards = FEATURED_CATEGORY_IDS.map((catId) => {
     const meta = CATEGORIES.find((c) => c.id === catId);
-    const items = PRODUCTS.filter((p) => p.category === catId);
-    const sample =
-      items.find((p) => p.featured) ?? items[0];
+    const items = products.filter((p) => p.category === catId);
+    const sample = items.find((p) => p.featured) ?? items[0];
     if (!meta || !sample) return null;
     return {
       category: meta.id,
@@ -73,13 +73,13 @@ export default function HomePage() {
   )
     .map((c) => ({
       ...c,
-      count: PRODUCTS.filter((p) => p.category === c.id).length,
+      count: products.filter((p) => p.category === c.id).length,
     }))
     .filter((c) => c.count > 0);
 
   const featuredComparison = [
-    ...PRODUCTS.filter((p) => p.featured),
-    ...PRODUCTS.filter((p) => !p.featured),
+    ...products.filter((p) => p.featured),
+    ...products.filter((p) => !p.featured),
   ];
 
   return (
@@ -96,21 +96,21 @@ export default function HomePage() {
             <div className="lg:col-span-6">
               <p className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-300">
                 <Sparkles className="h-3.5 w-3.5" />
-                {PRODUCTS.length} produkter på lager · {brandCount} kjente
+                {products.length} produkter på lager · {brands.length} kjente
                 merkevarer
               </p>
               <h1 className="mt-5 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:leading-[1.1]">
-                Kvalitetsprodukter for hjem og kjøkken — betal trygt ved
-                levering.
+                Kvalitetsprodukter for hjem og kjøkken — gratis levering i hele
+                Norge.
               </h1>
               <p className="mt-5 text-base leading-relaxed text-slate-300 sm:text-lg">
                 Hos {STORE_CONFIG.brandName} finner du hvitevarer,
                 kjøkkenmaskiner, espressomaskiner, støvsugere, inneklima og
-                smarthus fra ledende merker. Alt leveres rett hjem i Norge med{" "}
+                smarthus fra ledende merker. Betal enkelt og trygt med{" "}
                 <strong className="font-semibold text-white">
-                  {STORE_CONFIG.payment.methodLabel}
+                  Visa, Mastercard, Apple Pay eller Google Pay
                 </strong>{" "}
-                og 0 kr i oppkravsgebyr.
+                (0 kr i gebyr og gratis frakt).
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3.5">
@@ -118,7 +118,7 @@ export default function HomePage() {
                   href="#alle-produkter"
                   className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/20 transition-all hover:bg-emerald-400"
                 >
-                  Utforsk alle {PRODUCTS.length} produkter
+                  Utforsk alle {products.length} produkter
                   <ArrowRight className="h-4 w-4" />
                 </a>
                 <Link
@@ -135,8 +135,8 @@ export default function HomePage() {
                   i Norge
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-400" />0 kr
-                  oppkravsgebyr
+                  <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                  Kryptert Stripe-betaling
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircle2 className="h-4 w-4 text-emerald-400" />
@@ -149,7 +149,7 @@ export default function HomePage() {
             <div className="lg:col-span-6">
               <HeroProductShowcase
                 products={heroProducts}
-                totalProducts={PRODUCTS.length}
+                totalProducts={products.length}
                 minPrice={minPrice}
               />
             </div>
@@ -172,13 +172,14 @@ export default function HomePage() {
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <Package className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
+              <CreditCard className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
               <div>
                 <h2 className="text-sm font-semibold text-white">
-                  Kontant ved levering (COD)
+                  Sikker kort- &amp; mobilbetaling
                 </h2>
                 <p className="mt-1 text-xs text-slate-400">
-                  Ingen forhåndsbetaling på nett. 0 kr i oppkravsgebyr.
+                  Visa, Mastercard, Apple Pay &amp; Google Pay via Stripe. 0 kr
+                  gebyr.
                 </p>
               </div>
             </div>
@@ -189,7 +190,7 @@ export default function HomePage() {
                   {STORE_CONFIG.returns.returnWindowDays} dagers returrett
                 </h2>
                 <p className="mt-1 text-xs text-slate-400">
-                  0 kr returgebyr. Refusjon via bankoverføring innen{" "}
+                  0 kr returgebyr. Refusjon til opprinnelig betalingsmåte innen{" "}
                   {STORE_CONFIG.returns.refundProcessingDays} virkedager.
                 </p>
               </div>
@@ -210,6 +211,9 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Infinite Sliding Brand Logos Marquee */}
+      <BrandMarquee availableBrands={brands} />
+
       {/* Visual Category Showcase */}
       <section className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
@@ -225,7 +229,7 @@ export default function HomePage() {
             href="/shop"
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 hover:text-emerald-800"
           >
-            Åpne hele katalogen ({PRODUCTS.length})
+            Åpne hele katalogen ({products.length})
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
@@ -284,7 +288,7 @@ export default function HomePage() {
       </section>
 
       {/* Filterable Product Catalog */}
-      <HomepageCatalogSection products={PRODUCTS} />
+      <HomepageCatalogSection products={products} />
 
       {/* Comparison Table of Featured Products */}
       <section className="border-t border-slate-200 bg-white py-16">
@@ -302,32 +306,32 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* How COD works + FAQ */}
+      {/* How ordering works + FAQ */}
       <section className="border-t border-slate-200 bg-slate-50 py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <h2 className="text-2xl font-bold tracking-tight text-slate-900">
-              Enkel og trygg bestilling uten forhåndsbetaling
+              Enkel og trygg bestilling i hele Norge
             </h2>
             <p className="mt-2 text-sm text-slate-600">
-              Hos {STORE_CONFIG.brandName} betaler du først når varene leveres.
-              Ingen kortinformasjon lagres eller belastes i kassen.
+              Hos {STORE_CONFIG.brandName} handler du trygt med kryptert
+              Stripe-betaling, tydelige priser inkl. 25 % mva og gratis frakt.
             </p>
           </div>
 
           <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
             {[
               {
-                step: "1. Bestill på nett",
-                desc: "Velg produktene du ønsker, legg i handlekurven og oppgi leveringsadresse og e-post i kassen. Du mottar ordrebekreftelse på e-post med ditt ordrenummer.",
+                step: "1. Velg produkter",
+                desc: "Utforsk våre 13 kategorier, legg varene i handlekurven og gå videre til kassen. Alle priser inkluderer 25 % mva og gratis frakt.",
               },
               {
-                step: "2. Rask utsendelse fra lager",
-                desc: `Bestillinger behandles innen ${STORE_CONFIG.shipping.handlingDaysMin}–${STORE_CONFIG.shipping.handlingDaysMax} virkedager og sendes med sporing (${STORE_CONFIG.shipping.transitDaysMin}–${STORE_CONFIG.shipping.transitDaysMax} virkedager leveringstid i Norge).`,
+                step: "2. Sikker betaling via Stripe",
+                desc: "Betal trygt med Visa, Mastercard, Apple Pay eller Google Pay (0 kr gebyr). Betalingen er beskyttet med TLS/SSL-kryptering og 3D Secure.",
               },
               {
-                step: "3. Betal ved levering",
-                desc: "Betal nøyaktig beløp i NOK ved mottak (0 kr i frakt og 0 kr i oppkravsgebyr). Større hvitevarer varsles på forhånd av transportør.",
+                step: "3. Rask og sporet levering",
+                desc: `Vi sender innen ${STORE_CONFIG.shipping.handlingDaysMin}–${STORE_CONFIG.shipping.handlingDaysMax} virkedager (${STORE_CONFIG.shipping.transitDaysMin}–${STORE_CONFIG.shipping.transitDaysMax} virkedager leveringstid). Større hvitevarer varsles på forhånd av transportør.`,
               },
             ].map((item) => (
               <div

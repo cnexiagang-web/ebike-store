@@ -42,8 +42,7 @@ export default function ShippingPolicyPage() {
                 : formatPrice(shipping.shippingRate)}
             </strong>{" "}
             på alle bestillinger i Norge – både pakker og stykkgods. Det
-            tilkommer ingen skjulte ekspedisjonsgebyrer eller oppkravsgebyrer
-            (0 kr for Kontant ved levering / COD).
+            tilkommer ingen skjulte ekspedisjonsgebyrer eller betalingsgebyrer.
           </p>
         </section>
 

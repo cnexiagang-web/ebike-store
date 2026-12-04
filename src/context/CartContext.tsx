@@ -7,17 +7,32 @@ import {
   resolveProductVariant,
 } from "@/data/products";
 import { STORE_CONFIG } from "@/config/store";
+import { sendEvent } from "@/components/admin/Tracker";
 
 export interface CartEntry {
   productId: string;
   variantSku: string;
   quantity: number;
+  /** Optional snapshot so admin-created or live-repriced items render accurately in cart */
+  snapshot?: {
+    slug: string;
+    title: string;
+    brand: string;
+    color: string;
+    price: number;
+    image: string;
+    bulkyItem: boolean;
+    multiVariant: boolean;
+  };
 }
 
 export interface HydratedCartItem {
   key: string;
-  product: Product;
-  variant: ProductVariant;
+  product: Pick<
+    Product,
+    "id" | "slug" | "title" | "brand" | "bulkyItem" | "images"
+  > & { multiVariant: boolean };
+  variant: Pick<ProductVariant, "id" | "sku" | "title" | "color" | "price" | "image">;
   quantity: number;
   unitPrice: number;
   lineTotal: number;
@@ -28,10 +43,14 @@ interface CartContextValue {
   itemCount: number;
   subtotal: number;
   shippingCost: number;
-  codFee: number;
   total: number;
   isHydrated: boolean;
-  addItem: (productId: string, quantity?: number, variantSku?: string) => void;
+  addItem: (
+    productId: string,
+    quantity?: number,
+    variantSku?: string,
+    liveSnapshot?: CartEntry["snapshot"]
+  ) => void;
   updateQuantity: (variantSku: string, quantity: number) => void;
   removeItem: (variantSku: string) => void;
   clearCart: () => void;
@@ -64,12 +83,21 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
               item.productId,
               typeof item.variantSku === "string" ? item.variantSku : undefined
             );
-            if (!resolved) continue;
-            valid.push({
-              productId: resolved.product.id,
-              variantSku: resolved.variant.sku,
-              quantity: Math.min(10, Math.floor(item.quantity)),
-            });
+            if (resolved) {
+              valid.push({
+                productId: resolved.product.id,
+                variantSku: resolved.variant.sku,
+                quantity: Math.min(10, Math.floor(item.quantity)),
+                snapshot: item.snapshot,
+              });
+            } else if (item.snapshot && typeof item.variantSku === "string") {
+              valid.push({
+                productId: item.productId,
+                variantSku: item.variantSku,
+                quantity: Math.min(10, Math.floor(item.quantity)),
+                snapshot: item.snapshot,
+              });
+            }
           }
           setEntries(valid);
         }
@@ -90,18 +118,40 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     }
   }, [entries, isHydrated]);
 
-  const addItem = (productId: string, quantity = 1, variantSku?: string) => {
+  const addItem = (
+    productId: string,
+    quantity = 1,
+    variantSku?: string,
+    liveSnapshot?: CartEntry["snapshot"]
+  ) => {
+    if (quantity <= 0) return;
     const resolved = resolveProductVariant(productId, variantSku);
-    if (!resolved || quantity <= 0) return;
-    const targetSku = resolved.variant.sku;
-    const targetProductId = resolved.product.id;
+    if (!resolved && !liveSnapshot) return;
+
+    const targetSku = resolved ? resolved.variant.sku : variantSku || productId;
+    const targetProductId = resolved ? resolved.product.id : productId;
+    const handle = liveSnapshot?.slug || resolved?.product.slug || "";
+
+    // Track anonymous add-to-cart event for /admin overview funnel
+    if (typeof window !== "undefined") {
+      sendEvent({
+        e: "atc",
+        p: window.location.pathname,
+        h: handle,
+        q: quantity,
+      });
+    }
 
     setEntries((prev) => {
       const existing = prev.find((e) => e.variantSku === targetSku);
       if (existing) {
         return prev.map((e) =>
           e.variantSku === targetSku
-            ? { ...e, quantity: Math.min(10, e.quantity + quantity) }
+            ? {
+                ...e,
+                quantity: Math.min(10, e.quantity + quantity),
+                snapshot: liveSnapshot ?? e.snapshot,
+              }
             : e
         );
       }
@@ -111,6 +161,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
           productId: targetProductId,
           variantSku: targetSku,
           quantity: Math.min(10, quantity),
+          snapshot: liveSnapshot,
         },
       ];
     });
@@ -139,26 +190,70 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   };
 
   const items: HydratedCartItem[] = entries
-    .map((entry) => {
+    .map((entry): HydratedCartItem | null => {
       const resolved = resolveProductVariant(entry.productId, entry.variantSku);
-      if (!resolved) return null;
-      const { product, variant } = resolved;
-      return {
-        key: variant.sku,
-        product,
-        variant,
-        quantity: entry.quantity,
-        unitPrice: variant.price,
-        lineTotal: variant.price * entry.quantity,
-      };
+      const snap = entry.snapshot;
+      if (resolved) {
+        const { product, variant } = resolved;
+        const unitPrice = snap?.price && snap.price > 0 ? snap.price : variant.price;
+        const img = snap?.image || variant.image || product.images.primary;
+        return {
+          key: variant.sku,
+          product: {
+            id: product.id,
+            slug: product.slug,
+            title: snap?.title || product.title,
+            brand: snap?.brand || product.brand,
+            bulkyItem: snap?.bulkyItem ?? product.bulkyItem,
+            images: { primary: img, gallery: [img] },
+            multiVariant: product.variants.length > 1,
+          },
+          variant: {
+            id: variant.id,
+            sku: variant.sku,
+            title: snap?.color || variant.title,
+            color: snap?.color || variant.color,
+            price: unitPrice,
+            image: img,
+          },
+          quantity: entry.quantity,
+          unitPrice,
+          lineTotal: unitPrice * entry.quantity,
+        };
+      }
+      if (snap) {
+        return {
+          key: entry.variantSku,
+          product: {
+            id: entry.productId,
+            slug: snap.slug,
+            title: snap.title,
+            brand: snap.brand,
+            bulkyItem: snap.bulkyItem,
+            images: { primary: snap.image, gallery: [snap.image] },
+            multiVariant: snap.multiVariant,
+          },
+          variant: {
+            id: entry.variantSku,
+            sku: entry.variantSku,
+            title: snap.color,
+            color: snap.color,
+            price: snap.price,
+            image: snap.image,
+          },
+          quantity: entry.quantity,
+          unitPrice: snap.price,
+          lineTotal: snap.price * entry.quantity,
+        };
+      }
+      return null;
     })
     .filter((item): item is HydratedCartItem => item !== null);
 
   const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
   const subtotal = items.reduce((sum, item) => sum + item.lineTotal, 0);
   const shippingCost = items.length > 0 ? STORE_CONFIG.shipping.shippingRate : 0;
-  const codFee = items.length > 0 ? STORE_CONFIG.payment.codFee : 0;
-  const total = subtotal + shippingCost + codFee;
+  const total = subtotal + shippingCost;
 
   return (
     <CartContext.Provider
@@ -167,7 +262,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         itemCount,
         subtotal,
         shippingCost,
-        codFee,
         total,
         isHydrated,
         addItem,

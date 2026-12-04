@@ -23,9 +23,11 @@ export const STORE_CONFIG = {
   vatIncluded: true,
   vatRatePercent: 25,
   payment: {
-    methodLabel: "Kontant ved levering (Postoppkrav / COD)",
-    shortLabel: "Betal ved levering (COD)",
-    codFee: 0,
+    providerName: "Stripe",
+    methodLabel: "Kortbetaling (Visa, Mastercard, Apple Pay & Google Pay)",
+    shortLabel: "Sikker kortbetaling (Stripe)",
+    methods: ["Visa", "Mastercard", "Apple Pay", "Google Pay"],
+    fee: 0,
     acceptedCurrencies: ["NOK"],
   },
   shipping: {
@@ -46,7 +48,8 @@ export const STORE_CONFIG = {
     refundProcessingDays: 5,
     restockingFee: 0,
     returnShippingResponsibility: "customer" as "customer" | "merchant",
-    refundMethod: "Bankoverføring til oppgitt kontonummer",
+    refundMethod:
+      "Tilbakebetaling til opprinnelig betalingsmåte (Visa, Mastercard, Apple Pay eller Google Pay)",
   },
   googleSiteVerification:
     process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||

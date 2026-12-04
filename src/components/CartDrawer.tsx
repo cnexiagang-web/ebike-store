@@ -68,12 +68,11 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
           ) : (
             <ul className="divide-y divide-slate-200">
               {items.map(({ key, product, variant, quantity, lineTotal }) => {
-                const href =
-                  product.variants.length > 1
-                    ? `/products/${product.slug}?variant=${encodeURIComponent(
-                        variant.sku
-                      )}`
-                    : `/products/${product.slug}`;
+                const href = product.multiVariant
+                  ? `/products/${product.slug}?variant=${encodeURIComponent(
+                      variant.sku
+                    )}`
+                  : `/products/${product.slug}`;
                 return (
                   <li key={key} className="flex gap-4 py-4">
                     <Link
@@ -150,19 +149,19 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                 </span>
               </div>
               <div className="flex justify-between text-slate-600">
-                <span>Frakt &amp; oppkrav (COD)</span>
+                <span>Frakt (Norge)</span>
                 <span className="font-medium text-emerald-700">
                   Gratis (0 kr)
                 </span>
               </div>
               <div className="flex justify-between border-t border-slate-200 pt-2 text-base font-bold text-slate-900">
-                <span>Totalt ved levering</span>
+                <span>Totalt (inkl. mva)</span>
                 <span>{formatPrice(total)}</span>
               </div>
             </div>
 
             <p className="mt-2.5 text-xs text-slate-500">
-              {STORE_CONFIG.payment.methodLabel} · Ingen forhåndsbetaling
+              {STORE_CONFIG.payment.shortLabel} · Visa, Mastercard, Apple Pay &amp; Google Pay
             </p>
 
             <div className="mt-4 grid grid-cols-2 gap-2.5">

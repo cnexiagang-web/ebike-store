@@ -16,7 +16,13 @@ const NAV_LINKS = [
   { href: "/contact", label: "Kontakt" },
 ];
 
-export function Header() {
+interface HeaderProps {
+  announcement?: string;
+}
+
+const DEFAULT_ANNOUNCEMENT = `Gratis frakt i hele Norge · Trygg betaling med Visa, Mastercard, Apple Pay & Google Pay · ${STORE_CONFIG.returns.returnWindowDays} dagers åpent kjøp`;
+
+export function Header({ announcement }: HeaderProps) {
   const { itemCount } = useCart();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -24,12 +30,9 @@ export function Header() {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
-        {/* Top compliance & trust strip */}
+        {/* Top compliance & trust strip (editable from /admin/settings) */}
         <div className="bg-slate-950 px-4 py-2 text-center text-xs text-slate-200">
-          <span>
-            Gratis frakt i hele Norge · {STORE_CONFIG.payment.methodLabel} (0 kr
-            gebyr) · {STORE_CONFIG.returns.returnWindowDays} dagers åpent kjøp
-          </span>
+          <span>{announcement || DEFAULT_ANNOUNCEMENT}</span>
         </div>
 
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">

@@ -26,10 +26,11 @@ export default function PrivacyPolicyPage() {
             Når du legger inn en bestilling eller kontakter oss på{" "}
             {STORE_CONFIG.domain}, samler vi kun inn opplysninger som er
             nødvendige for å levere varen og yte kundeservice: navn,
-            e-postadresse, leveringsadresse (gateadresse, postnummer, poststed)
-            og eventuelle leveringsbeskjeder. Vi samler ikke inn eller lagrer
-            betalingskortinformasjon, da alle kjøp betales med Kontant ved
-            levering (COD).
+            e-postadresse, telefonnummer og leveringsadresse (gateadresse,
+            postnummer, poststed). Betalingskortinformasjon behandles direkte og
+            kryptert av vår betalingsleverandør Stripe (PCI DSS Level 1) og
+            lagres aldri på våre servere. Vi benytter i tillegg anonym,
+            informasjonskapselfri besøksstatistikk uten lagring av rå IP-adresser.
           </p>
         </section>
 
@@ -52,8 +53,9 @@ export default function PrivacyPolicyPage() {
           </h2>
           <p className="mt-2">
             Vi selger aldri dine personopplysninger. Opplysninger deles kun med
+            betalingsleverandør (Stripe) for å gjennomføre sikker betaling,
             transportpartner for levering av bestillingen din, samt teknisk
-            e-postleverandør for utsendelse av ordrebekreftelse.
+            e-postleverandør for utsendelse av ordre- og sporingsbekreftelse.
           </p>
         </section>
 
