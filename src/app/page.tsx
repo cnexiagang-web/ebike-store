@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -18,6 +19,29 @@ import { ComparisonTable } from "@/components/ComparisonTable";
 import { FaqAccordion } from "@/components/FaqAccordion";
 
 export const revalidate = 300;
+
+const HOME_TITLE = `${STORE_CONFIG.brandName} | Hvitevarer, kjøkkenutstyr og smarthus i Norge`;
+const HOME_DESCRIPTION =
+  "Kjøp hvitevarer, kjøkkenmaskiner, espressomaskiner, støvsugere, airfryere, inneklima og smarthus fra 45 kjente merker. Gratis frakt i hele Norge og 30 dagers åpent kjøp.";
+
+export const metadata: Metadata = {
+  title: { absolute: HOME_TITLE },
+  description: HOME_DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "nb_NO",
+    url: STORE_CONFIG.siteUrl,
+    siteName: STORE_CONFIG.brandName,
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+  },
+};
 
 const FEATURED_CATEGORY_IDS: ProductCategory[] = [
   "kjoleskap",
@@ -82,8 +106,74 @@ export default async function HomePage() {
     ...products.filter((p) => !p.featured),
   ];
 
+  const homeJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "Hvilke betalingsmåter godtar dere?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Vi tilbyr sikker og kryptert nettbetaling via Stripe med Visa, Mastercard, Apple Pay og Google Pay (0 kr i betalingsgebyr). Alle betalinger er beskyttet med TLS/SSL-kryptering og 3D Secure. Vi lagrer aldri kortinformasjonen din.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Hvordan leveres hvitevarer og større produkter?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Frakt er gratis (0 kr) i hele Fastlands-Norge. Mindre produkter sendes som sporet pakke til utleveringssted eller dør. Større hvitevarer som kjøleskap, side-by-side og mobile klimaanlegg leveres gratis som stykkgods til fortauskant eller avtalt leveringspunkt. Transportøren kontakter deg på forhånd for å avtale tidspunkt.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Passer alle elektriske produkter til norsk strømnett?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Ja. Alle hvitevarer, kjøkkenmaskiner, støvsugere, klimaanlegg og elektronikk er CE-merket europeiske modeller tilpasset standard norsk 230V / 50Hz stikkontakt.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Hva skjer hvis jeg angrer eller ønsker å returnere en vare?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: `Du har ${STORE_CONFIG.returns.returnWindowDays} dagers åpent kjøp og 0 kr i returgebyr. Send oss en e-post på ${STORE_CONFIG.supportEmail} med ordrenummeret ditt. Når returen er mottatt og kontrollert, tilbakebetaler vi hele beløpet til din opprinnelige betalingsmåte innen ${STORE_CONFIG.returns.refundProcessingDays} virkedager.`,
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Hvilken garanti og reklamasjonsrett får jeg?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Alle produkter selges som helt nye i originalemballasje med 2 års garanti og full norsk forbrukerreklamasjonsrett (opptil 5 år etter forbrukerkjøpsloven på varer ment å vare vesentlig lenger enn 2 år).",
+            },
+          },
+        ],
+      },
+      {
+        "@type": "ItemList",
+        name: "Utvalgte produkter hos Renform",
+        numberOfItems: heroProducts.length,
+        itemListElement: heroProducts.map((p, idx) => ({
+          "@type": "ListItem",
+          position: idx + 1,
+          url: `${STORE_CONFIG.siteUrl}/products/${p.slug}`,
+          name: p.title,
+        })),
+      },
+    ],
+  };
+
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}
+      />
       {/* Nordic Editorial Split Hero */}
       <section className="relative overflow-hidden border-b border-slate-200 bg-slate-950 text-white">
         <div
