@@ -16,9 +16,9 @@ export default function ContactPage() {
           Kontakt oss
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-slate-600">
-          Har du spørsmål om våre el-sykler, levering, montering, retur eller
-          din bestilling? Vi håndterer all kundeservice skriftlig via e-post
-          slik at du alltid får tydelige og dokumenterte svar.
+          Har du spørsmål om våre produkter, spesifikasjoner, levering, retur
+          eller din bestilling? Vi håndterer all kundeservice skriftlig via
+          e-post slik at du alltid får tydelige og dokumenterte svar.
         </p>
       </div>
 
