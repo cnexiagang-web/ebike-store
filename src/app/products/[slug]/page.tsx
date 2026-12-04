@@ -3,10 +3,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
-import { CATEGORY_LABELS, getProductBySlug, PRODUCTS } from "@/data/products";
+import { CATEGORY_LABELS, PRODUCTS } from "@/data/products";
+import { getLiveProductBySlug, getLiveProducts } from "@/data/live-catalog";
 import { STORE_CONFIG } from "@/config/store";
 import { ProductInteractiveView } from "@/components/ProductPurchaseBox";
 import { ProductCard } from "@/components/ProductCard";
+
+export const revalidate = 300;
+export const dynamicParams = true;
 
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
@@ -20,7 +24,7 @@ export async function generateMetadata({
   params,
 }: ProductPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await getLiveProductBySlug(slug);
   if (!product) {
     return { title: "Produkt ikke funnet" };
   }
@@ -31,33 +35,41 @@ export async function generateMetadata({
     openGraph: {
       title: product.title,
       description: product.shortTagline || product.description.slice(0, 160),
-      images: [`${STORE_CONFIG.siteUrl}${product.images.primary}`],
+      images: [
+        product.images.primary.startsWith("http")
+          ? product.images.primary
+          : `${STORE_CONFIG.siteUrl}${product.images.primary}`,
+      ],
     },
   };
 }
 
 export default async function ProductPage({ params }: ProductPageProps) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const allProducts = await getLiveProducts();
+  const product = allProducts.find((p) => p.slug === slug);
 
   if (!product) {
     notFound();
   }
 
   const productUrl = `${STORE_CONFIG.siteUrl}/products/${product.slug}`;
+  const toAbs = (img: string) =>
+    img.startsWith("http") ? img : `${STORE_CONFIG.siteUrl}${img}`;
+
   const absoluteImages = [
-    `${STORE_CONFIG.siteUrl}${product.images.primary}`,
+    toAbs(product.images.primary),
     ...product.images.gallery
       .filter((img) => img !== product.images.primary)
       .slice(0, 10)
-      .map((img) => `${STORE_CONFIG.siteUrl}${img}`),
+      .map(toAbs),
   ];
 
   // Prioritize same-category items for related products
-  const sameCategory = PRODUCTS.filter(
+  const sameCategory = allProducts.filter(
     (p) => p.id !== product.id && p.category === product.category
   );
-  const otherCategory = PRODUCTS.filter(
+  const otherCategory = allProducts.filter(
     (p) => p.id !== product.id && p.category !== product.category
   );
   const relatedProducts = [...sameCategory, ...otherCategory].slice(0, 3);
@@ -101,6 +113,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
       STORE_CONFIG.returns.returnShippingResponsibility === "merchant"
         ? "https://schema.org/FreeReturn"
         : "https://schema.org/ReturnShippingFees",
+    refundType: "https://schema.org/FullRefund",
     restockingFee: {
       "@type": "MonetaryAmount",
       value: STORE_CONFIG.returns.restockingFee.toFixed(2),
@@ -281,7 +294,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             <ul className="mt-4 space-y-3 text-sm text-slate-700">
               {[
                 "Gratis frakt i hele Fastlands-Norge (0 kr)",
-                "Betal ved levering (COD) – 0 kr i gebyr",
+                "Sikker betaling med Visa, Mastercard, Apple Pay & Google Pay (0 kr gebyr)",
                 `${STORE_CONFIG.returns.returnWindowDays} dagers åpent kjøp og enkel retur`,
                 "25 % norsk mva inkludert i prisen",
                 "Helt ny vare i forseglet originalemballasje",
@@ -321,7 +334,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
               Flere produkter du kanskje liker
             </h2>
             <p className="mt-1 text-sm text-slate-600">
-              Samme trygge vilkår: gratis frakt i Norge og 0 kr oppkravsgebyr.
+              Samme trygge vilkår: gratis frakt i Norge og sikker betaling uten
+              gebyrer.
             </p>
           </div>
           <Link
