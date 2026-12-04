@@ -4,6 +4,15 @@ import { formatPrice, STORE_CONFIG } from "@/config/store";
 export const metadata: Metadata = {
   title: "Frakt og levering",
   description: `Les om fraktpriser, behandlingstid og leveringstid for produkter og hvitevarer hos ${STORE_CONFIG.brandName} i Norge.`,
+  alternates: { canonical: "/shipping-policy" },
+  openGraph: {
+    type: "website",
+    locale: "nb_NO",
+    url: `${STORE_CONFIG.siteUrl}/shipping-policy`,
+    siteName: STORE_CONFIG.brandName,
+    title: `Frakt og levering | ${STORE_CONFIG.brandName}`,
+    description: `Les om fraktpriser, behandlingstid og leveringstid for produkter og hvitevarer hos ${STORE_CONFIG.brandName} i Norge.`,
+  },
 };
 
 export default function ShippingPolicyPage() {

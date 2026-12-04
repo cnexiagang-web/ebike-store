@@ -6,6 +6,15 @@ import { ContactForm } from "@/components/ContactForm";
 export const metadata: Metadata = {
   title: "Kontakt oss",
   description: `Kontakt ${STORE_CONFIG.brandName} på e-post (${STORE_CONFIG.supportEmail}) eller besøk vår adresse i ${STORE_CONFIG.businessAddress.city}, Norge.`,
+  alternates: { canonical: "/contact" },
+  openGraph: {
+    type: "website",
+    locale: "nb_NO",
+    url: `${STORE_CONFIG.siteUrl}/contact`,
+    siteName: STORE_CONFIG.brandName,
+    title: `Kontakt oss | ${STORE_CONFIG.brandName}`,
+    description: `Kontakt ${STORE_CONFIG.brandName} på e-post (${STORE_CONFIG.supportEmail}) eller besøk vår adresse i ${STORE_CONFIG.businessAddress.city}, Norge.`,
+  },
 };
 
 export default function ContactPage() {

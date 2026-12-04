@@ -6,6 +6,15 @@ import { STORE_CONFIG } from "@/config/store";
 export const metadata: Metadata = {
   title: "Om oss",
   description: `Lær mer om ${STORE_CONFIG.brandName} – norsk nettbutikk for hvitevarer, kjøkkenutstyr, inneklima og smarthus med base på Åfarnes i Møre og Romsdal.`,
+  alternates: { canonical: "/about" },
+  openGraph: {
+    type: "website",
+    locale: "nb_NO",
+    url: `${STORE_CONFIG.siteUrl}/about`,
+    siteName: STORE_CONFIG.brandName,
+    title: `Om oss | ${STORE_CONFIG.brandName}`,
+    description: `Lær mer om ${STORE_CONFIG.brandName} – norsk nettbutikk for hvitevarer, kjøkkenutstyr, inneklima og smarthus med base på Åfarnes i Møre og Romsdal.`,
+  },
 };
 
 export default function AboutPage() {

@@ -4,6 +4,15 @@ import { STORE_CONFIG } from "@/config/store";
 export const metadata: Metadata = {
   title: "Personvernerklæring",
   description: `Personvernerklæring for ${STORE_CONFIG.legalBusinessName} (${STORE_CONFIG.domain}) i samsvar med GDPR og norsk personopplysningslov.`,
+  alternates: { canonical: "/privacy-policy" },
+  openGraph: {
+    type: "website",
+    locale: "nb_NO",
+    url: `${STORE_CONFIG.siteUrl}/privacy-policy`,
+    siteName: STORE_CONFIG.brandName,
+    title: `Personvernerklæring | ${STORE_CONFIG.brandName}`,
+    description: `Personvernerklæring for ${STORE_CONFIG.legalBusinessName} (${STORE_CONFIG.domain}) i samsvar med GDPR og norsk personopplysningslov.`,
+  },
 };
 
 export default function PrivacyPolicyPage() {

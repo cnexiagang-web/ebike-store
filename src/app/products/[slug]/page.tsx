@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
 import { CATEGORY_LABELS, PRODUCTS } from "@/data/products";
 import { getLiveProductBySlug, getLiveProducts } from "@/data/live-catalog";
-import { STORE_CONFIG } from "@/config/store";
+import { formatPrice, STORE_CONFIG } from "@/config/store";
 import { ProductInteractiveView } from "@/components/ProductPurchaseBox";
 import { ProductCard } from "@/components/ProductCard";
 
@@ -26,20 +26,53 @@ export async function generateMetadata({
   const { slug } = await params;
   const product = await getLiveProductBySlug(slug);
   if (!product) {
-    return { title: "Produkt ikke funnet" };
+    return {
+      title: "Produkt ikke funnet",
+      robots: { index: false, follow: true },
+    };
   }
 
+  const productUrl = `${STORE_CONFIG.siteUrl}/products/${product.slug}`;
+  const canonical = `/products/${product.slug}`;
+  const title = product.title
+    .toLowerCase()
+    .includes(product.brand.toLowerCase())
+    ? product.title
+    : `${product.title} – ${product.brand}`;
+
+  const rawDesc = (product.shortTagline || product.description).trim();
+  const suffix = ` ${formatPrice(product.price)} inkl. mva · Gratis frakt i Norge · ${STORE_CONFIG.returns.returnWindowDays} dagers åpent kjøp.`;
+  const combined = `${rawDesc}${rawDesc.endsWith(".") ? "" : "."}${suffix}`;
+  const description =
+    combined.length <= 165 ? combined : rawDesc.slice(0, 160);
+
+  const primaryImage = product.images.primary.startsWith("http")
+    ? product.images.primary
+    : `${STORE_CONFIG.siteUrl}${product.images.primary}`;
+
   return {
-    title: product.title,
-    description: product.shortTagline || product.description.slice(0, 160),
+    title,
+    description,
+    alternates: { canonical },
     openGraph: {
-      title: product.title,
-      description: product.shortTagline || product.description.slice(0, 160),
+      type: "website",
+      locale: "nb_NO",
+      url: productUrl,
+      siteName: STORE_CONFIG.brandName,
+      title: `${title} | ${STORE_CONFIG.brandName}`,
+      description,
       images: [
-        product.images.primary.startsWith("http")
-          ? product.images.primary
-          : `${STORE_CONFIG.siteUrl}${product.images.primary}`,
+        {
+          url: primaryImage,
+          alt: product.title,
+        },
       ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | ${STORE_CONFIG.brandName}`,
+      description,
+      images: [primaryImage],
     },
   };
 }
@@ -126,6 +159,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.title,
+    url: productUrl,
     sku: product.sku,
     mpn: product.mpn,
     image: absoluteImages,
@@ -176,6 +210,37 @@ export default async function ProductPage({ params }: ProductPageProps) {
           },
   };
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Hjem",
+        item: STORE_CONFIG.siteUrl,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Produkter",
+        item: `${STORE_CONFIG.siteUrl}/shop`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: CATEGORY_LABELS[product.category],
+        item: `${STORE_CONFIG.siteUrl}/shop?category=${encodeURIComponent(product.category)}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 4,
+        name: product.title,
+        item: productUrl,
+      },
+    ],
+  };
+
   const baseSpecRows: Array<[string, string]> = [
     ["Merke", product.brand],
     ["Varenummer (SKU)", product.sku],
@@ -211,6 +276,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
       {/* Breadcrumb */}

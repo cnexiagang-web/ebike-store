@@ -4,6 +4,15 @@ import { STORE_CONFIG } from "@/config/store";
 export const metadata: Metadata = {
   title: "Betalingsvilkår",
   description: `Hos ${STORE_CONFIG.brandName} betaler du trygt på nett i NOK med Visa, Mastercard, Apple Pay og Google Pay via Stripe uten betalingsgebyrer.`,
+  alternates: { canonical: "/payment-policy" },
+  openGraph: {
+    type: "website",
+    locale: "nb_NO",
+    url: `${STORE_CONFIG.siteUrl}/payment-policy`,
+    siteName: STORE_CONFIG.brandName,
+    title: `Betalingsvilkår | ${STORE_CONFIG.brandName}`,
+    description: `Hos ${STORE_CONFIG.brandName} betaler du trygt på nett i NOK med Visa, Mastercard, Apple Pay og Google Pay via Stripe uten betalingsgebyrer.`,
+  },
 };
 
 export default function PaymentPolicyPage() {
