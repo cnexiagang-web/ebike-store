@@ -1,26 +1,39 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, Suspense, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { CheckCircle2, Lock, Truck } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import {
+  AlertCircle,
+  CreditCard,
+  Lock,
+  RotateCcw,
+  ShieldCheck,
+  Truck,
+} from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { formatPrice, STORE_CONFIG } from "@/config/store";
+import { sendEvent } from "@/components/admin/Tracker";
 
-export default function CheckoutPage() {
-  const router = useRouter();
-  const { items, subtotal, shippingCost, codFee, total, isHydrated, clearCart } =
-    useCart();
+function CheckoutContent() {
+  const searchParams = useSearchParams();
+  const cancelled = searchParams.get("cancelled") === "1";
 
-  const [fullName, setFullName] = useState("");
+  const { items, subtotal, shippingCost, total, isHydrated } = useCart();
+
   const [email, setEmail] = useState("");
-  const [street, setStreet] = useState("");
-  const [postalCode, setPostalCode] = useState("");
-  const [city, setCity] = useState("");
-  const [notes, setNotes] = useState("");
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const trackedRef = useRef(false);
+
+  // Track anonymous checkout start event once for /admin funnel
+  useEffect(() => {
+    if (isHydrated && items.length > 0 && !trackedRef.current) {
+      trackedRef.current = true;
+      sendEvent({ e: "co", p: "/checkout" });
+    }
+  }, [isHydrated, items.length]);
 
   if (!isHydrated) {
     return (
@@ -62,19 +75,11 @@ export default function CheckoutPage() {
 
     setSubmitting(true);
     try {
-      const response = await fetch("/api/orders", {
+      const response = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          customer: {
-            fullName: fullName.trim(),
-            email: email.trim(),
-            street: street.trim(),
-            postalCode: postalCode.trim(),
-            city: city.trim(),
-            country: STORE_CONFIG.businessAddress.country,
-            notes: notes.trim(),
-          },
+          email: email.trim() || undefined,
           items: items.map((i) => ({
             productId: i.product.id,
             variantSku: i.variant.sku,
@@ -84,80 +89,64 @@ export default function CheckoutPage() {
       });
 
       const data = await response.json();
-      if (!response.ok) {
+      if (!response.ok || !data.url) {
         throw new Error(
-          data.error || "Kunne ikke sende bestillingen. Prøv igjen."
+          data.error || "Kunne ikke starte sikker betaling. Prøv igjen."
         );
       }
 
-      try {
-        window.sessionStorage.setItem(
-          "renform_last_order",
-          JSON.stringify(data.order)
-        );
-      } catch {
-        // Ignore sessionStorage errors
-      }
-
-      clearCart();
-      router.push(
-        `/order-confirmation?orderId=${encodeURIComponent(data.order.orderId)}`
-      );
+      window.location.href = data.url;
     } catch (err) {
       setError(
         err instanceof Error
           ? err.message
           : "Noe gikk galt. Vennligst prøv igjen."
       );
-    } finally {
       setSubmitting(false);
     }
   };
 
+  const hasBulky = items.some((i) => i.product.bulkyItem);
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
       <h1 className="text-3xl font-bold tracking-tight text-slate-900">
-        Kasse – Betaling ved levering (COD)
+        Sikker kasse
       </h1>
       <p className="mt-2 text-sm text-slate-600">
-        Fyll inn leveringsadresse i Norge. Ordrebekreftelse sendes umiddelbart
-        til din e-postadresse.
+        Gratis levering i hele Fastlands-Norge. Du oppgir leveringsadresse og
+        fullfører kryptert betaling på neste side via Stripe.
       </p>
+
+      {cancelled && (
+        <div className="mt-6 flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+          <p>
+            Betalingen ble avbrutt – ingen beløp er belastet, og varene dine
+            ligger fortsatt klare i handlekurven.
+          </p>
+        </div>
+      )}
 
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-3">
         <form
           onSubmit={handleSubmit}
           className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 lg:col-span-2"
         >
-          <h2 className="text-lg font-semibold text-slate-900">
-            1. Leveringsinformasjon (Norge)
-          </h2>
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="sm:col-span-2">
-              <label
-                htmlFor="fullName"
-                className="block text-sm font-medium text-slate-700"
-              >
-                Fullt navn *
-              </label>
-              <input
-                id="fullName"
-                type="text"
-                required
-                value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
-                placeholder="Ola Nordmann"
-                className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
-              />
-            </div>
-
-            <div className="sm:col-span-2">
+          <div>
+            <h2 className="text-lg font-semibold text-slate-900">
+              1. Kontaktinformasjon
+            </h2>
+            <p className="mt-1 text-xs text-slate-500">
+              Leveringsadresse og telefonnummer fylles inn trygt i Stripe
+              Checkout (levering kun til Norge).
+            </p>
+            <div className="mt-4">
               <label
                 htmlFor="email"
                 className="block text-sm font-medium text-slate-700"
               >
-                E-postadresse (for ordrebekreftelse og sporing) *
+                E-postadresse for ordrebekreftelse og sporing *
               </label>
               <input
                 id="email"
@@ -169,100 +158,72 @@ export default function CheckoutPage() {
                 className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
               />
             </div>
+          </div>
 
-            <div className="sm:col-span-2">
-              <label
-                htmlFor="street"
-                className="block text-sm font-medium text-slate-700"
-              >
-                Gateadresse *
-              </label>
-              <input
-                id="street"
-                type="text"
-                required
-                value={street}
-                onChange={(e) => setStreet(e.target.value)}
-                placeholder="Storgata 12"
-                className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="postalCode"
-                className="block text-sm font-medium text-slate-700"
-              >
-                Postnummer (4 siffer) *
-              </label>
-              <input
-                id="postalCode"
-                type="text"
-                required
-                pattern="\d{4}"
-                maxLength={4}
-                value={postalCode}
-                onChange={(e) => setPostalCode(e.target.value)}
-                placeholder="0150"
-                className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="city"
-                className="block text-sm font-medium text-slate-700"
-              >
-                Poststed *
-              </label>
-              <input
-                id="city"
-                type="text"
-                required
-                value={city}
-                onChange={(e) => setCity(e.target.value)}
-                placeholder="Oslo"
-                className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
-              />
-            </div>
-
-            <div className="sm:col-span-2">
-              <label
-                htmlFor="notes"
-                className="block text-sm font-medium text-slate-700"
-              >
-                Leveringsbeskjed (valgfritt)
-              </label>
-              <textarea
-                id="notes"
-                rows={3}
-                value={notes}
-                onChange={(e) => setNotes(e.target.value)}
-                placeholder="F.eks. portkode, etasje eller ønsket leveringstidspunkt"
-                className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
-              />
+          {/* Delivery summary */}
+          <div className="border-t border-slate-200 pt-6">
+            <h2 className="text-lg font-semibold text-slate-900">
+              2. Levering (Fastlands-Norge)
+            </h2>
+            <div className="mt-3 flex items-start justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50/50 p-4 text-sm">
+              <div className="flex items-start gap-3">
+                <Truck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
+                <div>
+                  <p className="font-semibold text-slate-900">
+                    {hasBulky
+                      ? "Stykkgods / hjemlevering med forhåndsvarsel"
+                      : "Standard levering med sporing"}
+                  </p>
+                  <p className="mt-0.5 text-xs text-slate-600">
+                    Estimert leveringstid:{" "}
+                    {STORE_CONFIG.shipping.handlingDaysMin +
+                      STORE_CONFIG.shipping.transitDaysMin}
+                    –
+                    {STORE_CONFIG.shipping.handlingDaysMax +
+                      STORE_CONFIG.shipping.transitDaysMax}{" "}
+                    virkedager ({STORE_CONFIG.shipping.handlingDaysMin}–
+                    {STORE_CONFIG.shipping.handlingDaysMax} dager behandling +{" "}
+                    {STORE_CONFIG.shipping.transitDaysMin}–
+                    {STORE_CONFIG.shipping.transitDaysMax} dager transport).
+                  </p>
+                </div>
+              </div>
+              <span className="shrink-0 font-bold text-emerald-700">
+                Gratis (0 kr)
+              </span>
             </div>
           </div>
 
-          {/* COD Payment Method */}
+          {/* Stripe Payment Method */}
           <div className="border-t border-slate-200 pt-6">
             <h2 className="text-lg font-semibold text-slate-900">
-              2. Betalingsmåte
+              3. Betalingsmåte
             </h2>
-            <div className="mt-3 rounded-xl border-2 border-emerald-600 bg-emerald-50/50 p-4">
+            <div className="mt-3 rounded-xl border-2 border-emerald-600 bg-emerald-50/40 p-4">
               <div className="flex items-start gap-3">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
+                <CreditCard className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
                 <div className="text-sm">
                   <p className="font-semibold text-slate-900">
                     {STORE_CONFIG.payment.methodLabel} — 0 kr gebyr
                   </p>
                   <p className="mt-1 text-slate-600">
-                    Ingen betaling belastes på nett. Du betaler nøyaktig{" "}
+                    Du sendes videre til Stripes krypterte betalingsside for å
+                    betale{" "}
                     <strong className="text-slate-900">
                       {formatPrice(total)}
                     </strong>{" "}
-                    i NOK når varene leveres.
+                    (inkl. 25 % mva). Beskyttet med TLS/SSL og 3D Secure.
                   </p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {STORE_CONFIG.payment.methods.map((method) => (
+                      <span
+                        key={method}
+                        className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 shadow-sm"
+                      >
+                        {method}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
@@ -278,8 +239,7 @@ export default function CheckoutPage() {
                 className="mt-1 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-600"
               />
               <span>
-                Jeg bekrefter bestillingen med betaling ved levering (COD), og
-                aksepterer{" "}
+                Jeg bekrefter at jeg har lest og aksepterer{" "}
                 <Link
                   href="/terms-of-service"
                   className="font-medium text-emerald-700 underline"
@@ -292,6 +252,13 @@ export default function CheckoutPage() {
                   className="font-medium text-emerald-700 underline"
                 >
                   Frakt og levering
+                </Link>
+                ,{" "}
+                <Link
+                  href="/payment-policy"
+                  className="font-medium text-emerald-700 underline"
+                >
+                  Betalingsvilkår
                 </Link>{" "}
                 og{" "}
                 <Link
@@ -314,13 +281,24 @@ export default function CheckoutPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-600 px-6 py-4 text-base font-semibold text-white shadow-sm transition-colors hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-slate-400"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-4 text-base font-semibold text-white shadow-sm transition-colors hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-slate-400"
           >
             <Lock className="h-4 w-4" />
             {submitting
-              ? "Sender bestilling…"
-              : `Fullfør bestilling (${formatPrice(total)} ved levering)`}
+              ? "Åpner sikker betaling…"
+              : `Gå til sikker betaling (${formatPrice(total)})`}
           </button>
+
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-500">
+            <span className="inline-flex items-center gap-1.5">
+              <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
+              256-bit SSL &amp; 3D Secure
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <RotateCcw className="h-3.5 w-3.5 text-emerald-600" />
+              {STORE_CONFIG.returns.returnWindowDays} dagers åpent kjøp
+            </span>
+          </div>
         </form>
 
         {/* Order summary */}
@@ -334,12 +312,21 @@ export default function CheckoutPage() {
                 key={key}
                 className="flex items-start justify-between gap-3 py-3"
               >
-                <div>
-                  <p className="font-medium text-slate-900">{product.title}</p>
-                  <p className="text-xs text-slate-500">
-                    {product.variants.length > 1 ? `${variant.title} · ` : ""}
-                    Antall: {quantity} · SKU: {variant.sku}
-                  </p>
+                <div className="flex items-start gap-3">
+                  <img
+                    src={variant.image || product.images.primary}
+                    alt={product.title}
+                    className="h-12 w-12 shrink-0 rounded-lg border border-slate-200 bg-white object-contain p-1"
+                  />
+                  <div>
+                    <p className="font-medium text-slate-900">
+                      {product.title}
+                    </p>
+                    <p className="text-xs text-slate-500">
+                      {product.multiVariant ? `${variant.title} · ` : ""}
+                      Antall: {quantity} · SKU: {variant.sku}
+                    </p>
+                  </div>
                 </div>
                 <span className="shrink-0 font-semibold text-slate-900">
                   {formatPrice(lineTotal)}
@@ -364,31 +351,34 @@ export default function CheckoutPage() {
               </dd>
             </div>
             <div className="flex justify-between">
-              <dt className="text-slate-600">Oppkravsgebyr (COD)</dt>
-              <dd className="font-medium text-emerald-700">
-                {codFee === 0 ? "0 kr" : formatPrice(codFee)}
-              </dd>
+              <dt className="text-slate-600">Betalingsgebyr</dt>
+              <dd className="font-medium text-emerald-700">0 kr</dd>
             </div>
             <div className="flex justify-between border-t border-slate-200 pt-3 text-base font-bold text-slate-900">
-              <dt>Totalt ved levering</dt>
+              <dt>Totalt å betale</dt>
               <dd>{formatPrice(total)}</dd>
             </div>
           </dl>
 
-          <div className="mt-5 flex items-start gap-2.5 rounded-lg border border-slate-200 bg-white p-3.5 text-xs text-slate-600">
-            <Truck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-            <p>
-              Forventet levering:{" "}
-              {STORE_CONFIG.shipping.handlingDaysMin +
-                STORE_CONFIG.shipping.transitDaysMin}
-              –
-              {STORE_CONFIG.shipping.handlingDaysMax +
-                STORE_CONFIG.shipping.transitDaysMax}{" "}
-              virkedager i Norge.
-            </p>
-          </div>
+          <p className="mt-4 text-xs text-slate-500">
+            Inkluderer {STORE_CONFIG.vatRatePercent} % norsk mva.
+          </p>
         </aside>
       </div>
     </div>
+  );
+}
+
+export default function CheckoutPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="mx-auto max-w-5xl px-4 py-16 text-center text-sm text-slate-500">
+          Laster kassen…
+        </div>
+      }
+    >
+      <CheckoutContent />
+    </Suspense>
   );
 }
