@@ -30,7 +30,7 @@ export default function StripeForm({ accountName, secretMasked, publishableMaske
       </label>
       <label>Publishable Key
         <input value={pk} onChange={(e) => setPk(e.target.value)} autoComplete="off" spellCheck="false" placeholder={publishableMasked ? `saved: ${publishableMasked}` : 'pk_live_…'} />
-        <span className="ad-help">Leave empty to keep the saved key.</span>
+        <span className="ad-help">Required for embedded checkout on /checkout (leave empty to keep saved key).</span>
       </label>
       {source === 'vercel' && <p className="ad-help">Currently the keys from Vercel are used. Once you save here, these take effect.</p>}
       <div className="ad-actions">
