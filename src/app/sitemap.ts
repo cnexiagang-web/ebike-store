@@ -1,10 +1,13 @@
 import type { MetadataRoute } from "next";
-import { PRODUCTS } from "@/data/products";
+import { getLiveProducts } from "@/data/live-catalog";
 import { STORE_CONFIG } from "@/config/store";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 300;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = STORE_CONFIG.siteUrl;
   const now = new Date();
+  const products = await getLiveProducts();
 
   const staticRoutes = [
     "",
@@ -23,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: path === "" ? 1 : path === "/shop" ? 0.9 : 0.7,
   }));
 
-  const productRoutes = PRODUCTS.map((product) => ({
+  const productRoutes = products.map((product) => ({
     url: `${baseUrl}/products/${product.slug}`,
     lastModified: now,
     changeFrequency: "weekly" as const,
