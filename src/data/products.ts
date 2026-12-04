@@ -2293,6 +2293,50 @@ export const PRODUCTS: Product[] = [
       "Verktøysett og brukermanual på norsk",
     ],
   },
+  {
+    id: "EBK-51",
+    sku: "EBK-51",
+    slug: "sandvik-c3-250w-bysykkel-med-frontkurv",
+    title: "E-Bike Sandvik C3 250W Bysykkel med Frontkurv",
+    shortTagline:
+      "Stilren petroleumsgrønn bysykkel med lavt innsteg, frontkurv, dempegaffel og bagasjebrett.",
+    category: "city",
+    productType: "El-sykler > Bysykler",
+    description:
+      "E-Bike Sandvik C3 i petroleumsgrønn med svarte detaljer er en komfortabel og praktisk el-sykkel for pendling, handel og hverdagsbruk. Det lave innsteget, integrerte rammebatteriet, solide frontkurven med frontmontert LED-lykt, dempegaffelen foran og det kraftige bagasjebrettet gir trygg og enkel sykling på norske veier. Utstyrt med svarte Kenda-dekk, skjermer, lakkert kjedekasse og skivebremser foran og bak.",
+    price: 16990,
+    availability: "in_stock",
+    condition: "new",
+    brand: "E-Bike",
+    mpn: "EBK-51-250",
+    identifierExists: false,
+    color: "Petroleumsgrønn / Svart",
+    frameSize: "S/M (155–183 cm)",
+    weightKg: 23.6,
+    images: {
+      primary: "/images/bikes/ebike-51.jpg",
+      gallery: ["/images/bikes/ebike-51.jpg"],
+    },
+    specs: {
+      motor: "250W børsteløs navmotor bak (55 Nm)",
+      battery: "36V 13Ah (468 Wh) integrert litiumbatteri",
+      range: "60–90 km per lading",
+      topSpeed: TOP_SPEED_NOTE,
+      brakes: "Skivebremser foran og bak (160 mm)",
+      wheelSize: "26 tommer svarte Kenda bydekk",
+      chargingTime: "4–5 timer",
+      maxLoadKg: 125,
+      warranty: WARRANTY_NOTE,
+      roadLegalNote: ROAD_LEGAL_NOTE,
+    },
+    inTheBox: [
+      "E-Bike Sandvik C3 (85 % ferdigmontert)",
+      "36V 13Ah batteri + 2 nøkler",
+      "Frontkurv med LED-frontlykt, bagasjebrett og skjermer",
+      "230V batterilader og pedaler",
+      "Verktøysett og brukermanual på norsk",
+    ],
+  },
 ];
 
 export function getProductBySlug(slug: string): Product | undefined {
