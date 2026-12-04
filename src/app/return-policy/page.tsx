@@ -3,7 +3,7 @@ import { formatPrice, STORE_CONFIG } from "@/config/store";
 
 export const metadata: Metadata = {
   title: "Retur og angrerett",
-  description: `${STORE_CONFIG.returns.returnWindowDays} dagers retur- og angrerett hos ${STORE_CONFIG.brandName}. Ingen returgebyr og rask bankoverføring.`,
+  description: `${STORE_CONFIG.returns.returnWindowDays} dagers retur- og angrerett hos ${STORE_CONFIG.brandName}. Ingen returgebyr og rask tilbakebetaling til opprinnelig betalingsmåte.`,
 };
 
 export default function ReturnPolicyPage() {
@@ -108,13 +108,14 @@ export default function ReturnPolicyPage() {
 
         <section>
           <h2 className="text-lg font-semibold text-slate-900">
-            5. Tilbakebetaling (refusjon ved COD-bestillinger)
+            5. Tilbakebetaling (refusjon)
           </h2>
           <p className="mt-2">
-            Siden bestillinger betales med Kontant ved levering (COD), skjer
-            refusjon via <strong>{returns.refundMethod}</strong>. Når returen er
-            mottatt og kontrollert på vårt lager, utbetales beløpet innen{" "}
-            <strong>{returns.refundProcessingDays} virkedager</strong>.
+            Refusjon skjer via{" "}
+            <strong>{returns.refundMethod}</strong>. Når returen er mottatt og
+            kontrollert på vårt lager, behandles og utbetales refusjonen innen{" "}
+            <strong>{returns.refundProcessingDays} virkedager</strong> (0 kr i
+            returgebyr).
           </p>
         </section>
       </div>
