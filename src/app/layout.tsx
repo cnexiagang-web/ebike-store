@@ -11,11 +11,11 @@ const inter = Inter({ subsets: ["latin"] });
 export const metadata: Metadata = {
   metadataBase: new URL(STORE_CONFIG.siteUrl),
   title: {
-    default: `${STORE_CONFIG.brandName} | Godkjente El-sykler i Norge`,
+    default: `${STORE_CONFIG.brandName} | Hvitevarer, kjøkkenutstyr og smarthus i Norge`,
     template: `%s | ${STORE_CONFIG.brandName}`,
   },
   description:
-    "Kjøp godkjente 250W el-sykler i Norge med gratis levering, 30 dagers returrett og trygg betaling ved levering (COD).",
+    "Kjøp hvitevarer, kjøkkenmaskiner, kaffemaskiner, støvsugere, inneklima og smarthus i Norge med gratis levering, 30 dagers returrett og trygg betaling ved levering (COD).",
   verification: STORE_CONFIG.googleSiteVerification
     ? { google: STORE_CONFIG.googleSiteVerification }
     : undefined,

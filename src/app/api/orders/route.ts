@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
-import { getProductById } from "@/data/products";
+import { resolveProductVariant } from "@/data/products";
 import { formatPrice, STORE_CONFIG } from "@/config/store";
 
 interface OrderRequestBody {
@@ -15,6 +15,7 @@ interface OrderRequestBody {
   };
   items?: Array<{
     productId?: string;
+    variantSku?: string;
     quantity?: number;
   }>;
 }
@@ -22,7 +23,7 @@ interface OrderRequestBody {
 function generateOrderId(): string {
   const year = new Date().getFullYear();
   const randomPart = Math.floor(1000 + Math.random() * 9000);
-  return `ORD-${year}-${randomPart}`;
+  return `RF-${year}-${randomPart}`;
 }
 
 export async function POST(request: Request) {
@@ -65,30 +66,38 @@ export async function POST(request: Request) {
       );
     }
 
-    // Re-calculate prices strictly server-side from products.ts
+    // Re-calculate prices strictly server-side from catalog.json
     const verifiedItems = rawItems.map((entry) => {
-      const product = entry.productId
-        ? getProductById(entry.productId)
+      const resolved = entry.productId
+        ? resolveProductVariant(entry.productId, entry.variantSku)
+        : entry.variantSku
+        ? resolveProductVariant(entry.variantSku)
         : undefined;
       const quantity = Number(entry.quantity);
 
-      if (!product) {
-        throw new Error(`Ugyldig produkt-ID: ${entry.productId}`);
+      if (!resolved) {
+        throw new Error(`Ugyldig produkt-ID: ${entry.productId || entry.variantSku}`);
       }
-      if (product.availability !== "in_stock") {
+      const { product, variant } = resolved;
+      if (variant.availability !== "in_stock") {
         throw new Error(`Produktet er utsolgt: ${product.title}`);
       }
       if (!Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
         throw new Error(`Ugyldig antall for ${product.title}`);
       }
 
+      const displayTitle =
+        product.variants.length > 1 && variant.title
+          ? `${product.title} (${variant.title})`
+          : product.title;
+
       return {
         productId: product.id,
-        sku: product.sku,
-        title: product.title,
+        sku: variant.sku,
+        title: displayTitle,
         quantity,
-        unitPrice: product.price,
-        lineTotal: product.price * quantity,
+        unitPrice: variant.price,
+        lineTotal: variant.price * quantity,
       };
     });
 
@@ -117,7 +126,6 @@ export async function POST(request: Request) {
       total,
     };
 
-    // Send confirmation & merchant notification emails via Resend if configured
     const resendKey = process.env.RESEND_API_KEY;
     const emailFrom =
       process.env.EMAIL_FROM ||

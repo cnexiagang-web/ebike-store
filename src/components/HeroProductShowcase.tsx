@@ -9,19 +9,21 @@ import {
   Pause,
   Play,
 } from "lucide-react";
-import { CATEGORY_LABELS, Product } from "@/data/products";
+import { CATEGORIES, CATEGORY_LABELS, Product } from "@/data/products";
 import { formatPrice } from "@/config/store";
 
 interface HeroProductShowcaseProps {
   products: Product[];
+  totalProducts: number;
   minPrice: number;
   intervalMs?: number;
 }
 
 export function HeroProductShowcase({
   products,
+  totalProducts,
   minPrice,
-  intervalMs = 3400,
+  intervalMs = 3600,
 }: HeroProductShowcaseProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -39,13 +41,9 @@ export function HeroProductShowcase({
 
   if (!activeProduct) return null;
 
-  const handlePrev = () => {
-    setActiveIndex((prev) => (prev - 1 + count) % count);
-  };
-
-  const handleNext = () => {
-    setActiveIndex((prev) => (prev + 1) % count);
-  };
+  const hasSale =
+    activeProduct.compareAtPrice !== null &&
+    activeProduct.compareAtPrice > activeProduct.price;
 
   return (
     <div
@@ -53,12 +51,12 @@ export function HeroProductShowcase({
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      {/* Top status bar: live product counter & controls */}
+      {/* Top status bar */}
       <div className="mb-2.5 flex items-center justify-between gap-2 px-1">
         <div className="flex items-center gap-2">
           <span className="inline-flex h-2 w-2 rounded-full bg-emerald-400" />
           <span className="text-xs font-medium text-slate-300">
-            Modell {activeIndex + 1} av {count} ·{" "}
+            Utvalgt {activeIndex + 1} av {count} ·{" "}
             <span className="text-emerald-300">
               {CATEGORY_LABELS[activeProduct.category]}
             </span>
@@ -71,7 +69,6 @@ export function HeroProductShowcase({
             onClick={() => setIsPaused((prev) => !prev)}
             className="rounded-lg border border-white/10 bg-white/5 p-1.5 text-slate-300 transition-colors hover:bg-white/15 hover:text-white"
             aria-label={isPaused ? "Start automatisk visning" : "Pause visning"}
-            title={isPaused ? "Start automatisk visning" : "Pause visning"}
           >
             {isPaused ? (
               <Play className="h-3.5 w-3.5" />
@@ -81,17 +78,17 @@ export function HeroProductShowcase({
           </button>
           <button
             type="button"
-            onClick={handlePrev}
+            onClick={() => setActiveIndex((prev) => (prev - 1 + count) % count)}
             className="rounded-lg border border-white/10 bg-white/5 p-1.5 text-slate-300 transition-colors hover:bg-white/15 hover:text-white"
-            aria-label="Forrige el-sykkel"
+            aria-label="Forrige produkt"
           >
             <ChevronLeft className="h-3.5 w-3.5" />
           </button>
           <button
             type="button"
-            onClick={handleNext}
+            onClick={() => setActiveIndex((prev) => (prev + 1) % count)}
             className="rounded-lg border border-white/10 bg-white/5 p-1.5 text-slate-300 transition-colors hover:bg-white/15 hover:text-white"
-            aria-label="Neste el-sykkel"
+            aria-label="Neste produkt"
           >
             <ChevronRight className="h-3.5 w-3.5" />
           </button>
@@ -107,7 +104,7 @@ export function HeroProductShowcase({
           <img
             src={activeProduct.images.primary}
             alt={activeProduct.title}
-            className="aspect-[3/2] w-full object-contain p-2 transition-transform duration-500 group-hover:scale-[1.03]"
+            className="aspect-[4/3] w-full object-contain p-4 transition-transform duration-500 group-hover:scale-[1.03]"
           />
         </Link>
 
@@ -120,8 +117,13 @@ export function HeroProductShowcase({
               {activeProduct.title}
             </Link>
             <p className="mt-0.5 truncate text-xs text-slate-400">
-              {activeProduct.color} · {activeProduct.weightKg} kg ·{" "}
-              {activeProduct.specs.range.split(" ")[0]} km
+              {activeProduct.brand}
+              {activeProduct.color && activeProduct.color !== "Standard"
+                ? ` · ${activeProduct.color}`
+                : ""}
+              {hasSale && activeProduct.compareAtPrice !== null
+                ? ` · Før ${formatPrice(activeProduct.compareAtPrice)}`
+                : ""}
             </p>
           </div>
           <Link
@@ -167,15 +169,15 @@ export function HeroProductShowcase({
       {/* Bottom quick highlights */}
       <div className="mt-3 grid grid-cols-3 gap-2 px-0.5 pb-0.5 text-center">
         <div className="rounded-xl bg-white/5 px-2.5 py-2">
-          <p className="text-[11px] text-slate-400">Motor</p>
+          <p className="text-[11px] text-slate-400">På lager</p>
           <p className="mt-0.5 text-xs font-bold text-white sm:text-sm">
-            250W · 25 km/t
+            {totalProducts} produkter
           </p>
         </div>
         <div className="rounded-xl bg-white/5 px-2.5 py-2">
-          <p className="text-[11px] text-slate-400">Rekkevidde</p>
+          <p className="text-[11px] text-slate-400">Utvalg</p>
           <p className="mt-0.5 text-xs font-bold text-emerald-400 sm:text-sm">
-            Opptil 140 km
+            {CATEGORIES.length} kategorier
           </p>
         </div>
         <div className="rounded-xl bg-white/5 px-2.5 py-2">

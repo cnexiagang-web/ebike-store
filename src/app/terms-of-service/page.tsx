@@ -4,7 +4,7 @@ import { STORE_CONFIG } from "@/config/store";
 
 export const metadata: Metadata = {
   title: "Salgsbetingelser",
-  description: `Standard salgsbetingelser for forbrukerkjøp av el-sykler hos ${STORE_CONFIG.legalBusinessName} (${STORE_CONFIG.domain}).`,
+  description: `Standard salgsbetingelser for forbrukerkjøp hos ${STORE_CONFIG.legalBusinessName} (${STORE_CONFIG.domain}).`,
 };
 
 export default function TermsOfServicePage() {

@@ -3,7 +3,7 @@ import { formatPrice, STORE_CONFIG } from "@/config/store";
 
 export const metadata: Metadata = {
   title: "Frakt og levering",
-  description: `Les om fraktpriser, behandlingstid og leveringstid for el-sykler hos ${STORE_CONFIG.brandName} i Norge.`,
+  description: `Les om fraktpriser, behandlingstid og leveringstid for produkter og hvitevarer hos ${STORE_CONFIG.brandName} i Norge.`,
 };
 
 export default function ShippingPolicyPage() {
@@ -41,9 +41,9 @@ export default function ShippingPolicyPage() {
                 ? "Gratis frakt (0 kr)"
                 : formatPrice(shipping.shippingRate)}
             </strong>{" "}
-            på alle el-sykler i Norge. Det tilkommer ingen skjulte
-            ekspedisjonsgebyrer eller oppkravsgebyrer (0 kr for Kontant ved
-            levering / COD).
+            på alle bestillinger i Norge – både pakker og stykkgods. Det
+            tilkommer ingen skjulte ekspedisjonsgebyrer eller oppkravsgebyrer
+            (0 kr for Kontant ved levering / COD).
           </p>
         </section>
 
@@ -76,12 +76,12 @@ export default function ShippingPolicyPage() {
 
         <section>
           <h2 className="text-lg font-semibold text-slate-900">
-            4. Slik leveres en el-sykkel (stykkgods)
+            4. Slik leveres varene (pakke og stykkgods)
           </h2>
           <p className="mt-2">{shipping.carrierNote}</p>
           <p className="mt-2">
             Når bestillingen sendes fra vårt lager, mottar du en e-post med
-            sporingsinformasjon. Siden el-sykler er volumiøse forsendelser,
+            sporingsinformasjon. For større hvitevarer og volumiøse forsendelser
             kontakter transportøren deg for avtale om levering til oppgitt
             adresse. Kontroller alltid emballasjen ved mottak og meld eventuelle
             synlige transportskader til sjåføren og til oss på{" "}

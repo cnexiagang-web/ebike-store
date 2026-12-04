@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Clock, Mail, MapPin, Truck, Zap } from "lucide-react";
+import { Clock, Home, Mail, MapPin, Truck } from "lucide-react";
 import { STORE_CONFIG } from "@/config/store";
 
 export function Footer() {
@@ -16,14 +16,14 @@ export function Footer() {
               className="flex items-center gap-2 text-lg font-bold text-white"
             >
               <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600 text-white">
-                <Zap className="h-4 w-4" />
+                <Home className="h-4 w-4" />
               </span>
               <span>{STORE_CONFIG.brandName}</span>
             </Link>
             <p className="text-sm leading-relaxed text-slate-400">
-              Norsk nettbutikk for godkjente 250W el-sykler til by, terreng og
-              transport. Alle priser inkluderer 25 % mva og gratis levering i
-              hele Norge.
+              Norsk nettbutikk for hvitevarer, kjøkkenutstyr, inneklima,
+              rengjøring og smarthus fra kjente merkevarer. Alle priser
+              inkluderer 25 % mva og gratis levering i hele Norge.
             </p>
             <div className="inline-flex items-center gap-2 rounded-md border border-slate-800 bg-slate-900 px-3 py-2 text-xs text-emerald-400">
               <Truck className="h-4 w-4 shrink-0" />
@@ -31,7 +31,7 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Kontaktinformasjon (Email-only + Physical Address for GMC) */}
+          {/* Kontaktinformasjon */}
           <div className="space-y-3">
             <h2 className="text-sm font-semibold uppercase tracking-wider text-white">
               Kontaktinformasjon
@@ -75,12 +75,27 @@ export function Footer() {
           {/* Snarveier */}
           <div className="space-y-3">
             <h2 className="text-sm font-semibold uppercase tracking-wider text-white">
-              Butikk & Informasjon
+              Butikk &amp; Informasjon
             </h2>
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link href="/shop" className="hover:text-white">
-                  Alle el-sykler
+                  Alle produkter
+                </Link>
+              </li>
+              <li>
+                <Link href="/shop?category=kjoleskap" className="hover:text-white">
+                  Kjøleskap &amp; frys
+                </Link>
+              </li>
+              <li>
+                <Link href="/shop?category=kjokkenmaskiner" className="hover:text-white">
+                  Kjøkkenmaskiner
+                </Link>
+              </li>
+              <li>
+                <Link href="/shop?category=smarthus" className="hover:text-white">
+                  Smarthus &amp; sikkerhet
                 </Link>
               </li>
               <li>
@@ -101,10 +116,10 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Retningslinjer (all 5 GMC policies accessible in 1 click) */}
+          {/* Retningslinjer */}
           <div className="space-y-3">
             <h2 className="text-sm font-semibold uppercase tracking-wider text-white">
-              Kjøpsvilkår & Retningslinjer
+              Kjøpsvilkår &amp; Retningslinjer
             </h2>
             <ul className="space-y-2.5 text-sm">
               <li>

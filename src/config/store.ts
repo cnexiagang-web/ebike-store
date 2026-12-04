@@ -1,11 +1,11 @@
 export const STORE_CONFIG = {
-  brandName: "E-Bike",
-  legalBusinessName: "E-Bike",
-  domain: "electric-e-bike.co",
+  brandName: "Renform",
+  legalBusinessName: "Renform",
+  domain: "renform.shop",
   siteUrl: (
-    process.env.NEXT_PUBLIC_SITE_URL || "https://www.electric-e-bike.co"
+    process.env.NEXT_PUBLIC_SITE_URL || "https://www.renform.shop"
   ).replace(/\/+$/, ""),
-  supportEmail: "support@electric-e-bike.co",
+  supportEmail: "support@renform.shop",
   businessAddress: {
     street: "Langfjordsstranda 24",
     postalCode: "6360",
@@ -39,7 +39,7 @@ export const STORE_CONFIG = {
     timezone: "CET/CEST (Oslo)",
     shippingRate: 0,
     carrierNote:
-      "El-sykler leveres som stykkgods til dør eller avtalt leveringspunkt med sporingsnummer. Sykkelen leveres 85–90 % ferdigmontert i beskyttende transporteske.",
+      "Mindre varer sendes som sporet pakke til utleveringssted eller dør. Større hvitevarer og volumiøse produkter (f.eks. kjøleskap, side-by-side og klimaanlegg) leveres som stykkgods til fortauskant eller avtalt leveringspunkt med sporingsnummer og forhåndsvarsel fra transportør.",
   },
   returns: {
     returnWindowDays: 30,

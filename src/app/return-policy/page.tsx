@@ -28,7 +28,7 @@ export default function ReturnPolicyPage() {
             I tillegg til lovfestet 14 dagers angrerett etter norsk
             angrerettlov tilbyr vi{" "}
             <strong>{returns.returnWindowDays} dagers åpent kjøp</strong> fra
-            den dagen du mottok el-sykkelen.
+            den dagen du mottok varen.
           </p>
         </section>
 
@@ -39,13 +39,13 @@ export default function ReturnPolicyPage() {
           <ul className="mt-3 list-disc space-y-2 pl-5">
             <li>
               <strong>Angrerett / åpent kjøp:</strong> Varen må være ubrukt og i
-              samme stand som ved mottak, komplett med batteri, nøkler, lader,
-              tilbehør og originalemballasje.
+              samme stand som ved mottak, komplett med alt medfølgende tilbehør,
+              kabler, dokumentasjon og originalemballasje.
             </li>
             <li>
-              <strong>Defekt eller transportskadet vare:</strong> Dersom
-              el-sykkelen har produksjonsfeil eller skade ved levering, har du
-              full reklamasjonsrett i 5 år etter forbrukerkjøpsloven og 2 års
+              <strong>Defekt eller transportskadet vare:</strong> Dersom varen
+              har produksjonsfeil eller skade ved levering, har du full
+              reklamasjonsrett etter forbrukerkjøpsloven (opptil 5 år) og 2 års
               garanti.
             </li>
           </ul>

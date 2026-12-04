@@ -1,31 +1,25 @@
-# E-Bike (`electric-e-bike.co`) — GMC-Compliant Norwegian E-Bike Store
+# Renform (`www.renform.shop`) — Norwegian Home Appliances & Electronics Store
 
-Next.js (App Router) + TypeScript + Tailwind CSS storefront built for **Norway (NOK, Bokmål)** with **Cash on Delivery (COD)** checkout, **Email-Only + Physical Address** contact compliance, server-rendered **Product JSON-LD**, and an automated **Google Merchant Center XML Feed** (`/feed.xml`).
+Next.js 15 App Router storefront for **Renform** (Norway, NOK, Norwegian Bokmål, Cash on Delivery / Postoppkrav).
 
-## Single Source of Truth
+## Key Files
+- `src/config/store.ts` — Brand name, domain, contact details, shipping/return policy settings, and GMC verification token.
+- `src/data/catalog.json` — Complete Norwegian catalog (`255` products / `266` variants across `13` categories).
+- `src/data/products.ts` — Product types, category metadata, and lookup helpers.
+- `src/app/feed.xml/route.ts` — Google Merchant Center RSS 2.0 XML product feed (`266` variant `<item>` entries).
+- `public/images/products/` — `596` localized product images (normalized file extensions matching actual image bytes).
 
-- **`src/config/store.ts`** — Brand name, domain, support email, physical address, shipping times/rates, COD fee, and return policy settings.
-- **`src/data/products.ts`** — All 8 EN 15194 road-legal 250W e-bike models (SKU `EBK-001` to `EBK-008`), specs, prices, and image paths.
+## Environment Variables
+- `NEXT_PUBLIC_SITE_URL=https://www.renform.shop`
+- `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=...`
+- `RESEND_API_KEY=...` (optional)
+- `EMAIL_FROM=Renform <support@renform.shop>`
+- `ORDER_NOTIFY_EMAIL=support@renform.shop`
 
-## Replacing Product Images
-
-Drop your clean, watermark-free high-resolution product photos (min 800×800px, ideally 1200×1200px+, no text/COD badges) into `public/images/bikes/` and update `images.primary` and `images.gallery` in `src/data/products.ts`.
-
-## Environment Variables (Vercel)
-
-Copy `.env.example` to `.env.local` for local dev, or add these in **Vercel → Project Settings → Environment Variables**:
-
-- `NEXT_PUBLIC_SITE_URL=https://electric-e-bike.co`
-- `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=` (from Google Merchant Center)
-- `RESEND_API_KEY=` (from Resend for order confirmation & contact emails)
-- `EMAIL_FROM=E-Bike <support@electric-e-bike.co>`
-- `ORDER_NOTIFY_EMAIL=support@electric-e-bike.co`
-
-## GMC Launch Endpoints
-
-- Product feed: `https://electric-e-bike.co/feed.xml`
-- Sitemap: `https://electric-e-bike.co/sitemap.xml`
-- Robots: `https://electric-e-bike.co/robots.txt`
-- Return policy: `https://electric-e-bike.co/return-policy`
-- Shipping policy: `https://electric-e-bike.co/shipping-policy`
-- Payment policy: `https://electric-e-bike.co/payment-policy`
+## Endpoints
+- Product feed: `https://www.renform.shop/feed.xml`
+- Sitemap: `https://www.renform.shop/sitemap.xml`
+- Robots: `https://www.renform.shop/robots.txt`
+- Return policy: `https://www.renform.shop/return-policy`
+- Shipping policy: `https://www.renform.shop/shipping-policy`
+- Payment policy: `https://www.renform.shop/payment-policy`

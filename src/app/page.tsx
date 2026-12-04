@@ -8,69 +8,79 @@ import {
   Sparkles,
   Truck,
 } from "lucide-react";
-import { CATEGORY_LABELS, ProductCategory, PRODUCTS } from "@/data/products";
+import {
+  CATEGORIES,
+  getAllBrands,
+  PRODUCTS,
+  ProductCategory,
+} from "@/data/products";
 import { STORE_CONFIG } from "@/config/store";
 import { HeroProductShowcase } from "@/components/HeroProductShowcase";
 import { HomepageCatalogSection } from "@/components/HomepageCatalogSection";
 import { ComparisonTable } from "@/components/ComparisonTable";
-import { RangeCalculator } from "@/components/RangeCalculator";
 import { FaqAccordion } from "@/components/FaqAccordion";
 
-const CATEGORY_CARDS: Array<{
-  category: ProductCategory;
-  subtitle: string;
-  image: string;
-}> = [
-  {
-    category: "city",
-    subtitle: "Komfortabel pendling og oppreist sittestilling",
-    image: "/images/bikes/ebike-01.jpg",
-  },
-  {
-    category: "mountain",
-    subtitle: "Opptil 85 Nm krankmotor for skogssti og fjell",
-    image: "/images/bikes/ebike-11.jpg",
-  },
-  {
-    category: "folding",
-    subtitle: "Foldes på sekunder – perfekt for bobil, båt og tog",
-    image: "/images/bikes/ebike-21.jpg",
-  },
-  {
-    category: "fatbike",
-    subtitle: "Brede helårsdekk og retro cruiser-komfort",
-    image: "/images/bikes/ebike-31.jpg",
-  },
-  {
-    category: "cargo",
-    subtitle: "Opptil 200 kg lastekapasitet for familie og frakt",
-    image: "/images/bikes/ebike-33.jpg",
-  },
-  {
-    category: "hybrid",
-    subtitle: "Karbon landevei, gravel og touring-hybrid",
-    image: "/images/bikes/ebike-41.jpg",
-  },
+const FEATURED_CATEGORY_IDS: ProductCategory[] = [
+  "kjoleskap",
+  "kjokkenmaskiner",
+  "smarthus",
+  "stovsugere",
+  "kaffe",
+  "airfryere",
 ];
 
-const HERO_SHOWCASE_IDS = [
-  "EBK-01",
-  "EBK-11",
-  "EBK-21",
-  "EBK-31",
-  "EBK-33",
-  "EBK-41",
-  "EBK-02",
-  "EBK-14",
-  "EBK-24",
-  "EBK-47",
+const HERO_PREFERRED_SLUGS = [
+  "la-marzocco-linea-micra-siebtraegermaschine-edelstahl",
+  "midea-portasplit-mobile-split-klimaanlage-ohne-bohren-mit-wifi",
+  "vorwerk-thermomix-tm7-multifunktions-kuechenmaschine",
+  "krups-prep-cook-xl-hp60a1-multifunktions-kuechenmaschine-mit-kochfunktion",
+  "profitec-pro-400-siebtraegermaschine-edelstahl",
+  "ecovacs-deebot-t30s-combo-saug-und-wischroboter-mit-integriertem-akku-handstaubs",
+  "samsung-airdresser-df60r8600cg-kleidungspflegeschrank",
+  "philips-series-4000i-ac4236-10-luftreiniger-mit-app-steuerung",
+  "gorenje-nrk6192ac4-retro-collection-kuehl-gefrierkombination-champagner",
+  "ninja-af180euwh",
 ];
 
 export default function HomePage() {
   const minPrice = Math.min(...PRODUCTS.map((p) => p.price));
-  const heroProducts = HERO_SHOWCASE_IDS.map((id) =>
-    PRODUCTS.find((p) => p.id === id)
+  const brandCount = getAllBrands().length;
+
+  const preferredHero = HERO_PREFERRED_SLUGS.map((slug) =>
+    PRODUCTS.find((p) => p.slug === slug)
   ).filter((p): p is (typeof PRODUCTS)[number] => Boolean(p));
+
+  const heroProducts =
+    preferredHero.length >= 6 ? preferredHero : PRODUCTS.slice(0, 10);
+
+  const categoryCards = FEATURED_CATEGORY_IDS.map((catId) => {
+    const meta = CATEGORIES.find((c) => c.id === catId);
+    const items = PRODUCTS.filter((p) => p.category === catId);
+    const sample =
+      items.find((p) => p.featured) ?? items[0];
+    if (!meta || !sample) return null;
+    return {
+      category: meta.id,
+      label: meta.label,
+      subtitle: meta.subtitle,
+      count: items.length,
+      image: sample.images.primary,
+    };
+  }).filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+  const extraCategories = CATEGORIES.filter(
+    (c) => !FEATURED_CATEGORY_IDS.includes(c.id)
+  )
+    .map((c) => ({
+      ...c,
+      count: PRODUCTS.filter((p) => p.category === c.id).length,
+    }))
+    .filter((c) => c.count > 0);
+
+  const featuredComparison = [
+    ...PRODUCTS.filter((p) => p.featured),
+    ...PRODUCTS.filter((p) => !p.featured),
+  ];
 
   return (
     <div>
@@ -86,16 +96,17 @@ export default function HomePage() {
             <div className="lg:col-span-6">
               <p className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-300">
                 <Sparkles className="h-3.5 w-3.5" />
-                EN 15194 Godkjent i Norge · {PRODUCTS.length} modeller på lager
+                {PRODUCTS.length} produkter på lager · {brandCount} kjente
+                merkevarer
               </p>
               <h1 className="mt-5 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:leading-[1.1]">
-                El-sykler bygget for norske veier — betal trygt ved levering.
+                Kvalitetsprodukter for hjem og kjøkken — betal trygt ved
+                levering.
               </h1>
               <p className="mt-5 text-base leading-relaxed text-slate-300 sm:text-lg">
-                Utforsk våre {PRODUCTS.length} nøye utvalgte 250W el-sykler for
-                bypendling, terreng, fatbike, lastesykkel, sammenleggbar
-                transport og landevei. Alle modeller leveres rett hjem i Norge
-                med{" "}
+                Hos {STORE_CONFIG.brandName} finner du hvitevarer,
+                kjøkkenmaskiner, espressomaskiner, støvsugere, inneklima og
+                smarthus fra ledende merker. Alt leveres rett hjem i Norge med{" "}
                 <strong className="font-semibold text-white">
                   {STORE_CONFIG.payment.methodLabel}
                 </strong>{" "}
@@ -104,18 +115,18 @@ export default function HomePage() {
 
               <div className="mt-8 flex flex-wrap gap-3.5">
                 <a
-                  href="#alle-modeller"
+                  href="#alle-produkter"
                   className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/20 transition-all hover:bg-emerald-400"
                 >
-                  Utforsk alle {PRODUCTS.length} el-sykler
+                  Utforsk alle {PRODUCTS.length} produkter
                   <ArrowRight className="h-4 w-4" />
                 </a>
-                <a
-                  href="#kalkulator"
+                <Link
+                  href="/shop"
                   className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/10"
                 >
-                  Beregn rekkevidde
-                </a>
+                  Søk i katalogen
+                </Link>
               </div>
 
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-400">
@@ -134,10 +145,11 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Automatic One-After-Another Hero Product Showcase */}
+            {/* Automatic Hero Product Showcase */}
             <div className="lg:col-span-6">
               <HeroProductShowcase
-                products={heroProducts.length > 0 ? heroProducts : PRODUCTS.slice(0, 10)}
+                products={heroProducts}
+                totalProducts={PRODUCTS.length}
                 minPrice={minPrice}
               />
             </div>
@@ -186,10 +198,10 @@ export default function HomePage() {
               <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
               <div>
                 <h2 className="text-sm font-semibold text-white">
-                  Godkjent i Norge (EN 15194)
+                  CE-godkjent · Norsk garanti
                 </h2>
                 <p className="mt-1 text-xs text-slate-400">
-                  250W motor og 25 km/t assistanse. 2 års garanti og norsk
+                  Nye varer i originalemballasje. 2 års garanti og norsk
                   reklamasjonsrett.
                 </p>
               </div>
@@ -203,7 +215,7 @@ export default function HomePage() {
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
-              Finn riktig sykkeltype
+              {CATEGORIES.length} avdelinger
             </p>
             <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
               Utforsk etter kategori
@@ -213,22 +225,22 @@ export default function HomePage() {
             href="/shop"
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 hover:text-emerald-800"
           >
-            Åpne hele katalogen
+            Åpne hele katalogen ({PRODUCTS.length})
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
 
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {CATEGORY_CARDS.map((card) => (
+          {categoryCards.map((card) => (
             <Link
               key={card.category}
               href={`/shop?category=${card.category}`}
               className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-lg"
             >
-              <div className="aspect-[3/2] overflow-hidden bg-white p-3">
+              <div className="aspect-[4/3] overflow-hidden bg-white p-5">
                 <img
                   src={card.image}
-                  alt={CATEGORY_LABELS[card.category]}
+                  alt={card.label}
                   className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
                 />
@@ -236,7 +248,10 @@ export default function HomePage() {
               <div className="border-t border-slate-100 bg-slate-950 px-5 py-3.5 text-white">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="text-base font-bold group-hover:text-emerald-300">
-                    {CATEGORY_LABELS[card.category]}
+                    {card.label}{" "}
+                    <span className="text-xs font-normal text-slate-400">
+                      ({card.count})
+                    </span>
                   </h3>
                   <ArrowRight className="h-4 w-4 text-emerald-400 transition-transform duration-300 group-hover:translate-x-1" />
                 </div>
@@ -245,33 +260,46 @@ export default function HomePage() {
             </Link>
           ))}
         </div>
+
+        {/* Remaining category pills */}
+        {extraCategories.length > 0 && (
+          <div className="mt-5 flex flex-wrap items-center gap-2">
+            <span className="mr-1 text-xs font-semibold uppercase tracking-wider text-slate-500">
+              Flere kategorier:
+            </span>
+            {extraCategories.map((cat) => (
+              <Link
+                key={cat.id}
+                href={`/shop?category=${cat.id}`}
+                className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-emerald-600 hover:text-emerald-700"
+              >
+                <span>{cat.label}</span>
+                <span className="rounded-full bg-slate-100 px-1.5 py-0.5 text-[11px] text-slate-500">
+                  {cat.count}
+                </span>
+              </Link>
+            ))}
+          </div>
+        )}
       </section>
 
-      {/* 50-Product Auto-Reveal Catalog with Category Filter Pills */}
+      {/* Filterable Product Catalog */}
       <HomepageCatalogSection products={PRODUCTS} />
 
-      {/* Interactive Range & Commute Savings Calculator */}
-      <section
-        id="kalkulator"
-        className="border-y border-slate-200 bg-slate-50 py-16"
-      >
+      {/* Comparison Table of Featured Products */}
+      <section className="border-t border-slate-200 bg-white py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <RangeCalculator />
-        </div>
-      </section>
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
+              Prisoversikt &amp; merker
+            </p>
+            <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+              Rask oversikt over utvalgte produkter
+            </h2>
+          </div>
 
-      {/* Expandable Side-by-Side Comparison Table */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
-            Sammenlign spesifikasjoner
-          </p>
-          <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-            Rask sammenligning av våre el-sykler
-          </h2>
+          <ComparisonTable products={featuredComparison} />
         </div>
-
-        <ComparisonTable products={PRODUCTS} />
       </section>
 
       {/* How COD works + FAQ */}
@@ -282,8 +310,8 @@ export default function HomePage() {
               Enkel og trygg bestilling uten forhåndsbetaling
             </h2>
             <p className="mt-2 text-sm text-slate-600">
-              Hos {STORE_CONFIG.brandName} betaler du først når el-sykkelen
-              leveres. Ingen kortinformasjon lagres eller belastes i kassen.
+              Hos {STORE_CONFIG.brandName} betaler du først når varene leveres.
+              Ingen kortinformasjon lagres eller belastes i kassen.
             </p>
           </div>
 
@@ -291,7 +319,7 @@ export default function HomePage() {
             {[
               {
                 step: "1. Bestill på nett",
-                desc: "Velg el-sykkel, legg i handlekurven og oppgi leveringsadresse og e-post i kassen. Du mottar ordrebekreftelse på e-post med ditt ordrenummer.",
+                desc: "Velg produktene du ønsker, legg i handlekurven og oppgi leveringsadresse og e-post i kassen. Du mottar ordrebekreftelse på e-post med ditt ordrenummer.",
               },
               {
                 step: "2. Rask utsendelse fra lager",
@@ -299,7 +327,7 @@ export default function HomePage() {
               },
               {
                 step: "3. Betal ved levering",
-                desc: "Betal nøyaktig beløp i NOK ved mottak (0 kr i frakt og 0 kr i oppkravsgebyr). Sykkelen leveres 85–90 % ferdigmontert med norsk bruksanvisning.",
+                desc: "Betal nøyaktig beløp i NOK ved mottak (0 kr i frakt og 0 kr i oppkravsgebyr). Større hvitevarer varsles på forhånd av transportør.",
               },
             ].map((item) => (
               <div
