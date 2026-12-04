@@ -33,14 +33,14 @@ export default function CartPage() {
           Handlekurven din er tom
         </h1>
         <p className="mt-2 text-sm text-slate-600">
-          Utforsk våre godkjente el-sykler med gratis frakt i hele Norge og
-          betaling ved levering.
+          Utforsk vårt utvalg av hvitevarer, kjøkkenutstyr og smarthus med
+          gratis frakt i hele Norge og betaling ved levering.
         </p>
         <Link
           href="/shop"
           className="mt-6 inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-6 py-3 text-sm font-semibold text-white hover:bg-emerald-700"
         >
-          Se alle el-sykler
+          Se alle produkter
           <ArrowRight className="h-4 w-4" />
         </Link>
       </div>
@@ -55,76 +55,84 @@ export default function CartPage() {
 
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
-          {items.map(({ product, quantity, lineTotal }) => (
-            <div
-              key={product.id}
-              className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 sm:flex-row sm:items-center"
-            >
-              <Link
-                href={`/products/${product.slug}`}
-                className="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-slate-50 p-2"
+          {items.map(({ key, product, variant, quantity, unitPrice, lineTotal }) => {
+            const href =
+              product.variants.length > 1
+                ? `/products/${product.slug}?variant=${encodeURIComponent(
+                    variant.sku
+                  )}`
+                : `/products/${product.slug}`;
+            return (
+              <div
+                key={key}
+                className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 sm:flex-row sm:items-center"
               >
-                <img
-                  src={product.images.primary}
-                  alt={product.title}
-                  className="h-full w-full object-contain"
-                />
-              </Link>
-
-              <div className="flex-1">
                 <Link
-                  href={`/products/${product.slug}`}
-                  className="text-base font-semibold text-slate-900 hover:text-emerald-700"
+                  href={href}
+                  className="h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-slate-100 bg-white p-2"
                 >
-                  {product.title}
+                  <img
+                    src={variant.image || product.images.primary}
+                    alt={product.title}
+                    className="h-full w-full object-contain"
+                  />
                 </Link>
-                <p className="mt-1 text-xs text-slate-500">
-                  SKU: {product.sku} · {product.color}
-                </p>
-                <p className="mt-2 text-sm font-medium text-slate-700">
-                  {formatPrice(product.price)} stk.
-                </p>
-              </div>
 
-              <div className="flex items-center justify-between gap-4 sm:flex-col sm:items-end">
-                <div className="inline-flex items-center rounded-lg border border-slate-200">
-                  <button
-                    type="button"
-                    onClick={() => updateQuantity(product.id, quantity - 1)}
-                    className="px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
-                    aria-label="Reduser antall"
+                <div className="flex-1">
+                  <Link
+                    href={href}
+                    className="text-base font-semibold text-slate-900 hover:text-emerald-700"
                   >
-                    −
-                  </button>
-                  <span className="px-3 py-1.5 text-sm font-medium text-slate-900">
-                    {quantity}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => updateQuantity(product.id, quantity + 1)}
-                    className="px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
-                    aria-label="Øk antall"
-                  >
-                    +
-                  </button>
+                    {product.title}
+                  </Link>
+                  <p className="mt-1 text-xs text-slate-500">
+                    SKU: {variant.sku} · {variant.color}
+                  </p>
+                  <p className="mt-2 text-sm font-medium text-slate-700">
+                    {formatPrice(unitPrice)} stk.
+                  </p>
                 </div>
 
-                <div className="flex items-center gap-3">
-                  <span className="text-base font-bold text-slate-900">
-                    {formatPrice(lineTotal)}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => removeItem(product.id)}
-                    className="text-slate-400 hover:text-red-600"
-                    aria-label={`Fjern ${product.title}`}
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </button>
+                <div className="flex items-center justify-between gap-4 sm:flex-col sm:items-end">
+                  <div className="inline-flex items-center rounded-lg border border-slate-200">
+                    <button
+                      type="button"
+                      onClick={() => updateQuantity(key, quantity - 1)}
+                      className="px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                      aria-label="Reduser antall"
+                    >
+                      −
+                    </button>
+                    <span className="px-3 py-1.5 text-sm font-medium text-slate-900">
+                      {quantity}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => updateQuantity(key, quantity + 1)}
+                      className="px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                      aria-label="Øk antall"
+                    >
+                      +
+                    </button>
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    <span className="text-base font-bold text-slate-900">
+                      {formatPrice(lineTotal)}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => removeItem(key)}
+                      className="text-slate-400 hover:text-red-600"
+                      aria-label={`Fjern ${product.title}`}
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Summary */}
@@ -143,7 +151,9 @@ export default function CartPage() {
             <div className="flex justify-between">
               <dt className="text-slate-600">Frakt (Norge)</dt>
               <dd className="font-medium text-emerald-700">
-                {shippingCost === 0 ? "Gratis (0 kr)" : formatPrice(shippingCost)}
+                {shippingCost === 0
+                  ? "Gratis (0 kr)"
+                  : formatPrice(shippingCost)}
               </dd>
             </div>
             <div className="flex justify-between">
