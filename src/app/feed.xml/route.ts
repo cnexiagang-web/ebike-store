@@ -54,16 +54,9 @@ export async function GET() {
           )
           .join("\n");
 
-        const hasSale =
-          variant.compareAtPrice !== null &&
-          variant.compareAtPrice > variant.price;
-
-        const priceXml = hasSale
-          ? `      <g:price>${escapeXml(
-              formatFeedPrice(variant.compareAtPrice as number)
-            )}</g:price>
-      <g:sale_price>${escapeXml(formatFeedPrice(variant.price))}</g:sale_price>`
-          : `      <g:price>${escapeXml(formatFeedPrice(variant.price))}</g:price>`;
+        const priceXml = `      <g:price>${escapeXml(
+          formatFeedPrice(variant.price)
+        )}</g:price>`;
 
         const itemGroupXml = isMultiVariant
           ? `\n      <g:item_group_id>${escapeXml(product.sku)}</g:item_group_id>`
