@@ -51,9 +51,9 @@ export default function TermsOfServicePage() {
           <p className="mt-2">
             Den oppgitte prisen for varen er den totale prisen kjøper skal
             betale, inkludert {STORE_CONFIG.vatRatePercent} % mva og gratis
-            frakt i Norge. Betaling skjer med{" "}
-            <strong>{STORE_CONFIG.payment.methodLabel}</strong> (0 kr gebyr). Se
-            detaljer i vår{" "}
+            frakt i Norge. Betaling skjer trygt på nett med{" "}
+            <strong>{STORE_CONFIG.payment.methodLabel}</strong> via Stripe (0 kr
+            gebyr). Se detaljer i vår{" "}
             <Link
               href="/payment-policy"
               className="font-medium text-emerald-700 underline"
