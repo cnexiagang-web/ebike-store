@@ -4,6 +4,15 @@ import { formatPrice, STORE_CONFIG } from "@/config/store";
 export const metadata: Metadata = {
   title: "Retur og angrerett",
   description: `${STORE_CONFIG.returns.returnWindowDays} dagers retur- og angrerett hos ${STORE_CONFIG.brandName}. Ingen returgebyr og rask tilbakebetaling til opprinnelig betalingsmåte.`,
+  alternates: { canonical: "/return-policy" },
+  openGraph: {
+    type: "website",
+    locale: "nb_NO",
+    url: `${STORE_CONFIG.siteUrl}/return-policy`,
+    siteName: STORE_CONFIG.brandName,
+    title: `Retur og angrerett | ${STORE_CONFIG.brandName}`,
+    description: `${STORE_CONFIG.returns.returnWindowDays} dagers retur- og angrerett hos ${STORE_CONFIG.brandName}. Ingen returgebyr og rask tilbakebetaling til opprinnelig betalingsmåte.`,
+  },
 };
 
 export default function ReturnPolicyPage() {
