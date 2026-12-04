@@ -5,7 +5,7 @@ import { STORE_CONFIG } from "@/config/store";
 
 export const metadata: Metadata = {
   title: "Om oss",
-  description: `Lær mer om ${STORE_CONFIG.brandName} – norsk forhandler av godkjente 250W el-sykler med base på Åfarnes i Møre og Romsdal.`,
+  description: `Lær mer om ${STORE_CONFIG.brandName} – norsk nettbutikk for hvitevarer, kjøkkenutstyr, inneklima og smarthus med base på Åfarnes i Møre og Romsdal.`,
 };
 
 export default function AboutPage() {
@@ -18,16 +18,15 @@ export default function AboutPage() {
       <div className="mt-6 space-y-5 text-base leading-relaxed text-slate-700">
         <p>
           <strong>{STORE_CONFIG.legalBusinessName}</strong> holder til på{" "}
-          {STORE_CONFIG.businessAddress.formatted} og tilbyr et nøye utvalgt
-          sortiment av elektriske sykler tilpasset norske veier, bakker og
-          årstider.
+          {STORE_CONFIG.businessAddress.formatted} og tilbyr et bredt og nøye
+          utvalgt sortiment av hvitevarer, kjøkkenmaskiner, espressomaskiner,
+          støvsugere, inneklima og smarthusprodukter for norske hjem.
         </p>
         <p>
-          Vårt mål er å gjøre det enkelt og trygt å kjøpe el-sykkel på nett i
-          Norge. Alle våre modeller følger norske og europeiske regler for
-          el-sykler (EN 15194: 250W nominell motoreffekt og pedalassistanse opp
-          til 25 km/t), slik at de kan brukes fritt på offentlig vei og
-          sykkelsti.
+          Vårt mål er å gjøre det enkelt og trygt å handle kvalitetsprodukter
+          fra anerkjente merkevarer på nett i Norge. Alle elektriske produkter
+          er CE-merket for europeisk og norsk strømnett (230V) og selges nye i
+          originalemballasje med 2 års garanti og full norsk reklamasjonsrett.
         </p>
         <p>
           For å gi kundene våre maksimal trygghet tilbyr vi{" "}
