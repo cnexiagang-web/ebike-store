@@ -10,7 +10,6 @@ export default function CartPage() {
     items,
     subtotal,
     shippingCost,
-    codFee,
     total,
     isHydrated,
     updateQuantity,
@@ -34,7 +33,7 @@ export default function CartPage() {
         </h1>
         <p className="mt-2 text-sm text-slate-600">
           Utforsk vårt utvalg av hvitevarer, kjøkkenutstyr og smarthus med
-          gratis frakt i hele Norge og betaling ved levering.
+          gratis frakt i hele Norge og sikker betaling via Stripe.
         </p>
         <Link
           href="/shop"
@@ -56,12 +55,11 @@ export default function CartPage() {
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
           {items.map(({ key, product, variant, quantity, unitPrice, lineTotal }) => {
-            const href =
-              product.variants.length > 1
-                ? `/products/${product.slug}?variant=${encodeURIComponent(
-                    variant.sku
-                  )}`
-                : `/products/${product.slug}`;
+            const href = product.multiVariant
+              ? `/products/${product.slug}?variant=${encodeURIComponent(
+                  variant.sku
+                )}`
+              : `/products/${product.slug}`;
             return (
               <div
                 key={key}
@@ -157,20 +155,18 @@ export default function CartPage() {
               </dd>
             </div>
             <div className="flex justify-between">
-              <dt className="text-slate-600">Oppkravsgebyr (COD)</dt>
-              <dd className="font-medium text-emerald-700">
-                {codFee === 0 ? "0 kr" : formatPrice(codFee)}
-              </dd>
+              <dt className="text-slate-600">Betalingsgebyr</dt>
+              <dd className="font-medium text-emerald-700">0 kr</dd>
             </div>
             <div className="flex justify-between border-t border-slate-200 pt-3 text-base font-bold text-slate-900">
-              <dt>Totalt å betale ved levering</dt>
+              <dt>Totalt (inkl. 25 % mva)</dt>
               <dd>{formatPrice(total)}</dd>
             </div>
           </dl>
 
           <p className="mt-4 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-900">
-            <strong>Betalingsmåte:</strong> {STORE_CONFIG.payment.methodLabel}.
-            Du betaler ingenting på nett i dag.
+            <strong>Sikker betaling:</strong> {STORE_CONFIG.payment.methodLabel}{" "}
+            via Stripe. 0 kr i gebyr.
           </p>
 
           <Link
