@@ -50,7 +50,7 @@ export const STORE_CONFIG = {
   },
   googleSiteVerification:
     process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
-    "Z8JNFqBpUBvcomP94WjZJYNJr13Y2k4p2DvQhiycBxY",
+    "Ffm24SAjisBED8i2s_JyeHnUjo_FThVm7AB9qudNGso",
 } as const;
 
 export function formatPrice(amount: number): string {
