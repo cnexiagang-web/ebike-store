@@ -5,6 +5,15 @@ import { STORE_CONFIG } from "@/config/store";
 export const metadata: Metadata = {
   title: "Salgsbetingelser",
   description: `Standard salgsbetingelser for forbrukerkjøp hos ${STORE_CONFIG.legalBusinessName} (${STORE_CONFIG.domain}).`,
+  alternates: { canonical: "/terms-of-service" },
+  openGraph: {
+    type: "website",
+    locale: "nb_NO",
+    url: `${STORE_CONFIG.siteUrl}/terms-of-service`,
+    siteName: STORE_CONFIG.brandName,
+    title: `Salgsbetingelser | ${STORE_CONFIG.brandName}`,
+    description: `Standard salgsbetingelser for forbrukerkjøp hos ${STORE_CONFIG.legalBusinessName} (${STORE_CONFIG.domain}).`,
+  },
 };
 
 export default function TermsOfServicePage() {
