@@ -13041,5 +13041,257 @@
         "image": "/images/products/nordic-laptopstaender-silber-1.jpg"
       }
     ]
+  },
+  {
+    "id": "EBK-01",
+    "sku": "EBK-01",
+    "mpn": "EBK-01-250",
+    "slug": "fjord-s1-250w-klassisk-bysykkel",
+    "title": "Renform Fjord S1 250W Klassisk Bysykkel",
+    "shortTagline": "Tidløs matt sort elsykkel med brune skinndetaljer, bagasjebrett og kraftig frontlykt.",
+    "description": "Renform Fjord S1 kombinerer klassisk skandinavisk design med moderne 250W krankmotor og integrert rammebatteri. Den matte sorte rammen med brun komfortsal og matchende holker gir et stilrent uttrykk, mens heldekkende skjermer, solid bagasjebrett og kraftig rund LED-frontlykt gjør sykkelen klar for norsk hverdagspendling året rundt.\n\nLeveres 85 % ferdigmontert med 36V 14Ah integrert batteri (2 nøkler), 230V batterilader, bagasjebrett, skjermer, integrert LED-frontlykt, verktøysett og brukermanual på norsk.",
+    "highlights": [
+      "250W børsteløs krankmotor med 5 assistansenivåer (60 Nm)",
+      "36V 14Ah (504 Wh) integrert, låsbart litiumbatteri – 70–100 km rekkevidde",
+      "Hydrauliske skivebremser foran og bak (160 mm)",
+      "28 tommer punkteringsbeskyttede bydekk, bagasjebrett og LED-frontlykt",
+      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
+    ],
+    "brand": "Renform",
+    "category": "elsykler",
+    "productType": "Elsykler > Bysykler",
+    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles > Electric Bicycles",
+    "price": 18490,
+    "compareAtPrice": null,
+    "discountPercent": 0,
+    "color": "Matt Sort / Brun sal",
+    "bulkyItem": true,
+    "weightKg": 22.4,
+    "availability": "in_stock",
+    "condition": "new",
+    "identifierExists": false,
+    "featured": false,
+    "images": {
+      "primary": "/images/products/ebike-01.jpg",
+      "gallery": [
+        "/images/products/ebike-01.jpg"
+      ]
+    },
+    "specifications": {
+      "Motor": "250W børsteløs krankmotor med 5 assistansenivåer (60 Nm)",
+      "Batteri": "36V 14Ah (504 Wh) integrert, låsbart litiumbatteri",
+      "Rekkevidde": "70–100 km per lading",
+      "Toppfart": "25 km/t (lovlig pedalassistanse)",
+      "Bremser": "Hydrauliske skivebremser foran og bak (160 mm)",
+      "Hjulstørrelse": "28 tommer punkteringsbeskyttede bydekk",
+      "Ladetid": "4–5 timer med inkludert 230V lader",
+      "Rammestørrelse": "M/L (165–190 cm)",
+      "Vekt": "22,4 kg",
+      "Maks belastning": "125 kg",
+      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
+      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
+    },
+    "options": [],
+    "variants": [
+      {
+        "id": "EBK-01",
+        "sku": "EBK-01",
+        "title": "Matt Sort / Brun sal",
+        "color": "Matt Sort / Brun sal",
+        "price": 18490,
+        "compareAtPrice": null,
+        "availability": "in_stock",
+        "image": "/images/products/ebike-01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "EBK-02",
+    "sku": "EBK-02",
+    "mpn": "EBK-02-250",
+    "slug": "nordby-w1-250w-lavt-innsteg-bysykkel",
+    "title": "Renform Nordby W1 250W Lavt Innsteg Bysykkel",
+    "shortTagline": "Elegant perlehvit elsykkel med ekstra lavt innsteg, brune komfortdetaljer og naturgummidekk.",
+    "description": "Renform Nordby W1 er laget for enkel av- og påstigning og avslappet, oppreist sittestilling. Den perlehvite aluminiumsrammen med stilige dekk i naturgummi, brun sal og fargematchet bagasjebrett gjør hver sykkeltur til en glede i både by og nabolag.\n\nLeveres 85 % ferdigmontert med 36V 14Ah integrert batteri (2 nøkler), 230V batterilader, fargematchet bagasjebrett, skjermer, LED-lys, verktøysett og brukermanual på norsk.",
+    "highlights": [
+      "250W stillegående børsteløs motor med dreiemomentsensor (55 Nm)",
+      "36V 14Ah (504 Wh) helintegrert, avtakbart batteri – 65–95 km rekkevidde",
+      "Ekstra lavt innsteg og avslappet, oppreist sittestilling",
+      "Hydrauliske skivebremser (160 mm) og 28\" bydekk med lys sidevegg",
+      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
+    ],
+    "brand": "Renform",
+    "category": "elsykler",
+    "productType": "Elsykler > Bysykler",
+    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles > Electric Bicycles",
+    "price": 17990,
+    "compareAtPrice": null,
+    "discountPercent": 0,
+    "color": "Perlehvit / Brun",
+    "bulkyItem": true,
+    "weightKg": 22.8,
+    "availability": "in_stock",
+    "condition": "new",
+    "identifierExists": false,
+    "featured": false,
+    "images": {
+      "primary": "/images/products/ebike-02.jpg",
+      "gallery": [
+        "/images/products/ebike-02.jpg"
+      ]
+    },
+    "specifications": {
+      "Motor": "250W stillegående børsteløs motor med dreiemomentsensor (55 Nm)",
+      "Batteri": "36V 14Ah (504 Wh) helintegrert, avtakbart batteri",
+      "Rekkevidde": "65–95 km per lading",
+      "Toppfart": "25 km/t (lovlig pedalassistanse)",
+      "Bremser": "Hydrauliske skivebremser (160 mm)",
+      "Hjulstørrelse": "28 tommer bydekk med lys sidevegg",
+      "Ladetid": "4–5 timer",
+      "Rammestørrelse": "S/M (155–182 cm)",
+      "Vekt": "22,8 kg",
+      "Maks belastning": "120 kg",
+      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
+      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
+    },
+    "options": [],
+    "variants": [
+      {
+        "id": "EBK-02",
+        "sku": "EBK-02",
+        "title": "Perlehvit / Brun",
+        "color": "Perlehvit / Brun",
+        "price": 17990,
+        "compareAtPrice": null,
+        "availability": "in_stock",
+        "image": "/images/products/ebike-02.jpg"
+      }
+    ]
+  },
+  {
+    "id": "EBK-03",
+    "sku": "EBK-03",
+    "mpn": "EBK-03-250",
+    "slug": "skagen-a1-250w-lettvekts-pendler",
+    "title": "Renform Skagen A1 250W Lettvekts Pendler",
+    "shortTagline": "Minimalistisk børstet sølv elsykkel med lav vekt og smidig kjørefølelse.",
+    "description": "Renform Skagen A1 er en slank og lett elsykkel i børstet sølvaluminium for raske hverdagsreiser. Med presis giring, helintegrert batteri i underrøret og lav egenvekt på kun 18,9 kg er den enkel å bære i trapper og svært lettkjørt selv uten motorassistanse.\n\nLeveres 85 % ferdigmontert med 36V 12,8Ah integrert batteri (2 nøkler), 230V hurtiglader, heldekkende skjermer, integrert frontlykt, verktøysett og brukermanual på norsk.",
+    "highlights": [
+      "250W lettvekts krankmotor med dreiemomentsensor (50 Nm)",
+      "36V 12,8Ah (460 Wh) slankt integrert batteri – 65–95 km rekkevidde",
+      "Lav egenvekt på kun 18,9 kg i børstet sølvaluminium",
+      "Hydrauliske skivebremser (160 mm) og raske 28\" asfaltdekk",
+      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
+    ],
+    "brand": "Renform",
+    "category": "elsykler",
+    "productType": "Elsykler > Bysykler",
+    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles > Electric Bicycles",
+    "price": 19990,
+    "compareAtPrice": null,
+    "discountPercent": 0,
+    "color": "Børstet Sølv",
+    "bulkyItem": true,
+    "weightKg": 18.9,
+    "availability": "in_stock",
+    "condition": "new",
+    "identifierExists": false,
+    "featured": false,
+    "images": {
+      "primary": "/images/products/ebike-03.jpg",
+      "gallery": [
+        "/images/products/ebike-03.jpg"
+      ]
+    },
+    "specifications": {
+      "Motor": "250W lettvekts krankmotor med dreiemomentsensor (50 Nm)",
+      "Batteri": "36V 12,8Ah (460 Wh) slankt integrert rammebatteri",
+      "Rekkevidde": "65–95 km per lading",
+      "Toppfart": "25 km/t (lovlig pedalassistanse)",
+      "Bremser": "Hydrauliske skivebremser (160 mm)",
+      "Hjulstørrelse": "28 tommer raske asfaltdekk",
+      "Ladetid": "3,5–4,5 timer",
+      "Rammestørrelse": "M/L (168–192 cm)",
+      "Vekt": "18,9 kg",
+      "Maks belastning": "120 kg",
+      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
+      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
+    },
+    "options": [],
+    "variants": [
+      {
+        "id": "EBK-03",
+        "sku": "EBK-03",
+        "title": "Børstet Sølv",
+        "color": "Børstet Sølv",
+        "price": 19990,
+        "compareAtPrice": null,
+        "availability": "in_stock",
+        "image": "/images/products/ebike-03.jpg"
+      }
+    ]
+  },
+  {
+    "id": "EBK-04",
+    "sku": "EBK-04",
+    "mpn": "EBK-04-250",
+    "slug": "solvik-c1-250w-bysykkel-med-frontkurv",
+    "title": "Renform Solvik C1 250W Bysykkel med Frontkurv",
+    "shortTagline": "Praktisk marineblå elsykkel med romslig frontkurv, lavt innsteg og bagasjebrett.",
+    "description": "Renform Solvik C1 i dyp marineblå er den ideelle hverdagssykkelen for handel, ærend og bytur. Den solide frontkurven gir enkel tilgang til veske eller handleposer, mens det lave innsteget, brune komfortdetaljer og myk pedalassistanse sørger for bekymringsfri sykling.\n\nLeveres 85 % ferdigmontert med 36V 13Ah batteri (2 nøkler), solid frontkurv, bagasjebrett, skjermer, 230V batterilader, verktøysett og brukermanual på norsk.",
+    "highlights": [
+      "250W børsteløs krankmotor (55 Nm) med myk pedalassistanse",
+      "36V 13Ah (468 Wh) integrert litiumbatteri – 60–90 km rekkevidde",
+      "Romslig frontkurv, solid bagasjebrett og lavt innsteg",
+      "Hydrauliske skivebremser (160 mm) og 28\" kremfargede bydekk",
+      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
+    ],
+    "brand": "Renform",
+    "category": "elsykler",
+    "productType": "Elsykler > Bysykler",
+    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles > Electric Bicycles",
+    "price": 16990,
+    "compareAtPrice": null,
+    "discountPercent": 0,
+    "color": "Marineblå / Brun",
+    "bulkyItem": true,
+    "weightKg": 23.6,
+    "availability": "in_stock",
+    "condition": "new",
+    "identifierExists": false,
+    "featured": false,
+    "images": {
+      "primary": "/images/products/ebike-04.jpg",
+      "gallery": [
+        "/images/products/ebike-04.jpg"
+      ]
+    },
+    "specifications": {
+      "Motor": "250W børsteløs krankmotor (55 Nm)",
+      "Batteri": "36V 13Ah (468 Wh) integrert litiumbatteri",
+      "Rekkevidde": "60–90 km per lading",
+      "Toppfart": "25 km/t (lovlig pedalassistanse)",
+      "Bremser": "Hydrauliske skivebremser (160 mm)",
+      "Hjulstørrelse": "28 tommer kremfargede bydekk",
+      "Ladetid": "4–5 timer",
+      "Rammestørrelse": "S/M (155–183 cm)",
+      "Vekt": "23,6 kg",
+      "Maks belastning": "125 kg",
+      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
+      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
+    },
+    "options": [],
+    "variants": [
+      {
+        "id": "EBK-04",
+        "sku": "EBK-04",
+        "title": "Marineblå / Brun",
+        "color": "Marineblå / Brun",
+        "price": 16990,
+        "compareAtPrice": null,
+        "availability": "in_stock",
+        "image": "/images/products/ebike-04.jpg"
+      }
+    ]
   }
 ]

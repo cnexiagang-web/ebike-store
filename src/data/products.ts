@@ -13,7 +13,8 @@ export type ProductCategory =
   | "kaffe"
   | "innbygging"
   | "data"
-  | "belysning";
+  | "belysning"
+  | "elsykler";
 
 export interface ProductOption {
   name: string;
@@ -134,6 +135,11 @@ export const CATEGORIES: CategoryMeta[] = [
     id: "belysning",
     label: "Belysning",
     subtitle: "Moderne LED-skrivebordslamper og arbeidslys",
+  },
+  {
+    id: "elsykler",
+    label: "Elsykler",
+    subtitle: "250W elsykler godkjent for norsk vei (EN 15194)",
   },
 ];
 

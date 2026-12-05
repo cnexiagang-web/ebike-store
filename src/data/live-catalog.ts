@@ -51,6 +51,7 @@ const DEFAULT_GPC_BY_CAT: Record<ProductCategory, string> = {
   innbygging: "Home & Garden > Kitchen & Dining > Kitchen Appliances > Cooktops",
   data: "Electronics > Computers > Computer Accessories",
   belysning: "Home & Garden > Lighting > Lamps",
+  elsykler: "Sporting Goods > Outdoor Recreation > Cycling > Bicycles > Electric Bicycles",
 };
 
 function mergeAdminProduct(ap: AdminProduct): Product | null {
