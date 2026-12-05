@@ -6,7 +6,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-slate-200 bg-slate-950 text-slate-300">
+    <footer className="border-t border-sf-border bg-sf-primary text-sf-on-dark-muted">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand & Business Details (GMC required) */}
@@ -15,25 +15,25 @@ export function Footer() {
               href="/"
               className="flex items-center gap-2 text-lg font-bold text-white"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600 text-white">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-sf-accent text-white">
                 <Home className="h-4 w-4" />
               </span>
               <span>{STORE_CONFIG.brandName}</span>
             </Link>
-            <p className="text-sm leading-relaxed text-slate-400">
+            <p className="text-sm leading-relaxed text-sf-on-dark-muted">
               Norsk nettbutikk for hvitevarer, kjøkkenutstyr, inneklima,
               rengjøring og smarthus fra kjente merkevarer. Alle priser
               inkluderer 25 % mva og gratis levering i hele Norge.
             </p>
-            <div className="inline-flex items-center gap-2 rounded-md border border-slate-800 bg-slate-900 px-3 py-2 text-xs text-emerald-400">
+            <div className="inline-flex items-center gap-2 rounded-md border border-white/15 bg-sf-primary-hover px-3 py-2 text-xs text-sf-accent-on-dark">
               <CreditCard className="h-4 w-4 shrink-0" />
               <span>Sikker betaling via Stripe</span>
             </div>
-            <div className="flex flex-wrap gap-1.5 text-[11px] font-semibold text-slate-300">
+            <div className="flex flex-wrap gap-1.5 text-[11px] font-semibold text-sf-on-dark-muted">
               {STORE_CONFIG.payment.methods.map((method) => (
                 <span
                   key={method}
-                  className="rounded border border-slate-700 bg-slate-900 px-2 py-0.5"
+                  className="rounded border border-white/20 bg-sf-primary-hover px-2 py-0.5"
                 >
                   {method}
                 </span>
@@ -48,7 +48,7 @@ export function Footer() {
             </h2>
             <ul className="space-y-3 text-sm">
               <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sf-accent-on-dark" />
                 <div>
                   <p className="font-medium text-white">
                     {STORE_CONFIG.legalBusinessName}
@@ -62,19 +62,19 @@ export function Footer() {
                 </div>
               </li>
               <li className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-emerald-500" />
+                <Mail className="h-4 w-4 shrink-0 text-sf-accent-on-dark" />
                 <a
                   href={`mailto:${STORE_CONFIG.supportEmail}`}
-                  className="text-emerald-400 underline-offset-4 hover:underline"
+                  className="text-sf-accent-on-dark underline-offset-4 hover:underline"
                 >
                   {STORE_CONFIG.supportEmail}
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
-                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-sf-accent-on-dark" />
                 <div>
                   <p>{STORE_CONFIG.supportHours}</p>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-sf-on-dark-muted">
                     {STORE_CONFIG.responseSla}
                   </p>
                 </div>
@@ -161,7 +161,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-800 pt-8 text-xs text-slate-400 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/15 pt-8 text-xs text-sf-on-dark-muted sm:flex-row">
           <p>
             © {year} {STORE_CONFIG.legalBusinessName} ({STORE_CONFIG.domain}).
             Alle rettigheter forbeholdt.

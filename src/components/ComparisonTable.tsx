@@ -18,10 +18,10 @@ export function ComparisonTable({ products }: ComparisonTableProps) {
     : products.slice(0, 10);
 
   return (
-    <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+    <div className="mt-6 overflow-hidden rounded-2xl border border-sf-border bg-sf-surface shadow-sm">
       <div className="overflow-x-auto">
-        <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
-          <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
+        <table className="min-w-full divide-y divide-sf-border text-left text-sm">
+          <thead className="bg-sf-surface-alt text-xs font-semibold uppercase tracking-wider text-sf-muted">
             <tr>
               <th className="px-5 py-3.5">Produkt</th>
               <th className="px-5 py-3.5">Merke</th>
@@ -32,40 +32,40 @@ export function ComparisonTable({ products }: ComparisonTableProps) {
               <th className="px-5 py-3.5 text-right">Handling</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-200">
+          <tbody className="divide-y divide-sf-border">
             {visibleProducts.map((p) => (
-              <tr key={p.id} className="hover:bg-slate-50/70">
-                <td className="px-5 py-3.5 font-semibold text-slate-900">
+              <tr key={p.id} className="hover:bg-sf-surface-alt">
+                <td className="px-5 py-3.5 font-semibold text-sf-ink">
                   <Link
                     href={`/products/${p.slug}`}
-                    className="flex items-center gap-3 hover:text-emerald-700"
+                    className="flex items-center gap-3 hover:text-sf-accent-text"
                   >
                     <img
                       src={p.images.primary}
                       alt={p.title}
-                      className="h-10 w-12 shrink-0 rounded-md border border-slate-100 bg-white object-contain p-0.5"
+                      className="h-10 w-12 shrink-0 rounded-md border border-sf-border bg-sf-surface object-contain p-0.5"
                       loading="lazy"
                     />
                     <span className="line-clamp-1 max-w-xs">{p.title}</span>
                   </Link>
                 </td>
-                <td className="px-5 py-3.5 text-slate-600">{p.brand}</td>
-                <td className="px-5 py-3.5 text-slate-600">
+                <td className="px-5 py-3.5 text-sf-muted">{p.brand}</td>
+                <td className="px-5 py-3.5 text-sf-muted">
                   {CATEGORY_LABELS[p.category]}
                 </td>
-                <td className="px-5 py-3.5 text-xs text-slate-600">
+                <td className="px-5 py-3.5 text-xs text-sf-muted">
                   {p.bulkyItem ? "Gratis stykkgods" : "Gratis pakke"}
                 </td>
-                <td className="px-5 py-3.5 text-slate-400 line-through">
+                <td className="px-5 py-3.5 text-sf-muted line-through">
                   {p.compareAtPrice ? formatPrice(p.compareAtPrice) : "—"}
                 </td>
-                <td className="px-5 py-3.5 font-bold text-emerald-700">
+                <td className="px-5 py-3.5 font-bold text-sf-accent-text">
                   {formatPrice(p.price)}
                 </td>
                 <td className="px-5 py-3.5 text-right">
                   <Link
                     href={`/products/${p.slug}`}
-                    className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-emerald-700"
+                    className="inline-flex items-center gap-1 rounded-lg bg-sf-primary px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-sf-primary-hover"
                   >
                     Se produkt
                   </Link>
@@ -77,11 +77,11 @@ export function ComparisonTable({ products }: ComparisonTableProps) {
       </div>
 
       {products.length > 10 && (
-        <div className="flex flex-wrap items-center justify-center gap-3 border-t border-slate-200 bg-slate-50/70 px-5 py-3.5 text-center">
+        <div className="flex flex-wrap items-center justify-center gap-3 border-t border-sf-border bg-sf-surface-alt px-5 py-3.5 text-center">
           <button
             type="button"
             onClick={() => setExpanded((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-800 shadow-sm transition-colors hover:border-emerald-600 hover:text-emerald-700"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-sf-border-input bg-sf-surface px-4 py-2 text-xs font-semibold text-sf-ink shadow-sm transition-colors hover:border-sf-accent hover:text-sf-accent-text"
           >
             {expanded ? (
               <>
@@ -97,7 +97,7 @@ export function ComparisonTable({ products }: ComparisonTableProps) {
           </button>
           <Link
             href="/shop"
-            className="text-xs font-semibold text-emerald-700 underline hover:text-emerald-800"
+            className="text-xs font-semibold text-sf-accent-text underline hover:text-sf-accent-hover"
           >
             Se alle {products.length} i katalogen
           </Link>

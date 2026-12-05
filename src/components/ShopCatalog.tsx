@@ -88,10 +88,10 @@ export function ShopCatalog({
   return (
     <div>
       {/* Controls bar */}
-      <div className="space-y-4 rounded-2xl border border-slate-200 bg-slate-50/80 p-4">
+      <div className="space-y-4 rounded-2xl border border-sf-border bg-sf-surface-alt p-4">
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div className="relative flex-1 md:max-w-md">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-sf-muted" />
             <input
               type="search"
               value={query}
@@ -100,13 +100,13 @@ export function ShopCatalog({
                 setVisibleCount(PAGE_SIZE);
               }}
               placeholder="Søk etter produkt, merke, SKU eller farge…"
-              className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
+              className="w-full rounded-xl border border-sf-border-input bg-sf-surface py-2.5 pl-9 pr-3.5 text-sm text-sf-ink placeholder:text-sf-muted focus:border-sf-secondary focus:outline-none focus:ring-1 focus:ring-sf-secondary"
             />
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <div className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2">
-              <Tag className="h-4 w-4 text-slate-400" />
+            <div className="inline-flex items-center gap-2 rounded-xl border border-sf-border-input bg-sf-surface px-3 py-2">
+              <Tag className="h-4 w-4 text-sf-muted" />
               <select
                 aria-label="Filtrer etter merke"
                 value={selectedBrand}
@@ -114,7 +114,7 @@ export function ShopCatalog({
                   setSelectedBrand(e.target.value);
                   setVisibleCount(PAGE_SIZE);
                 }}
-                className="bg-transparent text-sm font-medium text-slate-700 focus:outline-none"
+                className="bg-transparent text-sm font-medium text-sf-ink focus:outline-none"
               >
                 <option value="all">Alle merker ({brands.length})</option>
                 {brands.map((brand) => (
@@ -125,13 +125,13 @@ export function ShopCatalog({
               </select>
             </div>
 
-            <div className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2">
-              <SlidersHorizontal className="h-4 w-4 text-slate-400" />
+            <div className="inline-flex items-center gap-2 rounded-xl border border-sf-border-input bg-sf-surface px-3 py-2">
+              <SlidersHorizontal className="h-4 w-4 text-sf-muted" />
               <select
                 aria-label="Sorter produkter"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as SortKey)}
-                className="bg-transparent text-sm font-medium text-slate-700 focus:outline-none"
+                className="bg-transparent text-sm font-medium text-sf-ink focus:outline-none"
               >
                 <option value="featured">Anbefalt</option>
                 <option value="price-asc">Pris: lav til høy</option>
@@ -145,7 +145,7 @@ export function ShopCatalog({
 
         {/* Category Pills */}
         <div
-          className="flex flex-wrap gap-2 border-t border-slate-200/70 pt-3.5"
+          className="flex flex-wrap gap-2 border-t border-sf-border pt-3.5"
           role="group"
           aria-label="Filtrer etter kategori"
         >
@@ -157,16 +157,16 @@ export function ShopCatalog({
             }}
             className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all sm:text-sm ${
               selectedCategory === "all"
-                ? "bg-emerald-600 text-white shadow-sm"
-                : "border border-slate-200 bg-white text-slate-700 hover:border-emerald-600 hover:text-emerald-700"
+                ? "bg-sf-accent text-white shadow-sm"
+                : "border border-sf-border-input bg-sf-surface text-sf-ink hover:border-sf-accent hover:text-sf-accent-text"
             }`}
           >
             <span>Alle</span>
             <span
               className={`rounded-full px-1.5 py-0.5 text-xs ${
                 selectedCategory === "all"
-                  ? "bg-white/20 text-white"
-                  : "bg-slate-100 text-slate-600"
+                  ? "bg-sf-accent-hover text-white"
+                  : "bg-sf-surface-alt text-sf-muted"
               }`}
             >
               {counts.all}
@@ -187,16 +187,16 @@ export function ShopCatalog({
                 }}
                 className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all sm:text-sm ${
                   active
-                    ? "bg-emerald-600 text-white shadow-sm"
-                    : "border border-slate-200 bg-white text-slate-700 hover:border-emerald-600 hover:text-emerald-700"
+                    ? "bg-sf-accent text-white shadow-sm"
+                    : "border border-sf-border-input bg-sf-surface text-sf-ink hover:border-sf-accent hover:text-sf-accent-text"
                 }`}
               >
                 <span>{cat.label}</span>
                 <span
                   className={`rounded-full px-1.5 py-0.5 text-xs ${
                     active
-                      ? "bg-white/20 text-white"
-                      : "bg-slate-100 text-slate-600"
+                      ? "bg-sf-accent-hover text-white"
+                      : "bg-sf-surface-alt text-sf-muted"
                   }`}
                 >
                   {count}
@@ -207,10 +207,10 @@ export function ShopCatalog({
         </div>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-sm text-slate-500">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-sm text-sf-muted">
         <p>
-          Viser <strong className="text-slate-900">{visible.length}</strong> av{" "}
-          <strong className="text-slate-900">{filtered.length}</strong>{" "}
+          Viser <strong className="text-sf-ink">{visible.length}</strong> av{" "}
+          <strong className="text-sf-ink">{filtered.length}</strong>{" "}
           produkter
           {filtered.length !== products.length
             ? ` (filtrert fra ${products.length})`
@@ -222,7 +222,7 @@ export function ShopCatalog({
           <button
             type="button"
             onClick={resetFilters}
-            className="text-xs font-semibold text-emerald-700 underline hover:text-emerald-800"
+            className="text-xs font-semibold text-sf-accent-text underline hover:text-sf-accent-hover"
           >
             Nullstill alle filtre
           </button>
@@ -230,14 +230,14 @@ export function ShopCatalog({
       </div>
 
       {filtered.length === 0 ? (
-        <div className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-10 text-center">
-          <p className="text-sm font-semibold text-slate-900">
+        <div className="mt-8 rounded-2xl border border-sf-border bg-sf-surface-alt p-10 text-center">
+          <p className="text-sm font-semibold text-sf-ink">
             Ingen produkter matchet søket eller valgte filtre.
           </p>
           <button
             type="button"
             onClick={resetFilters}
-            className="mt-3 text-sm font-semibold text-emerald-700 underline"
+            className="mt-3 text-sm font-semibold text-sf-accent-text underline"
           >
             Nullstill filter
           </button>
@@ -255,7 +255,7 @@ export function ShopCatalog({
               <button
                 type="button"
                 onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
-                className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-700"
+                className="inline-flex items-center gap-2 rounded-xl bg-sf-accent px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-sf-accent-hover"
               >
                 Last inn {Math.min(PAGE_SIZE, remaining)} flere produkter
                 <ChevronDown className="h-4 w-4" />
@@ -263,7 +263,7 @@ export function ShopCatalog({
               <button
                 type="button"
                 onClick={() => setVisibleCount(filtered.length)}
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 hover:border-slate-400 hover:text-slate-900"
+                className="inline-flex items-center gap-2 rounded-xl border border-sf-border-input bg-sf-surface px-5 py-3 text-sm font-semibold text-sf-ink hover:border-sf-primary hover:text-sf-primary"
               >
                 Vis alle {filtered.length}
               </button>

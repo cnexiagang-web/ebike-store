@@ -47,17 +47,17 @@ export function HeroProductShowcase({
 
   return (
     <div
-      className="overflow-hidden rounded-3xl border border-white/10 bg-slate-900/85 p-3.5 shadow-2xl backdrop-blur"
+      className="overflow-hidden rounded-3xl border border-white/15 bg-sf-primary-hover/90 p-3.5 shadow-2xl backdrop-blur"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
       {/* Top status bar */}
       <div className="mb-2.5 flex items-center justify-between gap-2 px-1">
         <div className="flex items-center gap-2">
-          <span className="inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-          <span className="text-xs font-medium text-slate-300">
+          <span className="inline-flex h-2 w-2 rounded-full bg-sf-accent-on-dark" />
+          <span className="text-xs font-medium text-sf-on-dark-muted">
             Utvalgt {activeIndex + 1} av {count} ·{" "}
-            <span className="text-emerald-300">
+            <span className="text-sf-accent-on-dark">
               {CATEGORY_LABELS[activeProduct.category]}
             </span>
           </span>
@@ -67,7 +67,7 @@ export function HeroProductShowcase({
           <button
             type="button"
             onClick={() => setIsPaused((prev) => !prev)}
-            className="rounded-lg border border-white/10 bg-white/5 p-1.5 text-slate-300 transition-colors hover:bg-white/15 hover:text-white"
+            className="rounded-lg border border-white/20 bg-white/5 p-1.5 text-sf-on-dark-muted transition-colors hover:bg-white/15 hover:text-white"
             aria-label={isPaused ? "Start automatisk visning" : "Pause visning"}
           >
             {isPaused ? (
@@ -79,7 +79,7 @@ export function HeroProductShowcase({
           <button
             type="button"
             onClick={() => setActiveIndex((prev) => (prev - 1 + count) % count)}
-            className="rounded-lg border border-white/10 bg-white/5 p-1.5 text-slate-300 transition-colors hover:bg-white/15 hover:text-white"
+            className="rounded-lg border border-white/20 bg-white/5 p-1.5 text-sf-on-dark-muted transition-colors hover:bg-white/15 hover:text-white"
             aria-label="Forrige produkt"
           >
             <ChevronLeft className="h-3.5 w-3.5" />
@@ -87,7 +87,7 @@ export function HeroProductShowcase({
           <button
             type="button"
             onClick={() => setActiveIndex((prev) => (prev + 1) % count)}
-            className="rounded-lg border border-white/10 bg-white/5 p-1.5 text-slate-300 transition-colors hover:bg-white/15 hover:text-white"
+            className="rounded-lg border border-white/20 bg-white/5 p-1.5 text-sf-on-dark-muted transition-colors hover:bg-white/15 hover:text-white"
             aria-label="Neste produkt"
           >
             <ChevronRight className="h-3.5 w-3.5" />
@@ -99,7 +99,7 @@ export function HeroProductShowcase({
       <div key={activeProduct.id} className="animate-hero-showcase">
         <Link
           href={`/products/${activeProduct.slug}`}
-          className="group block overflow-hidden rounded-2xl bg-white"
+          className="group block overflow-hidden rounded-2xl bg-sf-surface"
         >
           <img
             src={activeProduct.images.primary}
@@ -112,11 +112,11 @@ export function HeroProductShowcase({
           <div className="min-w-0">
             <Link
               href={`/products/${activeProduct.slug}`}
-              className="block truncate text-sm font-bold text-white transition-colors hover:text-emerald-300 sm:text-base"
+              className="block truncate text-sm font-bold text-white transition-colors hover:text-sf-accent-on-dark sm:text-base"
             >
               {activeProduct.title}
             </Link>
-            <p className="mt-0.5 truncate text-xs text-slate-400">
+            <p className="mt-0.5 truncate text-xs text-sf-on-dark-muted">
               {activeProduct.brand}
               {activeProduct.color && activeProduct.color !== "Standard"
                 ? ` · ${activeProduct.color}`
@@ -128,7 +128,7 @@ export function HeroProductShowcase({
           </div>
           <Link
             href={`/products/${activeProduct.slug}`}
-            className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-emerald-500 px-3.5 py-2 text-xs font-bold text-slate-950 transition-colors hover:bg-emerald-400 sm:text-sm"
+            className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-sf-hero-cta px-3.5 py-2 text-xs font-bold text-sf-primary transition-colors hover:bg-sf-accent-on-dark sm:text-sm"
           >
             {formatPrice(activeProduct.price)}
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -137,15 +137,15 @@ export function HeroProductShowcase({
       </div>
 
       {/* Progress bar */}
-      <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-white/10">
+      <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-white/15">
         {!isPaused ? (
           <div
             key={`progress-${activeProduct.id}`}
-            className="animate-hero-progress h-full w-full rounded-full bg-emerald-400"
+            className="animate-hero-progress h-full w-full rounded-full bg-sf-accent-on-dark"
             style={{ animationDuration: `${intervalMs}ms` }}
           />
         ) : (
-          <div className="h-full w-1/3 rounded-full bg-emerald-400/60" />
+          <div className="h-full w-1/3 rounded-full bg-sf-accent-on-dark/60" />
         )}
       </div>
 
@@ -159,8 +159,8 @@ export function HeroProductShowcase({
             aria-label={`Vis ${item.title}`}
             className={`h-1.5 rounded-full transition-all duration-300 ${
               idx === activeIndex
-                ? "w-6 bg-emerald-400"
-                : "w-1.5 bg-white/25 hover:bg-white/50"
+                ? "w-6 bg-sf-accent-on-dark"
+                : "w-1.5 bg-white/45 hover:bg-white/75"
             }`}
           />
         ))}
@@ -169,19 +169,19 @@ export function HeroProductShowcase({
       {/* Bottom quick highlights */}
       <div className="mt-3 grid grid-cols-3 gap-2 px-0.5 pb-0.5 text-center">
         <div className="rounded-xl bg-white/5 px-2.5 py-2">
-          <p className="text-[11px] text-slate-400">På lager</p>
+          <p className="text-[11px] text-sf-on-dark-muted">På lager</p>
           <p className="mt-0.5 text-xs font-bold text-white sm:text-sm">
             {totalProducts} produkter
           </p>
         </div>
         <div className="rounded-xl bg-white/5 px-2.5 py-2">
-          <p className="text-[11px] text-slate-400">Utvalg</p>
-          <p className="mt-0.5 text-xs font-bold text-emerald-400 sm:text-sm">
+          <p className="text-[11px] text-sf-on-dark-muted">Utvalg</p>
+          <p className="mt-0.5 text-xs font-bold text-sf-accent-on-dark sm:text-sm">
             {CATEGORIES.length} kategorier
           </p>
         </div>
         <div className="rounded-xl bg-white/5 px-2.5 py-2">
-          <p className="text-[11px] text-slate-400">Fra pris</p>
+          <p className="text-[11px] text-sf-on-dark-muted">Fra pris</p>
           <p className="mt-0.5 text-xs font-bold text-white sm:text-sm">
             {formatPrice(minPrice)}
           </p>

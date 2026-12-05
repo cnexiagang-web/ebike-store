@@ -49,13 +49,13 @@ export function HomepageCatalogSection({
     >
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
+          <p className="text-xs font-semibold uppercase tracking-wider text-sf-accent-text">
             På lager i Norge · {products.length} produkter
           </p>
-          <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          <h2 className="mt-1 text-2xl font-bold tracking-tight text-sf-ink sm:text-3xl">
             Utforsk hele utvalget
           </h2>
-          <p className="mt-2 text-sm text-slate-600">
+          <p className="mt-2 text-sm text-sf-muted">
             Alle priser inkluderer 25 % mva og gratis levering til din adresse i
             Norge.
           </p>
@@ -63,7 +63,7 @@ export function HomepageCatalogSection({
 
         <Link
           href="/shop"
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 hover:text-emerald-800"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-sf-accent-text hover:text-sf-accent-hover"
         >
           Søk, filtrer &amp; sorter i katalogen
           <ArrowRight className="h-4 w-4" />
@@ -81,16 +81,16 @@ export function HomepageCatalogSection({
           onClick={() => handleCategoryChange("all")}
           className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-all sm:text-sm ${
             selectedCategory === "all"
-              ? "bg-emerald-600 text-white shadow-sm"
-              : "border border-slate-200 bg-white text-slate-700 hover:border-emerald-600 hover:text-emerald-700"
+              ? "bg-sf-accent text-white shadow-sm"
+              : "border border-sf-border-input bg-sf-surface text-sf-ink hover:border-sf-accent hover:text-sf-accent-text"
           }`}
         >
           <span>Alle produkter</span>
           <span
             className={`rounded-full px-1.5 py-0.5 text-xs ${
               selectedCategory === "all"
-                ? "bg-white/20 text-white"
-                : "bg-slate-100 text-slate-600"
+                ? "bg-sf-accent-hover text-white"
+                : "bg-sf-surface-alt text-sf-muted"
             }`}
           >
             {counts.all}
@@ -108,16 +108,16 @@ export function HomepageCatalogSection({
               onClick={() => handleCategoryChange(cat.id)}
               className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-all sm:text-sm ${
                 active
-                  ? "bg-emerald-600 text-white shadow-sm"
-                  : "border border-slate-200 bg-white text-slate-700 hover:border-emerald-600 hover:text-emerald-700"
+                  ? "bg-sf-accent text-white shadow-sm"
+                  : "border border-sf-border-input bg-sf-surface text-sf-ink hover:border-sf-accent hover:text-sf-accent-text"
               }`}
             >
               <span>{cat.label}</span>
               <span
                 className={`rounded-full px-1.5 py-0.5 text-xs ${
                   active
-                    ? "bg-white/20 text-white"
-                    : "bg-slate-100 text-slate-600"
+                    ? "bg-sf-accent-hover text-white"
+                    : "bg-sf-surface-alt text-sf-muted"
                 }`}
               >
                 {count}
@@ -138,7 +138,7 @@ export function HomepageCatalogSection({
           <button
             type="button"
             onClick={() => setVisibleCount((c) => c + LOAD_STEP)}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-900 shadow-sm transition-colors hover:border-emerald-600 hover:text-emerald-700"
+            className="inline-flex items-center gap-2 rounded-xl border border-sf-border-input bg-sf-surface px-6 py-3 text-sm font-semibold text-sf-ink shadow-sm transition-colors hover:border-sf-accent hover:text-sf-accent-text"
           >
             Vis flere ({Math.min(LOAD_STEP, remaining)} av {remaining}{" "}
             gjenstående)
@@ -151,7 +151,7 @@ export function HomepageCatalogSection({
               ? "/shop"
               : `/shop?category=${selectedCategory}`
           }
-          className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-emerald-700"
+          className="inline-flex items-center gap-2 rounded-xl bg-sf-primary px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-sf-primary-hover"
         >
           Åpne full katalog ({filtered.length})
           <ArrowRight className="h-4 w-4" />
