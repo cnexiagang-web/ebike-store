@@ -20,17 +20,17 @@ export default function ReturnPolicyPage() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
-      <h1 className="text-3xl font-bold tracking-tight text-slate-900">
+      <h1 className="text-3xl font-bold tracking-tight text-sf-ink">
         Retur og angrerett
       </h1>
-      <p className="mt-3 text-sm text-slate-500">
+      <p className="mt-3 text-sm text-sf-muted">
         Gjelder for alle kjøp hos {STORE_CONFIG.legalBusinessName} (
         {STORE_CONFIG.domain})
       </p>
 
-      <div className="mt-8 space-y-8 text-sm leading-relaxed text-slate-700">
+      <div className="mt-8 space-y-8 text-sm leading-relaxed text-sf-ink">
         <section>
-          <h2 className="text-lg font-semibold text-slate-900">
+          <h2 className="text-lg font-semibold text-sf-ink">
             1. {returns.returnWindowDays} dagers returrett og angrerett
           </h2>
           <p className="mt-2">
@@ -42,7 +42,7 @@ export default function ReturnPolicyPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-slate-900">
+          <h2 className="text-lg font-semibold text-sf-ink">
             2. Betingelser for retur
           </h2>
           <ul className="mt-3 list-disc space-y-2 pl-5">
@@ -61,7 +61,7 @@ export default function ReturnPolicyPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-slate-900">
+          <h2 className="text-lg font-semibold text-sf-ink">
             3. Returfrakt og gebyrer
           </h2>
           <ul className="mt-3 list-disc space-y-2 pl-5">
@@ -85,7 +85,7 @@ export default function ReturnPolicyPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-slate-900">
+          <h2 className="text-lg font-semibold text-sf-ink">
             4. Slik sender du en retur
           </h2>
           <ol className="mt-3 list-decimal space-y-2 pl-5">
@@ -93,7 +93,7 @@ export default function ReturnPolicyPage() {
               Send en e-post til{" "}
               <a
                 href={`mailto:${STORE_CONFIG.supportEmail}`}
-                className="font-medium text-emerald-700 underline"
+                className="font-medium text-sf-accent-text underline hover:text-sf-accent-hover"
               >
                 {STORE_CONFIG.supportEmail}
               </a>{" "}
@@ -107,7 +107,7 @@ export default function ReturnPolicyPage() {
             <li>
               Send varen forsvarlig innpakket til vår returadresse:
               <br />
-              <strong className="text-slate-900">
+              <strong className="text-sf-ink">
                 {STORE_CONFIG.legalBusinessName},{" "}
                 {STORE_CONFIG.businessAddress.formatted}
               </strong>
@@ -116,7 +116,7 @@ export default function ReturnPolicyPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-slate-900">
+          <h2 className="text-lg font-semibold text-sf-ink">
             5. Tilbakebetaling (refusjon)
           </h2>
           <p className="mt-2">

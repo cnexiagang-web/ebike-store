@@ -21,10 +21,10 @@ export default function ContactPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="max-w-2xl">
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900">
+        <h1 className="text-3xl font-bold tracking-tight text-sf-ink">
           Kontakt oss
         </h1>
-        <p className="mt-3 text-sm leading-relaxed text-slate-600">
+        <p className="mt-3 text-sm leading-relaxed text-sf-muted">
           Har du spørsmål om våre produkter, spesifikasjoner, levering, retur
           eller din bestilling? Vi håndterer all kundeservice skriftlig via
           e-post slik at du alltid får tydelige og dokumenterte svar.
@@ -33,34 +33,34 @@ export default function ContactPage() {
 
       <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-5">
         <div className="space-y-4 lg:col-span-2">
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
+          <div className="rounded-2xl border border-sf-border bg-sf-surface-alt p-6">
             <div className="flex items-start gap-3">
-              <Mail className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
+              <Mail className="mt-0.5 h-5 w-5 shrink-0 text-sf-secondary" />
               <div>
-                <h2 className="text-sm font-semibold text-slate-900">
+                <h2 className="text-sm font-semibold text-sf-ink">
                   Kundeservice (e-post)
                 </h2>
                 <a
                   href={`mailto:${STORE_CONFIG.supportEmail}`}
-                  className="mt-1 block text-sm font-medium text-emerald-700 underline"
+                  className="mt-1 block text-sm font-medium text-sf-accent-text underline hover:text-sf-accent-hover"
                 >
                   {STORE_CONFIG.supportEmail}
                 </a>
-                <p className="mt-1 text-xs text-slate-600">
+                <p className="mt-1 text-xs text-sf-muted">
                   {STORE_CONFIG.responseSla}
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
+          <div className="rounded-2xl border border-sf-border bg-sf-surface-alt p-6">
             <div className="flex items-start gap-3">
-              <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
+              <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-sf-secondary" />
               <div>
-                <h2 className="text-sm font-semibold text-slate-900">
+                <h2 className="text-sm font-semibold text-sf-ink">
                   Forretningsadresse
                 </h2>
-                <p className="mt-1 text-sm text-slate-700">
+                <p className="mt-1 text-sm text-sf-ink">
                   {STORE_CONFIG.legalBusinessName}
                   <br />
                   {STORE_CONFIG.businessAddress.street}
@@ -74,17 +74,17 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
+          <div className="rounded-2xl border border-sf-border bg-sf-surface-alt p-6">
             <div className="flex items-start gap-3">
-              <Clock className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
+              <Clock className="mt-0.5 h-5 w-5 shrink-0 text-sf-secondary" />
               <div>
-                <h2 className="text-sm font-semibold text-slate-900">
+                <h2 className="text-sm font-semibold text-sf-ink">
                   Åpningstider kundeservice
                 </h2>
-                <p className="mt-1 text-sm text-slate-700">
+                <p className="mt-1 text-sm text-sf-ink">
                   {STORE_CONFIG.supportHours}
                 </p>
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-1 text-xs text-sf-muted">
                   Stengt lørdag, søndag og norske helligdager.
                 </p>
               </div>

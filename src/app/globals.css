@@ -2,12 +2,55 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --sf-bg: #FAF8F5;
+  --sf-bg-rgb: 250 248 245;
+  --sf-surface: #FFFFFF;
+  --sf-surface-rgb: 255 255 255;
+  --sf-surface-alt: #F3EFE9;
+  --sf-surface-alt-rgb: 243 239 233;
+  --sf-primary: #1C252C;
+  --sf-primary-rgb: 28 37 44;
+  --sf-primary-hover: #2C3943;
+  --sf-primary-hover-rgb: 44 57 67;
+  --sf-accent: #B44C2E;
+  --sf-accent-rgb: 180 76 46;
+  --sf-accent-hover: #963C22;
+  --sf-accent-hover-rgb: 150 60 34;
+  --sf-accent-text: #A13D22;
+  --sf-accent-text-rgb: 161 61 34;
+  --sf-hero-cta: #E88366;
+  --sf-hero-cta-rgb: 232 131 102;
+  --sf-accent-on-dark: #F2A994;
+  --sf-accent-on-dark-rgb: 242 169 148;
+  --sf-secondary: #2F5D50;
+  --sf-secondary-rgb: 47 93 80;
+  --sf-secondary-soft: #EAF2EF;
+  --sf-secondary-soft-rgb: 234 242 239;
+  --sf-text: #181E23;
+  --sf-text-rgb: 24 30 35;
+  --sf-text-muted: #525C65;
+  --sf-text-muted-rgb: 82 92 101;
+  --sf-text-on-dark-muted: #CBD5DB;
+  --sf-text-on-dark-muted-rgb: 203 213 219;
+  --sf-border: #E2DDD5;
+  --sf-border-rgb: 226 221 213;
+  --sf-border-input: #737B84;
+  --sf-border-input-rgb: 115 123 132;
+  --sf-sale-bg: #FBECE8;
+  --sf-sale-bg-rgb: 251 236 232;
+  --sf-sale-text: #9B2C1B;
+  --sf-sale-text-rgb: 155 44 27;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-white text-slate-900 antialiased;
+    background-color: var(--sf-bg);
+    color: var(--sf-text);
+    @apply antialiased;
   }
 }
 

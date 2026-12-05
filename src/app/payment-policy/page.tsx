@@ -18,17 +18,17 @@ export const metadata: Metadata = {
 export default function PaymentPolicyPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
-      <h1 className="text-3xl font-bold tracking-tight text-slate-900">
+      <h1 className="text-3xl font-bold tracking-tight text-sf-ink">
         Betalingsvilkår
       </h1>
-      <p className="mt-3 text-sm text-slate-500">
+      <p className="mt-3 text-sm text-sf-muted">
         Gjelder for alle bestillinger hos {STORE_CONFIG.legalBusinessName} (
         {STORE_CONFIG.domain})
       </p>
 
-      <div className="mt-8 space-y-8 text-sm leading-relaxed text-slate-700">
+      <div className="mt-8 space-y-8 text-sm leading-relaxed text-sf-ink">
         <section>
-          <h2 className="text-lg font-semibold text-slate-900">
+          <h2 className="text-lg font-semibold text-sf-ink">
             1. Godkjente betalingsmåter
           </h2>
           <p className="mt-2">
@@ -45,7 +45,7 @@ export default function PaymentPolicyPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-slate-900">
+          <h2 className="text-lg font-semibold text-sf-ink">
             2. Valuta, priser og avgifter
           </h2>
           <p className="mt-2">
@@ -67,7 +67,7 @@ export default function PaymentPolicyPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-slate-900">
+          <h2 className="text-lg font-semibold text-sf-ink">
             3. Sikkerhet og kryptering
           </h2>
           <p className="mt-2">
@@ -79,7 +79,7 @@ export default function PaymentPolicyPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-slate-900">
+          <h2 className="text-lg font-semibold text-sf-ink">
             4. Kvittering og refusjon
           </h2>
           <p className="mt-2">
@@ -92,7 +92,7 @@ export default function PaymentPolicyPage() {
             Har du spørsmål om betaling? Kontakt oss på{" "}
             <a
               href={`mailto:${STORE_CONFIG.supportEmail}`}
-              className="font-medium text-emerald-700 underline"
+              className="font-medium text-sf-accent-text underline hover:text-sf-accent-hover"
             >
               {STORE_CONFIG.supportEmail}
             </a>

@@ -19,17 +19,17 @@ export const metadata: Metadata = {
 export default function TermsOfServicePage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
-      <h1 className="text-3xl font-bold tracking-tight text-slate-900">
+      <h1 className="text-3xl font-bold tracking-tight text-sf-ink">
         Salgsbetingelser
       </h1>
-      <p className="mt-3 text-sm text-slate-500">
+      <p className="mt-3 text-sm text-sf-muted">
         Selger: {STORE_CONFIG.legalBusinessName} ·{" "}
         {STORE_CONFIG.businessAddress.formatted} · {STORE_CONFIG.supportEmail}
       </p>
 
-      <div className="mt-8 space-y-8 text-sm leading-relaxed text-slate-700">
+      <div className="mt-8 space-y-8 text-sm leading-relaxed text-sf-ink">
         <section>
-          <h2 className="text-lg font-semibold text-slate-900">1. Avtalen</h2>
+          <h2 className="text-lg font-semibold text-sf-ink">1. Avtalen</h2>
           <p className="mt-2">
             Avtalen består av disse salgsbetingelsene, opplysninger gitt i
             bestillingsløsningen på {STORE_CONFIG.domain} og eventuelt særskilt
@@ -39,13 +39,13 @@ export default function TermsOfServicePage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-slate-900">2. Partene</h2>
+          <h2 className="text-lg font-semibold text-sf-ink">2. Partene</h2>
           <p className="mt-2">
             Selger er <strong>{STORE_CONFIG.legalBusinessName}</strong>,{" "}
             {STORE_CONFIG.businessAddress.formatted}, e-post:{" "}
             <a
               href={`mailto:${STORE_CONFIG.supportEmail}`}
-              className="font-medium text-emerald-700 underline"
+              className="font-medium text-sf-accent-text underline hover:text-sf-accent-hover"
             >
               {STORE_CONFIG.supportEmail}
             </a>
@@ -54,7 +54,7 @@ export default function TermsOfServicePage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-slate-900">
+          <h2 className="text-lg font-semibold text-sf-ink">
             3. Pris og betaling
           </h2>
           <p className="mt-2">
@@ -65,7 +65,7 @@ export default function TermsOfServicePage() {
             gebyr). Se detaljer i vår{" "}
             <Link
               href="/payment-policy"
-              className="font-medium text-emerald-700 underline"
+              className="font-medium text-sf-accent-text underline hover:text-sf-accent-hover"
             >
               betalingspolicy
             </Link>
@@ -74,7 +74,7 @@ export default function TermsOfServicePage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-slate-900">4. Levering</h2>
+          <h2 className="text-lg font-semibold text-sf-ink">4. Levering</h2>
           <p className="mt-2">
             Levering skjer innen{" "}
             {STORE_CONFIG.shipping.handlingDaysMin +
@@ -85,7 +85,7 @@ export default function TermsOfServicePage() {
             virkedager i Norge. Les fullstendige vilkår under{" "}
             <Link
               href="/shipping-policy"
-              className="font-medium text-emerald-700 underline"
+              className="font-medium text-sf-accent-text underline hover:text-sf-accent-hover"
             >
               Frakt og levering
             </Link>
@@ -94,7 +94,7 @@ export default function TermsOfServicePage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-slate-900">
+          <h2 className="text-lg font-semibold text-sf-ink">
             5. Angrerett, retur og reklamasjon
           </h2>
           <p className="mt-2">
@@ -104,7 +104,7 @@ export default function TermsOfServicePage() {
             vår{" "}
             <Link
               href="/return-policy"
-              className="font-medium text-emerald-700 underline"
+              className="font-medium text-sf-accent-text underline hover:text-sf-accent-hover"
             >
               Retur og angrerett
             </Link>{" "}
@@ -113,14 +113,14 @@ export default function TermsOfServicePage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-slate-900">
+          <h2 className="text-lg font-semibold text-sf-ink">
             6. Konfliktløsning
           </h2>
           <p className="mt-2">
             Klager rettes skriftlig til{" "}
             <a
               href={`mailto:${STORE_CONFIG.supportEmail}`}
-              className="font-medium text-emerald-700 underline"
+              className="font-medium text-sf-accent-text underline hover:text-sf-accent-hover"
             >
               {STORE_CONFIG.supportEmail}
             </a>

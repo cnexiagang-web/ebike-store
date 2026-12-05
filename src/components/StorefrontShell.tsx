@@ -23,7 +23,7 @@ export function StorefrontShell({
   return (
     <>
       <Header announcement={announcement} />
-      <main className="flex-1">{children}</main>
+      <main className="flex-1 bg-sf-bg text-sf-ink">{children}</main>
       <Footer />
     </>
   );

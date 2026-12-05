@@ -283,16 +283,16 @@ export default async function ProductPage({ params }: ProductPageProps) {
       />
 
       {/* Breadcrumb */}
-      <nav aria-label="Brødsmulesti" className="mb-6 text-xs text-slate-500">
+      <nav aria-label="Brødsmulesti" className="mb-6 text-xs text-sf-muted">
         <ol className="flex flex-wrap items-center gap-2">
           <li>
-            <Link href="/" className="hover:text-slate-900">
+            <Link href="/" className="hover:text-sf-ink">
               Hjem
             </Link>
           </li>
           <li>/</li>
           <li>
-            <Link href="/shop" className="hover:text-slate-900">
+            <Link href="/shop" className="hover:text-sf-ink">
               Produkter
             </Link>
           </li>
@@ -300,20 +300,20 @@ export default async function ProductPage({ params }: ProductPageProps) {
           <li>
             <Link
               href={`/shop?category=${product.category}`}
-              className="hover:text-slate-900"
+              className="hover:text-sf-ink"
             >
               {CATEGORY_LABELS[product.category]}
             </Link>
           </li>
           <li>/</li>
-          <li className="font-medium text-slate-900">{product.title}</li>
+          <li className="font-medium text-sf-ink">{product.title}</li>
         </ol>
       </nav>
 
       {/* Main interactive gallery + variant selector + purchase column */}
       <Suspense
         fallback={
-          <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-500">
+          <div className="rounded-2xl border border-sf-border bg-sf-surface p-10 text-center text-sm text-sf-muted">
             Laster produkt…
           </div>
         }
@@ -322,13 +322,13 @@ export default async function ProductPage({ params }: ProductPageProps) {
       </Suspense>
 
       {/* Product description + Technical Specs */}
-      <div className="mt-16 grid grid-cols-1 gap-10 border-t border-slate-200 pt-12 lg:grid-cols-3">
+      <div className="mt-16 grid grid-cols-1 gap-10 border-t border-sf-border pt-12 lg:grid-cols-3">
         <div className="space-y-10 lg:col-span-2">
           <section>
-            <h2 className="text-xl font-bold text-slate-900">
+            <h2 className="text-xl font-bold text-sf-ink">
               Produktbeskrivelse
             </h2>
-            <div className="mt-4 space-y-4 text-sm leading-relaxed text-slate-700 sm:text-base">
+            <div className="mt-4 space-y-4 text-sm leading-relaxed text-sf-ink sm:text-base">
               {paragraphs.map((para, idx) => (
                 <p key={idx} className="whitespace-pre-line">
                   {para}
@@ -338,17 +338,17 @@ export default async function ProductPage({ params }: ProductPageProps) {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold text-slate-900">
+            <h2 className="text-xl font-bold text-sf-ink">
               Spesifikasjoner
             </h2>
-            <dl className="mt-5 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
+            <dl className="mt-5 divide-y divide-sf-border rounded-2xl border border-sf-border bg-sf-surface">
               {specRows.map(([label, value], idx) => (
                 <div
                   key={`${label}-${idx}`}
                   className="grid grid-cols-1 gap-1 px-5 py-3.5 text-sm sm:grid-cols-3"
                 >
-                  <dt className="font-medium text-slate-500">{label}</dt>
-                  <dd className="text-slate-900 sm:col-span-2">{value}</dd>
+                  <dt className="font-medium text-sf-muted">{label}</dt>
+                  <dd className="text-sf-ink sm:col-span-2">{value}</dd>
                 </div>
               ))}
             </dl>
@@ -356,11 +356,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </div>
 
         <aside className="space-y-6">
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
-            <h2 className="text-lg font-bold text-slate-900">
+          <div className="rounded-2xl border border-sf-border bg-sf-surface-alt p-6">
+            <h2 className="text-lg font-bold text-sf-ink">
               Trygg handel hos {STORE_CONFIG.brandName}
             </h2>
-            <ul className="mt-4 space-y-3 text-sm text-slate-700">
+            <ul className="mt-4 space-y-3 text-sm text-sf-ink">
               {[
                 "Gratis frakt i hele Fastlands-Norge (0 kr)",
                 "Sikker betaling med Visa, Mastercard, Apple Pay & Google Pay (0 kr gebyr)",
@@ -370,22 +370,22 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 "2 års garanti og norsk reklamasjonsrett",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-sf-secondary" />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-600">
-            <h3 className="font-semibold text-slate-900">
+          <div className="rounded-2xl border border-sf-border bg-sf-surface p-6 text-sm text-sf-muted">
+            <h3 className="font-semibold text-sf-ink">
               Spørsmål om dette produktet?
             </h3>
             <p className="mt-2">
               Send oss en e-post på{" "}
               <a
                 href={`mailto:${STORE_CONFIG.supportEmail}`}
-                className="font-medium text-emerald-700 underline"
+                className="font-medium text-sf-accent-text underline hover:text-sf-accent-hover"
               >
                 {STORE_CONFIG.supportEmail}
               </a>
@@ -396,20 +396,20 @@ export default async function ProductPage({ params }: ProductPageProps) {
       </div>
 
       {/* Related Products */}
-      <section className="mt-16 border-t border-slate-200 pt-12">
+      <section className="mt-16 border-t border-sf-border pt-12">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 className="text-xl font-bold text-slate-900">
+            <h2 className="text-xl font-bold text-sf-ink">
               Flere produkter du kanskje liker
             </h2>
-            <p className="mt-1 text-sm text-slate-600">
+            <p className="mt-1 text-sm text-sf-muted">
               Samme trygge vilkår: gratis frakt i Norge og sikker betaling uten
               gebyrer.
             </p>
           </div>
           <Link
             href={`/shop?category=${product.category}`}
-            className="text-sm font-semibold text-emerald-700 hover:underline"
+            className="text-sm font-semibold text-sf-accent-text hover:text-sf-accent-hover hover:underline"
           >
             Se alt i {CATEGORY_LABELS[product.category]}
           </Link>

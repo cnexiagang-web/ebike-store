@@ -37,11 +37,11 @@ export function ProductCard({ product }: ProductCardProps) {
   };
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-emerald-300/80 hover:shadow-xl hover:shadow-emerald-950/10">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-sf-border bg-sf-surface shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-sf-accent hover:shadow-xl hover:shadow-black/10">
       {/* Clean studio product image with zero text/badge overlays (GMC compliant) */}
       <Link
         href={`/products/${product.slug}`}
-        className="block aspect-[4/3] w-full overflow-hidden border-b border-slate-100 bg-white p-4"
+        className="block aspect-[4/3] w-full overflow-hidden border-b border-sf-border bg-sf-surface p-4"
       >
         <img
           src={product.images.primary}
@@ -53,79 +53,79 @@ export function ProductCard({ product }: ProductCardProps) {
 
       <div className="flex flex-1 flex-col p-5">
         <div className="mb-2 flex items-center justify-between gap-2 text-xs">
-          <span className="truncate rounded-full bg-emerald-50 px-2.5 py-0.5 font-semibold text-emerald-800">
+          <span className="truncate rounded-full bg-sf-secondary-soft px-2.5 py-0.5 font-semibold text-sf-secondary">
             {CATEGORY_LABELS[product.category]}
           </span>
-          <span className="inline-flex shrink-0 items-center gap-1.5 font-medium text-slate-600">
+          <span className="inline-flex shrink-0 items-center gap-1.5 font-medium text-sf-muted">
             <span
               className={`h-2 w-2 rounded-full ${
                 product.availability === "in_stock"
-                  ? "bg-emerald-500"
-                  : "bg-amber-500"
+                  ? "bg-sf-secondary"
+                  : "bg-amber-600"
               }`}
             />
             {product.availability === "in_stock" ? "På lager" : "Utsolgt"}
           </span>
         </div>
 
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+        <p className="text-[11px] font-semibold uppercase tracking-wider text-sf-muted">
           {product.brand}
         </p>
 
-        <h3 className="mt-0.5 line-clamp-2 text-base font-bold leading-snug text-slate-900 transition-colors group-hover:text-emerald-700">
+        <h3 className="mt-0.5 line-clamp-2 text-base font-bold leading-snug text-sf-ink transition-colors group-hover:text-sf-accent-text">
           <Link href={`/products/${product.slug}`}>{product.title}</Link>
         </h3>
 
-        <p className="mt-1.5 line-clamp-2 text-sm text-slate-600">
+        <p className="mt-1.5 line-clamp-2 text-sm text-sf-muted">
           {product.shortTagline}
         </p>
 
         {/* Clean attribute pills */}
         <div className="mt-3.5 flex flex-wrap gap-1.5 text-xs">
           {product.color && product.color !== "Standard" && (
-            <span className="rounded-md bg-slate-100 px-2 py-0.5 font-medium text-slate-700">
+            <span className="rounded-md bg-sf-surface-alt px-2 py-0.5 font-medium text-sf-ink">
               {product.color}
             </span>
           )}
           {hasMultipleVariants && (
-            <span className="rounded-md bg-emerald-50 px-2 py-0.5 font-medium text-emerald-800">
+            <span className="rounded-md bg-sf-secondary-soft px-2 py-0.5 font-medium text-sf-secondary">
               {product.variants.length} farger
             </span>
           )}
           {product.bulkyItem && (
-            <span className="rounded-md bg-slate-100 px-2 py-0.5 font-medium text-slate-700">
+            <span className="rounded-md bg-sf-surface-alt px-2 py-0.5 font-medium text-sf-ink">
               Stykkgods
             </span>
           )}
           {hasSale && product.discountPercent > 0 && (
-            <span className="rounded-md bg-rose-50 px-2 py-0.5 font-semibold text-rose-700">
+            <span className="rounded-md bg-sf-sale-bg px-2 py-0.5 font-semibold text-sf-sale-text">
               −{product.discountPercent} %
             </span>
           )}
         </div>
 
         <div className="mt-auto pt-5">
-          <div className="flex flex-wrap items-baseline justify-between gap-2 border-t border-slate-100 pt-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 border-t border-sf-border pt-4">
             <div className="flex items-baseline gap-2">
-              <p className="text-xl font-bold tracking-tight text-slate-900">
+              <p className="text-xl font-bold tracking-tight text-sf-ink">
                 {formatPrice(product.price)}
               </p>
               {hasSale && product.compareAtPrice !== null && (
-                <p className="text-xs font-medium text-slate-400 line-through">
+                <p className="text-xs font-medium text-sf-muted line-through">
                   {formatPrice(product.compareAtPrice)}
                 </p>
               )}
             </div>
-            <span className="text-xs text-slate-500">Inkl. 25 % mva</span>
+            <span className="text-xs text-sf-muted">Inkl. 25 % mva</span>
           </div>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-sf-muted">
             Gratis frakt · {STORE_CONFIG.payment.shortLabel}
           </p>
 
           <div className="mt-4 grid grid-cols-5 gap-2">
             <Link
               href={`/products/${product.slug}`}
-              className="col-span-3 inline-flex items-center justify-center gap-1 rounded-xl bg-slate-900 px-3 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-700"
+              className="col-span-3 inline-flex items-center justify-center gap-1 rounded-xl bg-sf-primary px-3 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-sf-primary-hover"
             >
               {hasMultipleVariants ? "Velg farge" : "Se detaljer"}
               <ArrowUpRight className="h-4 w-4" />
@@ -136,8 +136,8 @@ export function ProductCard({ product }: ProductCardProps) {
               disabled={product.availability !== "in_stock"}
               className={`col-span-2 inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-sm font-semibold transition-colors ${
                 justAdded
-                  ? "border-emerald-600 bg-emerald-50 text-emerald-800"
-                  : "border-slate-200 bg-white text-slate-800 hover:border-emerald-600 hover:text-emerald-700"
+                  ? "border-sf-secondary bg-sf-secondary-soft text-sf-secondary"
+                  : "border-sf-border-input bg-sf-surface text-sf-ink hover:border-sf-accent hover:text-sf-accent-text"
               }`}
               aria-label={`Legg ${product.title} i handlekurv`}
             >

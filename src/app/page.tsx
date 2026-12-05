@@ -175,16 +175,16 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}
       />
       {/* Nordic Editorial Split Hero */}
-      <section className="relative overflow-hidden border-b border-slate-200 bg-slate-950 text-white">
+      <section className="relative overflow-hidden border-b border-sf-border bg-sf-primary text-white">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(16,185,129,0.22),_transparent_55%),radial-gradient(ellipse_at_bottom_left,_rgba(15,23,42,0.9),_transparent_60%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(47,93,80,0.30),_transparent_55%),radial-gradient(ellipse_at_bottom_left,_rgba(180,76,46,0.18),_transparent_60%)]"
         />
 
         <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <p className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-300">
+              <p className="inline-flex items-center gap-2 rounded-full border border-sf-accent-on-dark/35 bg-sf-accent-on-dark/10 px-3.5 py-1 text-xs font-semibold text-sf-accent-on-dark">
                 <Sparkles className="h-3.5 w-3.5" />
                 {products.length} produkter på lager · {brands.length} kjente
                 merkevarer
@@ -193,7 +193,7 @@ export default async function HomePage() {
                 Kvalitetsprodukter for hjem og kjøkken — gratis levering i hele
                 Norge.
               </h1>
-              <p className="mt-5 text-base leading-relaxed text-slate-300 sm:text-lg">
+              <p className="mt-5 text-base leading-relaxed text-sf-on-dark-muted sm:text-lg">
                 Hos {STORE_CONFIG.brandName} finner du hvitevarer,
                 kjøkkenmaskiner, espressomaskiner, støvsugere, inneklima og
                 smarthus fra ledende merker. Betal enkelt og trygt med{" "}
@@ -206,30 +206,30 @@ export default async function HomePage() {
               <div className="mt-8 flex flex-wrap gap-3.5">
                 <a
                   href="#alle-produkter"
-                  className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/20 transition-all hover:bg-emerald-400"
+                  className="inline-flex items-center gap-2 rounded-xl bg-sf-hero-cta px-6 py-3.5 text-sm font-semibold text-sf-primary shadow-lg shadow-black/25 transition-all hover:bg-sf-accent-on-dark"
                 >
                   Utforsk alle {products.length} produkter
                   <ArrowRight className="h-4 w-4" />
                 </a>
                 <Link
                   href="/shop"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/10"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/10"
                 >
                   Søk i katalogen
                 </Link>
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-400">
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-sf-on-dark-muted">
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-400" />0 kr frakt
+                  <CheckCircle2 className="h-4 w-4 text-sf-accent-on-dark" />0 kr frakt
                   i Norge
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                  <CheckCircle2 className="h-4 w-4 text-sf-accent-on-dark" />
                   Kryptert Stripe-betaling
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                  <CheckCircle2 className="h-4 w-4 text-sf-accent-on-dark" />
                   {STORE_CONFIG.returns.returnWindowDays} dagers åpent kjøp
                 </span>
               </div>
@@ -246,14 +246,14 @@ export default async function HomePage() {
           </div>
 
           {/* Trust bar */}
-          <div className="mt-14 grid grid-cols-1 gap-6 border-t border-white/10 pt-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-14 grid grid-cols-1 gap-6 border-t border-white/15 pt-10 sm:grid-cols-2 lg:grid-cols-4">
             <div className="flex items-start gap-3">
-              <Truck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
+              <Truck className="mt-0.5 h-5 w-5 shrink-0 text-sf-accent-on-dark" />
               <div>
                 <h2 className="text-sm font-semibold text-white">
                   Gratis frakt i hele Norge
                 </h2>
-                <p className="mt-1 text-xs text-slate-400">
+                <p className="mt-1 text-xs text-sf-on-dark-muted">
                   {STORE_CONFIG.shipping.handlingDaysMin}–
                   {STORE_CONFIG.shipping.handlingDaysMax} virkedager behandling +{" "}
                   {STORE_CONFIG.shipping.transitDaysMin}–
@@ -262,36 +262,36 @@ export default async function HomePage() {
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <CreditCard className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
+              <CreditCard className="mt-0.5 h-5 w-5 shrink-0 text-sf-accent-on-dark" />
               <div>
                 <h2 className="text-sm font-semibold text-white">
                   Sikker kort- &amp; mobilbetaling
                 </h2>
-                <p className="mt-1 text-xs text-slate-400">
+                <p className="mt-1 text-xs text-sf-on-dark-muted">
                   Visa, Mastercard, Apple Pay &amp; Google Pay via Stripe. 0 kr
                   gebyr.
                 </p>
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <RotateCcw className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
+              <RotateCcw className="mt-0.5 h-5 w-5 shrink-0 text-sf-accent-on-dark" />
               <div>
                 <h2 className="text-sm font-semibold text-white">
                   {STORE_CONFIG.returns.returnWindowDays} dagers returrett
                 </h2>
-                <p className="mt-1 text-xs text-slate-400">
+                <p className="mt-1 text-xs text-sf-on-dark-muted">
                   0 kr returgebyr. Refusjon til opprinnelig betalingsmåte innen{" "}
                   {STORE_CONFIG.returns.refundProcessingDays} virkedager.
                 </p>
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
+              <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-sf-accent-on-dark" />
               <div>
                 <h2 className="text-sm font-semibold text-white">
                   CE-godkjent · Norsk garanti
                 </h2>
-                <p className="mt-1 text-xs text-slate-400">
+                <p className="mt-1 text-xs text-sf-on-dark-muted">
                   Nye varer i originalemballasje. 2 års garanti og norsk
                   reklamasjonsrett.
                 </p>
@@ -308,16 +308,16 @@ export default async function HomePage() {
       <section className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
+            <p className="text-xs font-semibold uppercase tracking-wider text-sf-accent-text">
               {CATEGORIES.length} avdelinger
             </p>
-            <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            <h2 className="mt-1 text-2xl font-bold tracking-tight text-sf-ink sm:text-3xl">
               Utforsk etter kategori
             </h2>
           </div>
           <Link
             href="/shop"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 hover:text-emerald-800"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-sf-accent-text hover:text-sf-accent-hover"
           >
             Åpne hele katalogen ({products.length})
             <ArrowRight className="h-4 w-4" />
@@ -329,9 +329,9 @@ export default async function HomePage() {
             <Link
               key={card.category}
               href={`/shop?category=${card.category}`}
-              className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-lg"
+              className="group overflow-hidden rounded-2xl border border-sf-border bg-sf-surface shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-sf-accent hover:shadow-lg"
             >
-              <div className="aspect-[4/3] overflow-hidden bg-white p-5">
+              <div className="aspect-[4/3] overflow-hidden bg-sf-surface p-5">
                 <img
                   src={card.image}
                   alt={card.label}
@@ -339,17 +339,17 @@ export default async function HomePage() {
                   loading="lazy"
                 />
               </div>
-              <div className="border-t border-slate-100 bg-slate-950 px-5 py-3.5 text-white">
+              <div className="border-t border-sf-border bg-sf-primary px-5 py-3.5 text-white">
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="text-base font-bold group-hover:text-emerald-300">
+                  <h3 className="text-base font-bold group-hover:text-sf-accent-on-dark">
                     {card.label}{" "}
-                    <span className="text-xs font-normal text-slate-400">
+                    <span className="text-xs font-normal text-sf-on-dark-muted">
                       ({card.count})
                     </span>
                   </h3>
-                  <ArrowRight className="h-4 w-4 text-emerald-400 transition-transform duration-300 group-hover:translate-x-1" />
+                  <ArrowRight className="h-4 w-4 text-sf-accent-on-dark transition-transform duration-300 group-hover:translate-x-1" />
                 </div>
-                <p className="mt-0.5 text-xs text-slate-300">{card.subtitle}</p>
+                <p className="mt-0.5 text-xs text-sf-on-dark-muted">{card.subtitle}</p>
               </div>
             </Link>
           ))}
@@ -358,17 +358,17 @@ export default async function HomePage() {
         {/* Remaining category pills */}
         {extraCategories.length > 0 && (
           <div className="mt-5 flex flex-wrap items-center gap-2">
-            <span className="mr-1 text-xs font-semibold uppercase tracking-wider text-slate-500">
+            <span className="mr-1 text-xs font-semibold uppercase tracking-wider text-sf-muted">
               Flere kategorier:
             </span>
             {extraCategories.map((cat) => (
               <Link
                 key={cat.id}
                 href={`/shop?category=${cat.id}`}
-                className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-emerald-600 hover:text-emerald-700"
+                className="inline-flex items-center gap-1.5 rounded-full border border-sf-border-input bg-sf-surface px-3.5 py-1.5 text-xs font-semibold text-sf-ink transition hover:border-sf-accent hover:text-sf-accent-text"
               >
                 <span>{cat.label}</span>
-                <span className="rounded-full bg-slate-100 px-1.5 py-0.5 text-[11px] text-slate-500">
+                <span className="rounded-full bg-sf-surface-alt px-1.5 py-0.5 text-[11px] text-sf-muted">
                   {cat.count}
                 </span>
               </Link>
@@ -381,13 +381,13 @@ export default async function HomePage() {
       <HomepageCatalogSection products={products} />
 
       {/* Comparison Table of Featured Products */}
-      <section className="border-t border-slate-200 bg-white py-16">
+      <section className="border-t border-sf-border bg-sf-surface py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
+            <p className="text-xs font-semibold uppercase tracking-wider text-sf-accent-text">
               Prisoversikt &amp; merker
             </p>
-            <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            <h2 className="mt-1 text-2xl font-bold tracking-tight text-sf-ink sm:text-3xl">
               Rask oversikt over utvalgte produkter
             </h2>
           </div>
@@ -397,13 +397,13 @@ export default async function HomePage() {
       </section>
 
       {/* How ordering works + FAQ */}
-      <section className="border-t border-slate-200 bg-slate-50 py-16">
+      <section className="border-t border-sf-border bg-sf-surface-alt py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <h2 className="text-2xl font-bold tracking-tight text-slate-900">
+            <h2 className="text-2xl font-bold tracking-tight text-sf-ink">
               Enkel og trygg bestilling i hele Norge
             </h2>
-            <p className="mt-2 text-sm text-slate-600">
+            <p className="mt-2 text-sm text-sf-muted">
               Hos {STORE_CONFIG.brandName} handler du trygt med kryptert
               Stripe-betaling, tydelige priser inkl. 25 % mva og gratis frakt.
             </p>
@@ -426,13 +426,13 @@ export default async function HomePage() {
             ].map((item) => (
               <div
                 key={item.step}
-                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+                className="rounded-2xl border border-sf-border bg-sf-surface p-6 shadow-sm"
               >
-                <CheckCircle2 className="h-6 w-6 text-emerald-600" />
-                <h3 className="mt-4 text-base font-semibold text-slate-900">
+                <CheckCircle2 className="h-6 w-6 text-sf-secondary" />
+                <h3 className="mt-4 text-base font-semibold text-sf-ink">
                   {item.step}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                <p className="mt-2 text-sm leading-relaxed text-sf-muted">
                   {item.desc}
                 </p>
               </div>
@@ -442,10 +442,10 @@ export default async function HomePage() {
           {/* FAQ Accordion */}
           <div className="mt-16">
             <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
+              <p className="text-xs font-semibold uppercase tracking-wider text-sf-accent-text">
                 Ofte stilte spørsmål
               </p>
-              <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-900">
+              <h2 className="mt-1 text-2xl font-bold tracking-tight text-sf-ink">
                 Alt du lurer på før du bestiller
               </h2>
             </div>

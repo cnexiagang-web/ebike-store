@@ -287,10 +287,10 @@ export function BrandMarquee({ availableBrands }: BrandMarqueeProps) {
   return (
     <section
       aria-label="Kjente merkevarer hos Renform"
-      className="border-b border-slate-200/80 bg-slate-50/90 py-7"
+      className="border-b border-sf-border bg-sf-surface-alt py-7"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <p className="text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500">
+        <p className="text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-sf-muted">
           Originale produkter fra kjente merkevarer
         </p>
       </div>
@@ -299,11 +299,11 @@ export function BrandMarquee({ availableBrands }: BrandMarqueeProps) {
         {/* Soft horizontal fade edges */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-slate-50 to-transparent sm:w-28"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-sf-surface-alt to-transparent sm:w-28"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-slate-50 to-transparent sm:w-28"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-sf-surface-alt to-transparent sm:w-28"
         />
 
         <div className="brand-marquee-track flex w-max items-center">
@@ -320,7 +320,7 @@ export function BrandMarquee({ availableBrands }: BrandMarqueeProps) {
                   tabIndex={dupIdx === 1 ? -1 : undefined}
                   title={`Se alle produkter fra ${item.brand}`}
                   aria-label={`Se produkter fra ${item.brand}`}
-                  className="group flex h-12 shrink-0 items-center justify-center rounded-xl border border-slate-200/90 bg-white px-5 text-slate-600 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400 hover:text-slate-950 hover:shadow-md"
+                  className="group flex h-12 shrink-0 items-center justify-center rounded-xl border border-sf-border bg-sf-surface px-5 text-sf-muted shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-sf-accent hover:text-sf-ink hover:shadow-md"
                 >
                   {item.render()}
                 </Link>
