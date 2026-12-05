@@ -16,7 +16,7 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           background:
-            "linear-gradient(135deg, #020617 0%, #0f172a 55%, #064e3b 100%)",
+            "linear-gradient(135deg, #1C252C 0%, #2C3943 60%, #2F5D50 100%)",
           color: "#ffffff",
           padding: "60px 68px",
           fontFamily: "sans-serif",
@@ -35,7 +35,7 @@ export default function OpenGraphImage() {
                 width: "64px",
                 height: "64px",
                 borderRadius: "16px",
-                background: "linear-gradient(135deg, #10b981, #047857)",
+                background: "linear-gradient(135deg, #B44C2E, #963C22)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -62,9 +62,9 @@ export default function OpenGraphImage() {
               display: "flex",
               padding: "10px 22px",
               borderRadius: "999px",
-              border: "1px solid rgba(16, 185, 129, 0.45)",
-              background: "rgba(16, 185, 129, 0.14)",
-              color: "#6ee7b7",
+              border: "1px solid rgba(242, 169, 148, 0.45)",
+              background: "rgba(242, 169, 148, 0.14)",
+              color: "#F2A994",
               fontSize: "22px",
               fontWeight: 700,
             }}
@@ -89,7 +89,7 @@ export default function OpenGraphImage() {
             style={{
               display: "flex",
               fontSize: "26px",
-              color: "#cbd5e1",
+              color: "#CBD5DB",
               lineHeight: 1.4,
             }}
           >
@@ -111,7 +111,7 @@ export default function OpenGraphImage() {
                 borderRadius: "12px",
                 background: "rgba(255, 255, 255, 0.08)",
                 border: "1px solid rgba(255, 255, 255, 0.14)",
-                color: "#f8fafc",
+                color: "#FAF8F5",
                 fontSize: "20px",
                 fontWeight: 600,
               }}
