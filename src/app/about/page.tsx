@@ -20,11 +20,11 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
-      <h1 className="text-3xl font-bold tracking-tight text-slate-900">
+      <h1 className="text-3xl font-bold tracking-tight text-sf-ink">
         Om {STORE_CONFIG.brandName}
       </h1>
 
-      <div className="mt-6 space-y-5 text-base leading-relaxed text-slate-700">
+      <div className="mt-6 space-y-5 text-base leading-relaxed text-sf-ink">
         <p>
           <strong>{STORE_CONFIG.legalBusinessName}</strong> holder til på{" "}
           {STORE_CONFIG.businessAddress.formatted} og tilbyr et bredt og nøye
@@ -47,12 +47,12 @@ export default function AboutPage() {
       </div>
 
       <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
-          <MapPin className="h-5 w-5 text-emerald-600" />
-          <h2 className="mt-3 text-base font-semibold text-slate-900">
+        <div className="rounded-2xl border border-sf-border bg-sf-surface-alt p-6">
+          <MapPin className="h-5 w-5 text-sf-secondary" />
+          <h2 className="mt-3 text-base font-semibold text-sf-ink">
             Forretningsadresse
           </h2>
-          <p className="mt-2 text-sm text-slate-700">
+          <p className="mt-2 text-sm text-sf-ink">
             {STORE_CONFIG.legalBusinessName}
             <br />
             {STORE_CONFIG.businessAddress.street}
@@ -64,16 +64,16 @@ export default function AboutPage() {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
-          <Mail className="h-5 w-5 text-emerald-600" />
-          <h2 className="mt-3 text-base font-semibold text-slate-900">
+        <div className="rounded-2xl border border-sf-border bg-sf-surface-alt p-6">
+          <Mail className="h-5 w-5 text-sf-secondary" />
+          <h2 className="mt-3 text-base font-semibold text-sf-ink">
             Kundeservice på e-post
           </h2>
-          <p className="mt-2 text-sm text-slate-700">
+          <p className="mt-2 text-sm text-sf-ink">
             E-post:{" "}
             <a
               href={`mailto:${STORE_CONFIG.supportEmail}`}
-              className="font-medium text-emerald-700 underline"
+              className="font-medium text-sf-accent-text underline hover:text-sf-accent-hover"
             >
               {STORE_CONFIG.supportEmail}
             </a>
@@ -85,11 +85,11 @@ export default function AboutPage() {
         </div>
       </div>
 
-      <div className="mt-10 grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-white p-6 sm:grid-cols-2">
+      <div className="mt-10 grid grid-cols-1 gap-4 rounded-2xl border border-sf-border bg-sf-surface p-6 sm:grid-cols-2">
         <div className="flex items-start gap-3">
-          <Truck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
-          <div className="text-sm text-slate-700">
-            <strong className="text-slate-900">Gratis frakt i Norge</strong>
+          <Truck className="mt-0.5 h-5 w-5 shrink-0 text-sf-secondary" />
+          <div className="text-sm text-sf-ink">
+            <strong className="text-sf-ink">Gratis frakt i Norge</strong>
             <p className="mt-1">
               Rask behandling ({STORE_CONFIG.shipping.handlingDaysMin}–
               {STORE_CONFIG.shipping.handlingDaysMax} virkedager) og trygg
@@ -98,16 +98,16 @@ export default function AboutPage() {
           </div>
         </div>
         <div className="flex items-start gap-3">
-          <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
-          <div className="text-sm text-slate-700">
-            <strong className="text-slate-900">
+          <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-sf-secondary" />
+          <div className="text-sm text-sf-ink">
+            <strong className="text-sf-ink">
               {STORE_CONFIG.returns.returnWindowDays} dagers returrett
             </strong>
             <p className="mt-1">
               Full oversikt i vår{" "}
               <Link
                 href="/return-policy"
-                className="font-medium text-emerald-700 underline"
+                className="font-medium text-sf-accent-text underline hover:text-sf-accent-hover"
               >
                 retur- og angrerettspolicy
               </Link>
