@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { STORE_CONFIG } from "@/config/store";
 import { CartProvider } from "@/context/CartContext";
@@ -146,6 +147,17 @@ export default async function RootLayout({
   return (
     <html lang={STORE_CONFIG.language}>
       <body className={`${inter.className} flex min-h-screen flex-col`}>
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=AW-18613985113"
+          strategy="afterInteractive"
+        />
+        <Script id="google-ads-gtag" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){window.dataLayer.push(arguments);}
+window.gtag = window.gtag || gtag;
+gtag('js', new Date());
+gtag('config', 'AW-18613985113');`}
+        </Script>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(globalJsonLd) }}
