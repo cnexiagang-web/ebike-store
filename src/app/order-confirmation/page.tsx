@@ -62,6 +62,26 @@ function OrderConfirmationContent() {
         if (!clearedRef.current) {
           clearedRef.current = true;
           clearCart();
+          if (typeof window !== "undefined") {
+            const w = window as typeof window & {
+              gtag?: (...args: unknown[]) => void;
+            };
+            const sendConversion = () => {
+              if (typeof w.gtag === "function") {
+                w.gtag("event", "conversion", {
+                  send_to: "AW-18613985113/-lGACNHZvMUdENm-66tF",
+                  value: Number(confirmed.total) || 1.0,
+                  currency: STORE_CONFIG.currency,
+                  transaction_id: confirmed.orderId || sessionId || "",
+                });
+                return true;
+              }
+              return false;
+            };
+            if (!sendConversion()) {
+              window.setTimeout(sendConversion, 800);
+            }
+          }
         }
       })
       .catch((err) => {
@@ -195,7 +215,6 @@ function OrderConfirmationContent() {
                 </li>
               ))}
             </ul>
-
             <dl className="mt-4 space-y-2 border-t border-slate-200 pt-4 text-sm">
               <div className="flex justify-between">
                 <dt className="text-slate-600">Frakt (Norge)</dt>
@@ -210,7 +229,6 @@ function OrderConfirmationContent() {
                 <dd>{formatPrice(order.total)}</dd>
               </div>
             </dl>
-
             {order.address && (
               <div className="mt-6 rounded-xl bg-slate-50 p-4 text-sm text-slate-700">
                 <p className="font-semibold text-slate-900">Leveringsadresse</p>
