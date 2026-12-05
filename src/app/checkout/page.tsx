@@ -233,7 +233,7 @@ function CheckoutContent() {
 
   if (!isHydrated) {
     return (
-      <div className="mx-auto max-w-5xl px-4 py-16 text-center text-sm text-slate-500">
+      <div className="mx-auto max-w-5xl px-4 py-16 text-center text-sm text-sf-muted">
         Laster kassen…
       </div>
     );
@@ -242,15 +242,15 @@ function CheckoutContent() {
   if (items.length === 0) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-20 text-center">
-        <h1 className="text-2xl font-bold text-slate-900">
+        <h1 className="text-2xl font-bold text-sf-ink">
           Ingen produkter i handlekurven
         </h1>
-        <p className="mt-2 text-sm text-slate-600">
+        <p className="mt-2 text-sm text-sf-muted">
           Legg til minst ett produkt før du går til kassen.
         </p>
         <Link
           href="/shop"
-          className="mt-6 inline-block rounded-full bg-[#c8102e] px-6 py-3 text-sm font-bold text-white hover:bg-[#a90d26]"
+          className="mt-6 inline-block rounded-full bg-sf-accent px-6 py-3 text-sm font-bold text-white hover:bg-sf-accent-hover"
         >
           Tilbake til butikken
         </Link>
@@ -322,20 +322,20 @@ function CheckoutContent() {
 
   const PaymentBadges = () => (
     <div className="mt-3 flex flex-wrap items-center gap-2">
-      <span className="inline-flex h-7 items-center rounded border border-slate-200 bg-white px-2.5 text-[11px] font-black italic tracking-tight text-[#1a1f71] shadow-sm">
+      <span className="inline-flex h-7 items-center rounded border border-sf-border bg-sf-surface px-2.5 text-[11px] font-black italic tracking-tight text-[#1a1f71] shadow-sm">
         VISA
       </span>
       <span
-        className="inline-flex h-7 items-center rounded border border-slate-200 bg-white px-2 shadow-sm"
+        className="inline-flex h-7 items-center rounded border border-sf-border bg-sf-surface px-2 shadow-sm"
         aria-label="Mastercard"
       >
         <span className="inline-block h-3.5 w-3.5 rounded-full bg-[#eb001b]" />
         <span className="-ml-1.5 inline-block h-3.5 w-3.5 rounded-full bg-[#f79e1b]/90" />
       </span>
-      <span className="inline-flex h-7 items-center rounded border border-slate-200 bg-white px-2.5 text-[11px] font-semibold tracking-tight text-slate-900 shadow-sm">
+      <span className="inline-flex h-7 items-center rounded border border-sf-border bg-sf-surface px-2.5 text-[11px] font-semibold tracking-tight text-sf-ink shadow-sm">
         Apple Pay
       </span>
-      <span className="inline-flex h-7 items-center rounded border border-slate-200 bg-white px-2.5 text-[11px] font-semibold tracking-tight text-slate-800 shadow-sm">
+      <span className="inline-flex h-7 items-center rounded border border-sf-border bg-sf-surface px-2.5 text-[11px] font-semibold tracking-tight text-sf-ink shadow-sm">
         Google Pay
       </span>
       <span className="inline-flex h-7 items-center rounded bg-[#635bff] px-2.5 text-[11px] font-extrabold lowercase tracking-tight text-white shadow-sm">
@@ -348,23 +348,23 @@ function CheckoutContent() {
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-3xl font-bold tracking-tight text-sf-ink">
             Sikker kasse
           </h1>
-          <p className="mt-1.5 text-sm text-slate-600">
+          <p className="mt-1.5 text-sm text-sf-muted">
             Gratis levering i hele Fastlands-Norge · Kryptert betaling via
             Stripe (0 kr gebyr).
           </p>
         </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#eef7f0] px-3.5 py-1.5 text-xs font-semibold text-[#14532d]">
-          <span className="h-2 w-2 rounded-full bg-[#16a34a]" />
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-sf-secondary-soft px-3.5 py-1.5 text-xs font-semibold text-sf-secondary">
+          <span className="h-2 w-2 rounded-full bg-sf-secondary" />
           På lager · Klar for utsendelse
         </span>
       </div>
 
       {cancelled && (
-        <div className="mt-6 flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+        <div className="mt-6 flex items-start gap-2.5 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
           <p>
             Betalingen ble avbrutt – ingen beløp er belastet, og varene dine
             ligger fortsatt klare i handlekurven.
@@ -374,9 +374,9 @@ function CheckoutContent() {
 
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-3">
         {embeddedSession && !embedError ? (
-          <div className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 lg:col-span-2">
+          <div className="space-y-6 rounded-2xl border border-sf-border bg-sf-surface p-6 shadow-sm sm:p-8 lg:col-span-2">
             {/* Delivery estimate bar */}
-            <div className="rounded-xl bg-[#eef7f0] px-4 py-3.5 text-sm text-[#14532d]">
+            <div className="rounded-xl bg-sf-secondary-soft px-4 py-3.5 text-sm text-sf-ink">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="font-medium">
                   🚚 Bestill i dag,{" "}
@@ -387,11 +387,11 @@ function CheckoutContent() {
                     .
                   </span>
                 </p>
-                <span className="shrink-0 font-bold text-[#15803d]">
+                <span className="shrink-0 font-bold text-sf-secondary">
                   Gratis (0 kr)
                 </span>
               </div>
-              <p className="mt-1 text-xs text-[#166534]">
+              <p className="mt-1 text-xs text-sf-secondary">
                 {hasBulky
                   ? "Stykkgods / hjemlevering med forhåndsvarsel fra transportør."
                   : "Standard levering med sporing rett til utleveringssted eller dør."}
@@ -402,14 +402,14 @@ function CheckoutContent() {
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h2 className="text-lg font-bold text-slate-900">
+                  <h2 className="text-lg font-bold text-sf-ink">
                     Levering og betaling
                   </h2>
-                  <p className="mt-0.5 text-xs text-slate-500">
+                  <p className="mt-0.5 text-xs text-sf-muted">
                     Fullfør bestillingen trygt rett på denne siden — 0 kr gebyr.
                   </p>
                 </div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#15803d]">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-sf-secondary">
                   <Lock className="h-3.5 w-3.5" />
                   Kryptert via Stripe
                 </span>
@@ -417,9 +417,9 @@ function CheckoutContent() {
 
               <PaymentBadges />
 
-              <div className="mt-5 rounded-2xl border border-slate-200 bg-slate-50/40 p-2 sm:p-4">
+              <div className="mt-5 rounded-2xl border border-sf-border bg-sf-surface-alt/40 p-2 sm:p-4">
                 {!embeddedReady && (
-                  <div className="py-12 text-center text-sm text-slate-500">
+                  <div className="py-12 text-center text-sm text-sf-muted">
                     Laster sikker betaling fra Stripe…
                   </div>
                 )}
@@ -433,46 +433,46 @@ function CheckoutContent() {
               </div>
             </div>
 
-            <p className="text-xs leading-relaxed text-slate-500">
+            <p className="text-xs leading-relaxed text-sf-muted">
               Ved å fullføre betalingen bekrefter du at du har lest og
               aksepterer{" "}
               <Link
                 href="/terms-of-service"
-                className="font-medium text-slate-900 underline"
+                className="font-medium text-sf-accent-text underline"
               >
                 Salgsbetingelser
               </Link>
               ,{" "}
               <Link
                 href="/shipping-policy"
-                className="font-medium text-slate-900 underline"
+                className="font-medium text-sf-accent-text underline"
               >
                 Frakt og levering
               </Link>
               ,{" "}
               <Link
                 href="/payment-policy"
-                className="font-medium text-slate-900 underline"
+                className="font-medium text-sf-accent-text underline"
               >
                 Betalingsvilkår
               </Link>{" "}
               og{" "}
               <Link
                 href="/return-policy"
-                className="font-medium text-slate-900 underline"
+                className="font-medium text-sf-accent-text underline"
               >
                 Retur og angrerett
               </Link>
               .
             </p>
 
-            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-slate-200 pt-4 text-xs text-slate-500">
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-sf-border pt-4 text-xs text-sf-muted">
               <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="h-3.5 w-3.5 text-[#15803d]" />
+                <ShieldCheck className="h-3.5 w-3.5 text-sf-secondary" />
                 256-bit SSL &amp; 3D Secure
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <RotateCcw className="h-3.5 w-3.5 text-[#15803d]" />
+                <RotateCcw className="h-3.5 w-3.5 text-sf-secondary" />
                 {STORE_CONFIG.returns.returnWindowDays} dagers åpent kjøp
               </span>
             </div>
@@ -480,26 +480,26 @@ function CheckoutContent() {
         ) : (
           <form
             onSubmit={(e) => handleFallbackSubmit(e, Boolean(embedError))}
-            className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 lg:col-span-2"
+            className="space-y-6 rounded-2xl border border-sf-border bg-sf-surface p-6 shadow-sm sm:p-8 lg:col-span-2"
           >
             {embedError && (
-              <div className="rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-sm text-amber-900">
+              <div className="rounded-xl border border-amber-300 bg-amber-50 p-3.5 text-sm text-amber-900">
                 {embedError} Bruk knappen nedenfor for å åpne sikker betaling.
               </div>
             )}
 
             <div>
-              <h2 className="text-lg font-bold text-slate-900">
+              <h2 className="text-lg font-bold text-sf-ink">
                 1. Kontaktinformasjon
               </h2>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-sf-muted">
                 Leveringsadresse og telefonnummer fylles inn trygt i Stripe
                 Checkout (levering kun til Norge).
               </p>
               <div className="mt-4">
                 <label
                   htmlFor="email"
-                  className="block text-sm font-medium text-slate-700"
+                  className="block text-sm font-medium text-sf-ink"
                 >
                   E-postadresse for ordrebekreftelse og sporing *
                 </label>
@@ -510,17 +510,17 @@ function CheckoutContent() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="ola@eksempel.no"
-                  className="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900"
+                  className="mt-1.5 w-full rounded-xl border border-sf-border-input bg-sf-surface px-4 py-3 text-sm text-sf-ink focus:border-sf-secondary focus:outline-none focus:ring-1 focus:ring-sf-secondary"
                 />
               </div>
             </div>
 
             {/* Delivery summary */}
-            <div className="border-t border-slate-200 pt-6">
-              <h2 className="text-lg font-bold text-slate-900">
+            <div className="border-t border-sf-border pt-6">
+              <h2 className="text-lg font-bold text-sf-ink">
                 2. Levering (Fastlands-Norge)
               </h2>
-              <div className="mt-3 rounded-xl bg-[#eef7f0] px-4 py-3.5 text-sm text-[#14532d]">
+              <div className="mt-3 rounded-xl bg-sf-secondary-soft px-4 py-3.5 text-sm text-sf-ink">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="font-medium">
                     🚚 Bestill i dag,{" "}
@@ -531,11 +531,11 @@ function CheckoutContent() {
                       .
                     </span>
                   </p>
-                  <span className="shrink-0 font-bold text-[#15803d]">
+                  <span className="shrink-0 font-bold text-sf-secondary">
                     Gratis (0 kr)
                   </span>
                 </div>
-                <p className="mt-1 text-xs text-[#166534]">
+                <p className="mt-1 text-xs text-sf-secondary">
                   {hasBulky
                     ? "Stykkgods / hjemlevering med forhåndsvarsel fra transportør."
                     : "Standard levering med sporing rett til utleveringssted eller dør."}
@@ -544,24 +544,24 @@ function CheckoutContent() {
             </div>
 
             {/* Stripe Payment Method */}
-            <div className="border-t border-slate-200 pt-6">
-              <h2 className="text-lg font-bold text-slate-900">
+            <div className="border-t border-sf-border pt-6">
+              <h2 className="text-lg font-bold text-sf-ink">
                 3. Betalingsmåte
               </h2>
-              <div className="mt-3 rounded-2xl border border-[#cde5d3] bg-[#f4fbf6] p-4">
+              <div className="mt-3 rounded-2xl border border-sf-secondary/30 bg-sf-secondary-soft p-4">
                 <div className="flex items-start gap-3">
-                  <CreditCard className="mt-0.5 h-5 w-5 shrink-0 text-[#15803d]" />
+                  <CreditCard className="mt-0.5 h-5 w-5 shrink-0 text-sf-secondary" />
                   <div className="text-sm">
-                    <p className="font-semibold text-slate-900">
+                    <p className="font-semibold text-sf-ink">
                       {STORE_CONFIG.payment.methodLabel} — 0 kr gebyr
                     </p>
-                    <p className="mt-1 text-slate-600">
+                    <p className="mt-1 text-sf-muted">
                       {embeddedLoading
                         ? "Forbereder kryptert Stripe-betaling på denne siden…"
                         : "Kryptert betaling via Stripe for "}
                       {!embeddedLoading && (
                         <>
-                          <strong className="text-slate-900">
+                          <strong className="text-sf-ink">
                             {formatPrice(total)}
                           </strong>{" "}
                           (inkl. 25 % mva). Beskyttet med TLS/SSL og 3D Secure.
@@ -575,40 +575,40 @@ function CheckoutContent() {
             </div>
 
             {/* Consent checkbox */}
-            <div className="border-t border-slate-200 pt-6">
-              <label className="flex items-start gap-3 text-sm text-slate-700">
+            <div className="border-t border-sf-border pt-6">
+              <label className="flex items-start gap-3 text-sm text-sf-ink">
                 <input
                   type="checkbox"
                   checked={acceptedTerms}
                   onChange={(e) => setAcceptedTerms(e.target.checked)}
-                  className="mt-1 h-4 w-4 rounded border-slate-300 text-[#15803d] focus:ring-[#15803d]"
+                  className="mt-1 h-4 w-4 rounded border-sf-border-input accent-sf-secondary text-sf-secondary focus:ring-sf-secondary"
                 />
                 <span>
                   Jeg bekrefter at jeg har lest og aksepterer{" "}
                   <Link
                     href="/terms-of-service"
-                    className="font-medium text-slate-900 underline"
+                    className="font-medium text-sf-accent-text underline"
                   >
                     Salgsbetingelser
                   </Link>
                   ,{" "}
                   <Link
                     href="/shipping-policy"
-                    className="font-medium text-slate-900 underline"
+                    className="font-medium text-sf-accent-text underline"
                   >
                     Frakt og levering
                   </Link>
                   ,{" "}
                   <Link
                     href="/payment-policy"
-                    className="font-medium text-slate-900 underline"
+                    className="font-medium text-sf-accent-text underline"
                   >
                     Betalingsvilkår
                   </Link>{" "}
                   og{" "}
                   <Link
                     href="/return-policy"
-                    className="font-medium text-slate-900 underline"
+                    className="font-medium text-sf-accent-text underline"
                   >
                     Retur og angrerett
                   </Link>
@@ -618,7 +618,7 @@ function CheckoutContent() {
             </div>
 
             {error && (
-              <div className="rounded-lg border border-red-200 bg-red-50 p-3.5 text-sm text-red-700">
+              <div className="rounded-lg border border-sf-sale-text/30 bg-sf-sale-bg p-3.5 text-sm text-sf-sale-text">
                 {error}
               </div>
             )}
@@ -626,7 +626,7 @@ function CheckoutContent() {
             <button
               type="submit"
               disabled={submitting}
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-[#111111] px-6 py-4 text-base font-bold text-white shadow-sm transition-colors hover:bg-black disabled:cursor-not-allowed disabled:bg-slate-400"
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-sf-accent px-6 py-4 text-base font-bold text-white shadow-sm transition-colors hover:bg-sf-accent-hover disabled:cursor-not-allowed disabled:bg-sf-border disabled:text-sf-muted"
             >
               <Lock className="h-4 w-4" />
               {submitting
@@ -634,13 +634,13 @@ function CheckoutContent() {
                 : `Gå til sikker betaling (${formatPrice(total)})`}
             </button>
 
-            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-500">
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-sf-muted">
               <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="h-3.5 w-3.5 text-[#15803d]" />
+                <ShieldCheck className="h-3.5 w-3.5 text-sf-secondary" />
                 256-bit SSL &amp; 3D Secure
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <RotateCcw className="h-3.5 w-3.5 text-[#15803d]" />
+                <RotateCcw className="h-3.5 w-3.5 text-sf-secondary" />
                 {STORE_CONFIG.returns.returnWindowDays} dagers åpent kjøp
               </span>
             </div>
@@ -649,9 +649,9 @@ function CheckoutContent() {
 
         {/* Order summary + Trust card */}
         <aside className="space-y-6">
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
-            <h2 className="text-lg font-bold text-slate-900">Din bestilling</h2>
-            <ul className="mt-4 divide-y divide-slate-200 text-sm">
+          <div className="rounded-2xl border border-sf-border bg-sf-surface-alt p-6">
+            <h2 className="text-lg font-bold text-sf-ink">Din bestilling</h2>
+            <ul className="mt-4 divide-y divide-sf-border text-sm">
               {items.map(({ key, product, variant, quantity, lineTotal }) => (
                 <li
                   key={key}
@@ -661,97 +661,97 @@ function CheckoutContent() {
                     <img
                       src={variant.image || product.images.primary}
                       alt={product.title}
-                      className="h-12 w-12 shrink-0 rounded-lg border border-slate-200 bg-white object-contain p-1"
+                      className="h-12 w-12 shrink-0 rounded-lg border border-sf-border bg-sf-surface object-contain p-1"
                     />
                     <div>
-                      <p className="font-medium text-slate-900">
+                      <p className="font-medium text-sf-ink">
                         {product.title}
                       </p>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-sf-muted">
                         {product.multiVariant ? `${variant.title} · ` : ""}
                         Antall: {quantity} · Art.nr. {variant.sku}
                       </p>
                     </div>
                   </div>
-                  <span className="shrink-0 font-semibold text-slate-900">
+                  <span className="shrink-0 font-semibold text-sf-ink">
                     {formatPrice(lineTotal)}
                   </span>
                 </li>
               ))}
             </ul>
 
-            <dl className="mt-4 space-y-2.5 border-t border-slate-200 pt-4 text-sm">
+            <dl className="mt-4 space-y-2.5 border-t border-sf-border pt-4 text-sm">
               <div className="flex justify-between">
-                <dt className="text-slate-600">Delsum (inkl. mva)</dt>
-                <dd className="font-medium text-slate-900">
+                <dt className="text-sf-muted">Delsum (inkl. mva)</dt>
+                <dd className="font-medium text-sf-ink">
                   {formatPrice(subtotal)}
                 </dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-slate-600">Frakt (Norge)</dt>
-                <dd className="font-medium text-[#15803d]">
+                <dt className="text-sf-muted">Frakt (Norge)</dt>
+                <dd className="font-medium text-sf-secondary">
                   {shippingCost === 0
                     ? "Gratis (0 kr)"
                     : formatPrice(shippingCost)}
                 </dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-slate-600">Betalingsgebyr</dt>
-                <dd className="font-medium text-[#15803d]">0 kr</dd>
+                <dt className="text-sf-muted">Betalingsgebyr</dt>
+                <dd className="font-medium text-sf-secondary">0 kr</dd>
               </div>
-              <div className="flex justify-between border-t border-slate-200 pt-3 text-base font-bold text-slate-900">
+              <div className="flex justify-between border-t border-sf-border pt-3 text-base font-bold text-sf-ink">
                 <dt>Totalt å betale</dt>
                 <dd>{formatPrice(total)}</dd>
               </div>
             </dl>
 
-            <p className="mt-4 text-xs text-slate-500">
+            <p className="mt-4 text-xs text-sf-muted">
               Inkluderer {STORE_CONFIG.vatRatePercent} % norsk mva.
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[#cde5d3] bg-[#f4fbf6] p-5">
-            <h2 className="text-sm font-bold text-[#14532d] sm:text-base">
+          <div className="rounded-2xl border border-sf-secondary/30 bg-sf-secondary-soft p-5">
+            <h2 className="text-sm font-bold text-sf-secondary sm:text-base">
               Trygg handel hos {STORE_CONFIG.brandName}
             </h2>
-            <ul className="mt-3 space-y-2 text-xs leading-relaxed text-slate-700 sm:text-sm">
+            <ul className="mt-3 space-y-2 text-xs leading-relaxed text-sf-ink sm:text-sm">
               <li className="flex items-start gap-2">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#15803d]" />
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-sf-secondary" />
                 <span>
-                  <strong className="font-semibold text-slate-900">
+                  <strong className="font-semibold text-sf-ink">
                     {STORE_CONFIG.returns.returnWindowDays} dagers åpent kjøp
                   </strong>{" "}
                   –{" "}
                   <Link
                     href="/return-policy"
-                    className="underline underline-offset-2 hover:text-slate-950"
+                    className="underline underline-offset-2 hover:text-sf-accent-text"
                   >
                     slik fungerer returer
                   </Link>
                 </span>
               </li>
               <li className="flex items-start gap-2">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#15803d]" />
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-sf-secondary" />
                 <span>
-                  <strong className="font-semibold text-slate-900">
+                  <strong className="font-semibold text-sf-ink">
                     Kryptert betaling
                   </strong>{" "}
                   via Stripe – vi ser aldri kortopplysningene dine
                 </span>
               </li>
               <li className="flex items-start gap-2">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#15803d]" />
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-sf-secondary" />
                 <span>
-                  <strong className="font-semibold text-slate-900">
+                  <strong className="font-semibold text-sf-ink">
                     Kvittering med {STORE_CONFIG.vatRatePercent} % mva.
                   </strong>{" "}
                   sendes på e-post
                 </span>
               </li>
               <li className="flex items-start gap-2">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#15803d]" />
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-sf-secondary" />
                 <span>
-                  <strong className="font-semibold text-slate-900">
+                  <strong className="font-semibold text-sf-ink">
                     2 års garanti og reklamasjonsrett
                   </strong>
                 </span>
@@ -768,7 +768,7 @@ export default function CheckoutPage() {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-5xl px-4 py-16 text-center text-sm text-slate-500">
+        <div className="mx-auto max-w-5xl px-4 py-16 text-center text-sm text-sf-muted">
           Laster kassen…
         </div>
       }
