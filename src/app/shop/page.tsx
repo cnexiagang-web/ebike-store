@@ -218,13 +218,13 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(shopJsonLd) }}
       />
       <div className="max-w-2xl">
-        <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
+        <p className="text-xs font-semibold uppercase tracking-wider text-sf-accent-text">
           Katalog · {CATEGORIES.length} kategorier · Norge (NOK)
         </p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+        <h1 className="mt-2 text-3xl font-bold tracking-tight text-sf-ink sm:text-4xl">
           {headingTitle}
         </h1>
-        <p className="mt-3 text-sm leading-relaxed text-slate-600">
+        <p className="mt-3 text-sm leading-relaxed text-sf-muted">
           {catMeta
             ? `${catMeta.subtitle}. `
             : matchedBrand
