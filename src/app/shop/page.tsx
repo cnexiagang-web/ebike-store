@@ -95,7 +95,7 @@ export async function generateMetadata({
   }
 
   const title = `Alle produkter (${products.length})`;
-  const description = `Se alle ${products.length} produkter innen hvitevarer, kjøkkenmaskiner, støvsugere, inneklima og smarthus hos ${STORE_CONFIG.brandName}. Gratis levering i Norge og sikker betaling med kort, Apple Pay og Google Pay.`;
+  const description = `Se alle ${products.length} elsykler – bysykler, terrengsykler, fatbikes, sammenleggbare, lastesykler og hybrid – hos ${STORE_CONFIG.brandName}. Gratis levering i Norge og sikker betaling med kort, Apple Pay og Google Pay.`;
   return {
     title,
     description,
@@ -229,7 +229,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
             ? `${catMeta.subtitle}. `
             : matchedBrand
             ? `Originale produkter fra ${matchedBrand}. `
-            : `Hvitevarer, kjøkkenutstyr, inneklima, rengjøring og smarthus fra ${brands.length} kjente merkevarer. `}
+            : `250W elsykler godkjent for norsk vei – for by, terreng, snø og frakt. `}
           Prisene inkluderer 25 % mva, gratis frakt i hele Norge og sikker
           betaling via Stripe (Visa, Mastercard, Apple Pay og Google Pay – 0 kr i
           gebyr).

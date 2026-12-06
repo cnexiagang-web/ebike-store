@@ -9,9 +9,9 @@ import { getSettings } from "@/lib/admin/settings";
 
 const inter = Inter({ subsets: ["latin"] });
 
-const DEFAULT_TITLE = `${STORE_CONFIG.brandName} | Hvitevarer, kjøkkenutstyr og smarthus i Norge`;
+const DEFAULT_TITLE = `${STORE_CONFIG.brandName} | Elsykler i Norge – by, terreng, fatbike og lastesykkel`;
 const DEFAULT_DESCRIPTION =
-  "Kjøp hvitevarer, kjøkkenmaskiner, kaffemaskiner, støvsugere, inneklima og smarthus i Norge med gratis levering, 30 dagers returrett og sikker betaling med Visa, Mastercard, Apple Pay og Google Pay.";
+  "Kjøp 250W elsykler godkjent for norsk vei – bysykler, terrengsykler, fatbikes, sammenleggbare elsykler, lastesykler og hybrid – med gratis levering, 30 dagers returrett og sikker betaling med Visa, Mastercard, Apple Pay og Google Pay.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(STORE_CONFIG.siteUrl),
@@ -23,16 +23,15 @@ export const metadata: Metadata = {
   description: DEFAULT_DESCRIPTION,
   keywords: [
     "Renform",
-    "hvitevarer",
-    "hvitevarer på nett",
-    "kjøkkenmaskiner",
-    "espressomaskin",
-    "kombiskap",
-    "robotstøvsuger",
-    "støvsuger",
-    "airfryer",
-    "smarthus",
-    "inneklima",
+    "elsykkel",
+    "elsykler på nett",
+    "el-sykkel",
+    "bysykkel",
+    "el-terrengsykkel",
+    "fatbike",
+    "sammenleggbar elsykkel",
+    "el-lastesykkel",
+    "hybrid elsykkel",
     "nettbutikk Norge",
     "gratis frakt",
   ],

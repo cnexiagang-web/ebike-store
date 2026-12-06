@@ -10,12 +10,12 @@ const FAQ_ITEMS = [
     a: "Vi tilbyr sikker og kryptert nettbetaling via Stripe med Visa, Mastercard, Apple Pay og Google Pay (0 kr i betalingsgebyr). Alle betalinger er beskyttet med TLS/SSL-kryptering og 3D Secure. Vi lagrer aldri kortinformasjonen din.",
   },
   {
-    q: "Hvordan leveres hvitevarer og større produkter?",
-    a: "Frakt er gratis (0 kr) i hele Fastlands-Norge. Mindre produkter sendes som sporet pakke til utleveringssted eller dør. Større hvitevarer som kjøleskap, side-by-side og mobile klimaanlegg leveres gratis som stykkgods til fortauskant eller avtalt leveringspunkt. Transportøren kontakter deg på forhånd for å avtale tidspunkt.",
+    q: "Hvordan leveres elsyklene?",
+    a: "Frakt er gratis (0 kr) i hele Fastlands-Norge. Elsyklene leveres 85 % ferdigmontert i solid emballasje som stykkgods/hjemlevering med sporingsnummer. Transportøren kontakter deg på forhånd for å avtale tidspunkt. Du monterer styre, pedaler og forhjul på ca. 20–30 minutter med medfølgende verktøy.",
   },
   {
-    q: "Passer alle elektriske produkter til norsk strømnett?",
-    a: "Ja. Alle hvitevarer, kjøkkenmaskiner, støvsugere, klimaanlegg og elektronikk er CE-merket europeiske modeller tilpasset standard norsk 230V / 50Hz stikkontakt.",
+    q: "Er elsyklene lovlige på norsk vei?",
+    a: "Ja. Alle elsykler har 250W motor med pedalassistanse opptil 25 km/t og følger EN 15194. De regnes dermed som vanlige sykler i Norge og krever verken registrering, forsikring eller førerkort.",
   },
   {
     q: "Hva skjer hvis jeg angrer eller ønsker å returnere en vare?",

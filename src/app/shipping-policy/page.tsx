@@ -3,7 +3,7 @@ import { formatPrice, STORE_CONFIG } from "@/config/store";
 
 export const metadata: Metadata = {
   title: "Frakt og levering",
-  description: `Les om fraktpriser, behandlingstid og leveringstid for produkter og hvitevarer hos ${STORE_CONFIG.brandName} i Norge.`,
+  description: `Les om fraktpriser, behandlingstid og leveringstid for elsykler hos ${STORE_CONFIG.brandName} i Norge.`,
   alternates: { canonical: "/shipping-policy" },
   openGraph: {
     type: "website",
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     url: `${STORE_CONFIG.siteUrl}/shipping-policy`,
     siteName: STORE_CONFIG.brandName,
     title: `Frakt og levering | ${STORE_CONFIG.brandName}`,
-    description: `Les om fraktpriser, behandlingstid og leveringstid for produkter og hvitevarer hos ${STORE_CONFIG.brandName} i Norge.`,
+    description: `Les om fraktpriser, behandlingstid og leveringstid for elsykler hos ${STORE_CONFIG.brandName} i Norge.`,
   },
 };
 
@@ -89,8 +89,8 @@ export default function ShippingPolicyPage() {
           <p className="mt-2">{shipping.carrierNote}</p>
           <p className="mt-2">
             Når bestillingen sendes fra vårt lager, mottar du en e-post med
-            sporingsinformasjon. For større hvitevarer og volumiøse forsendelser
-            kontakter transportøren deg for avtale om levering til oppgitt
+            sporingsinformasjon. Elsykler sendes som stykkgods, og
+            transportøren kontakter deg for avtale om levering til oppgitt
             adresse. Kontroller alltid emballasjen ved mottak og meld eventuelle
             synlige transportskader til sjåføren og til oss på{" "}
             <a

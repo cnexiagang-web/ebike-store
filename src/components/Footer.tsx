@@ -21,8 +21,8 @@ export function Footer() {
               <span>{STORE_CONFIG.brandName}</span>
             </Link>
             <p className="text-sm leading-relaxed text-sf-on-dark-muted">
-              Norsk nettbutikk for hvitevarer, kjøkkenutstyr, inneklima,
-              rengjøring og smarthus fra kjente merkevarer. Alle priser
+              Norsk nettbutikk for 250W elsykler godkjent for norsk vei –
+              bysykler, terrengsykler, fatbikes og lastesykler. Alle priser
               inkluderer 25 % mva og gratis levering i hele Norge.
             </p>
             <div className="inline-flex items-center gap-2 rounded-md border border-white/15 bg-sf-primary-hover px-3 py-2 text-xs text-sf-accent-on-dark">
@@ -94,18 +94,18 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/shop?category=kjoleskap" className="hover:text-white">
-                  Kjøleskap &amp; frys
+                <Link href="/shop?category=bysykler" className="hover:text-white">
+                  Bysykler
                 </Link>
               </li>
               <li>
-                <Link href="/shop?category=kjokkenmaskiner" className="hover:text-white">
-                  Kjøkkenmaskiner
+                <Link href="/shop?category=terrengsykler" className="hover:text-white">
+                  Terrengsykler
                 </Link>
               </li>
               <li>
-                <Link href="/shop?category=smarthus" className="hover:text-white">
-                  Smarthus &amp; sikkerhet
+                <Link href="/shop?category=fatbike" className="hover:text-white">
+                  Fatbike &amp; Cruiser
                 </Link>
               </li>
               <li>

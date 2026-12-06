@@ -32,7 +32,7 @@ export default function CartPage() {
           Handlekurven din er tom
         </h1>
         <p className="mt-2 text-sm text-sf-muted">
-          Utforsk vårt utvalg av hvitevarer, kjøkkenutstyr og smarthus med
+          Utforsk vårt utvalg av elsykler for by, terreng og frakt med
           gratis frakt i hele Norge og sikker betaling via Stripe.
         </p>
         <Link

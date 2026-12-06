@@ -111,7 +111,7 @@ ${priceXml}
     <title>${escapeXml(STORE_CONFIG.brandName)} – Produktfeed (Norge)</title>
     <link>${escapeXml(baseUrl)}</link>
     <description>${escapeXml(
-      `Hvitevarer, kjøkkenmaskiner, smarthus og elektronikk fra ${STORE_CONFIG.brandName} i Norge.`
+      `Elsykler fra ${STORE_CONFIG.brandName} i Norge.`
     )}</description>
 ${itemsXml}
   </channel>

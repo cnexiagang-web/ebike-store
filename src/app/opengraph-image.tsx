@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "Renform | Hvitevarer, kjøkkenutstyr og smarthus i Norge";
+  "Renform | Elsykler i Norge";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -83,7 +83,7 @@ export default function OpenGraphImage() {
               letterSpacing: "-0.02em",
             }}
           >
-            Hvitevarer, kjøkkenutstyr og smarthus i Norge
+            Elsykler for norske veier
           </div>
           <div
             style={{
@@ -93,7 +93,7 @@ export default function OpenGraphImage() {
               lineHeight: 1.4,
             }}
           >
-            255 produkter fra 45 kjente merkevarer · Alle priser inkl. 25 % mva
+            50 elsykler · 250W / 25 km/t · Alle priser inkl. 25 % mva
           </div>
         </div>
 

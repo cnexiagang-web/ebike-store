@@ -41,7 +41,7 @@ export const STORE_CONFIG = {
     timezone: "CET/CEST (Oslo)",
     shippingRate: 0,
     carrierNote:
-      "Mindre varer sendes som sporet pakke til utleveringssted eller dør. Større hvitevarer og volumiøse produkter (f.eks. kjøleskap, side-by-side og klimaanlegg) leveres som stykkgods til fortauskant eller avtalt leveringspunkt med sporingsnummer og forhåndsvarsel fra transportør.",
+      "Elsykler leveres 85 % ferdigmontert i solid emballasje som stykkgods til fortauskant eller avtalt leveringspunkt med sporingsnummer og forhåndsvarsel fra transportør.",
   },
   returns: {
     returnWindowDays: 30,

@@ -5,7 +5,7 @@ import { STORE_CONFIG } from "@/config/store";
 
 export const metadata: Metadata = {
   title: "Om oss",
-  description: `Lær mer om ${STORE_CONFIG.brandName} – norsk nettbutikk for hvitevarer, kjøkkenutstyr, inneklima og smarthus med base på Åfarnes i Møre og Romsdal.`,
+  description: `Lær mer om ${STORE_CONFIG.brandName} – norsk nettbutikk for elsykler med base på Åfarnes i Møre og Romsdal.`,
   alternates: { canonical: "/about" },
   openGraph: {
     type: "website",
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     url: `${STORE_CONFIG.siteUrl}/about`,
     siteName: STORE_CONFIG.brandName,
     title: `Om oss | ${STORE_CONFIG.brandName}`,
-    description: `Lær mer om ${STORE_CONFIG.brandName} – norsk nettbutikk for hvitevarer, kjøkkenutstyr, inneklima og smarthus med base på Åfarnes i Møre og Romsdal.`,
+    description: `Lær mer om ${STORE_CONFIG.brandName} – norsk nettbutikk for elsykler med base på Åfarnes i Møre og Romsdal.`,
   },
 };
 
@@ -27,15 +27,15 @@ export default function AboutPage() {
       <div className="mt-6 space-y-5 text-base leading-relaxed text-sf-ink">
         <p>
           <strong>{STORE_CONFIG.legalBusinessName}</strong> holder til på{" "}
-          {STORE_CONFIG.businessAddress.formatted} og tilbyr et bredt og nøye
-          utvalgt sortiment av hvitevarer, kjøkkenmaskiner, espressomaskiner,
-          støvsugere, inneklima og smarthusprodukter for norske hjem.
+          {STORE_CONFIG.businessAddress.formatted} og selger 250W elsykler
+          godkjent for norsk vei – bysykler, terrengsykler, fatbikes,
+          sammenleggbare elsykler, lastesykler og hybridsykler.
         </p>
         <p>
-          Vårt mål er å gjøre det enkelt og trygt å handle kvalitetsprodukter
-          fra anerkjente merkevarer på nett i Norge. Alle elektriske produkter
-          er CE-merket for europeisk og norsk strømnett (230V) og selges nye i
-          originalemballasje med 2 års garanti og full norsk reklamasjonsrett.
+          Vårt mål er å gjøre det enkelt og trygt å kjøpe elsykkel på nett i
+          Norge. Alle sykler har 250W motor med pedalassistanse opptil 25 km/t
+          (EN 15194), leveres nye og 85 % ferdigmontert med 2 års garanti og
+          full norsk reklamasjonsrett.
         </p>
         <p>
           For å gi kundene våre en enkel og trygg handleopplevelse tilbyr vi{" "}

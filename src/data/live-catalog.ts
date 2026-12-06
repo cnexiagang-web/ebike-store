@@ -38,19 +38,12 @@ const STATIC_BY_SLUG = new Map<string, Product>(
 );
 
 const DEFAULT_GPC_BY_CAT: Record<ProductCategory, string> = {
-  kjoleskap: "Home & Garden > Kitchen & Dining > Kitchen Appliances > Refrigerators",
-  smarthus: "Electronics > Electronics Accessories",
-  kjokkenmaskiner: "Home & Garden > Kitchen & Dining > Kitchen Appliances > Food Mixers & Blenders",
-  stovsugere: "Home & Garden > Household Appliances > Vacuums",
-  mikrobolgeovner: "Home & Garden > Kitchen & Dining > Kitchen Appliances > Microwave Ovens",
-  airfryere: "Home & Garden > Kitchen & Dining > Kitchen Appliances > Deep Fryers",
-  kaffe: "Home & Garden > Kitchen & Dining > Kitchen Appliances > Coffee Makers & Espresso Machines",
-  robotstovsugere: "Home & Garden > Household Appliances > Vacuums",
-  inneklima: "Home & Garden > Household Appliances > Climate Control Appliances",
-  klespleie: "Home & Garden > Household Appliances > Laundry Appliances",
-  innbygging: "Home & Garden > Kitchen & Dining > Kitchen Appliances > Cooktops",
-  data: "Electronics > Computers > Computer Accessories",
-  belysning: "Home & Garden > Lighting > Lamps",
+  bysykler: "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
+  terrengsykler: "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
+  sammenleggbare: "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
+  fatbike: "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
+  lastesykler: "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
+  hybrid: "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
 };
 
 function mergeAdminProduct(ap: AdminProduct): Product | null {
@@ -181,7 +174,7 @@ function mergeAdminProduct(ap: AdminProduct): Product | null {
     highlights: [],
     brand: (ap.vendor || "Renform").trim(),
     category,
-    productType: ap.type || "Hjem & elektronikk",
+    productType: ap.type || "Elsykler",
     googleProductCategory: DEFAULT_GPC_BY_CAT[category],
     price: first.price,
     compareAtPrice: null,

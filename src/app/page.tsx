@@ -20,9 +20,9 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 
 export const revalidate = 300;
 
-const HOME_TITLE = `${STORE_CONFIG.brandName} | Hvitevarer, kjøkkenutstyr og smarthus i Norge`;
+const HOME_TITLE = `${STORE_CONFIG.brandName} | Elsykler i Norge – by, terreng, fatbike og lastesykkel`;
 const HOME_DESCRIPTION =
-  "Kjøp hvitevarer, kjøkkenmaskiner, espressomaskiner, støvsugere, airfryere, inneklima og smarthus fra 45 kjente merker. Gratis frakt i hele Norge og 30 dagers åpent kjøp.";
+  "Kjøp 250W elsykler godkjent for norsk vei: bysykler, terrengsykler, fatbikes, sammenleggbare elsykler, lastesykler og hybrid. Gratis frakt i hele Norge og 30 dagers åpent kjøp.";
 
 export const metadata: Metadata = {
   title: { absolute: HOME_TITLE },
@@ -44,25 +44,12 @@ export const metadata: Metadata = {
 };
 
 const FEATURED_CATEGORY_IDS: ProductCategory[] = [
-  "kjoleskap",
-  "kjokkenmaskiner",
-  "smarthus",
-  "stovsugere",
-  "kaffe",
-  "airfryere",
-];
-
-const HERO_PREFERRED_SLUGS = [
-  "la-marzocco-linea-micra-siebtraegermaschine-edelstahl",
-  "midea-portasplit-mobile-split-klimaanlage-ohne-bohren-mit-wifi",
-  "vorwerk-thermomix-tm7-multifunktions-kuechenmaschine",
-  "krups-prep-cook-xl-hp60a1-multifunktions-kuechenmaschine-mit-kochfunktion",
-  "profitec-pro-400-siebtraegermaschine-edelstahl",
-  "ecovacs-deebot-t30s-combo-saug-und-wischroboter-mit-integriertem-akku-handstaubs",
-  "samsung-airdresser-df60r8600cg-kleidungspflegeschrank",
-  "philips-series-4000i-ac4236-10-luftreiniger-mit-app-steuerung",
-  "gorenje-nrk6192ac4-retro-collection-kuehl-gefrierkombination-champagner",
-  "ninja-af180euwh",
+  "bysykler",
+  "terrengsykler",
+  "fatbike",
+  "hybrid",
+  "sammenleggbare",
+  "lastesykler",
 ];
 
 export default async function HomePage() {
@@ -71,12 +58,10 @@ export default async function HomePage() {
   const minPrice =
     products.length > 0 ? Math.min(...products.map((p) => p.price)) : 0;
 
-  const preferredHero = HERO_PREFERRED_SLUGS.map((slug) =>
-    products.find((p) => p.slug === slug)
-  ).filter((p): p is (typeof products)[number] => Boolean(p));
-
-  const heroProducts =
-    preferredHero.length >= 6 ? preferredHero : products.slice(0, 10);
+  const heroProducts = [
+    ...products.filter((p) => p.featured),
+    ...products.filter((p) => !p.featured),
+  ].slice(0, 10);
 
   const categoryCards = FEATURED_CATEGORY_IDS.map((catId) => {
     const meta = CATEGORIES.find((c) => c.id === catId);
@@ -122,18 +107,18 @@ export default async function HomePage() {
           },
           {
             "@type": "Question",
-            name: "Hvordan leveres hvitevarer og større produkter?",
+            name: "Hvordan leveres elsyklene?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Frakt er gratis (0 kr) i hele Fastlands-Norge. Mindre produkter sendes som sporet pakke til utleveringssted eller dør. Større hvitevarer som kjøleskap, side-by-side og mobile klimaanlegg leveres gratis som stykkgods til fortauskant eller avtalt leveringspunkt. Transportøren kontakter deg på forhånd for å avtale tidspunkt.",
+              text: "Frakt er gratis (0 kr) i hele Fastlands-Norge. Elsyklene leveres 85 % ferdigmontert i solid emballasje som stykkgods/hjemlevering med sporingsnummer. Transportøren kontakter deg på forhånd for å avtale tidspunkt. Du monterer styre, pedaler og forhjul på ca. 20–30 minutter med medfølgende verktøy.",
             },
           },
           {
             "@type": "Question",
-            name: "Passer alle elektriske produkter til norsk strømnett?",
+            name: "Er elsyklene lovlige på norsk vei?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Ja. Alle hvitevarer, kjøkkenmaskiner, støvsugere, klimaanlegg og elektronikk er CE-merket europeiske modeller tilpasset standard norsk 230V / 50Hz stikkontakt.",
+              text: "Ja. Alle elsykler har 250W motor med pedalassistanse opptil 25 km/t og følger EN 15194. De regnes dermed som vanlige sykler i Norge og krever verken registrering, forsikring eller førerkort.",
             },
           },
           {
@@ -186,17 +171,17 @@ export default async function HomePage() {
             <div className="lg:col-span-6">
               <p className="inline-flex items-center gap-2 rounded-full border border-sf-accent-on-dark/35 bg-sf-accent-on-dark/10 px-3.5 py-1 text-xs font-semibold text-sf-accent-on-dark">
                 <Sparkles className="h-3.5 w-3.5" />
-                {products.length} produkter på lager · {brands.length} kjente
-                merkevarer
+                {products.length} elsykler på lager · {CATEGORIES.length}{" "}
+                kategorier
               </p>
               <h1 className="mt-5 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:leading-[1.1]">
-                Kvalitetsprodukter for hjem og kjøkken — gratis levering i hele
-                Norge.
+                Elsykler for norske veier — gratis levering i hele Norge.
               </h1>
               <p className="mt-5 text-base leading-relaxed text-sf-on-dark-muted sm:text-lg">
-                Hos {STORE_CONFIG.brandName} finner du hvitevarer,
-                kjøkkenmaskiner, espressomaskiner, støvsugere, inneklima og
-                smarthus fra ledende merker. Betal enkelt og trygt med{" "}
+                Hos {STORE_CONFIG.brandName} finner du 250W elsykler godkjent
+                for norsk vei: bysykler, terrengsykler, fatbikes,
+                sammenleggbare elsykler, lastesykler og hybrid. Betal enkelt og
+                trygt med{" "}
                 <strong className="font-semibold text-white">
                   Visa, Mastercard, Apple Pay eller Google Pay
                 </strong>{" "}
@@ -208,7 +193,7 @@ export default async function HomePage() {
                   href="#alle-produkter"
                   className="inline-flex items-center gap-2 rounded-xl bg-sf-hero-cta px-6 py-3.5 text-sm font-semibold text-sf-primary shadow-lg shadow-black/25 transition-all hover:bg-sf-accent-on-dark"
                 >
-                  Utforsk alle {products.length} produkter
+                  Utforsk alle {products.length} elsykler
                   <ArrowRight className="h-4 w-4" />
                 </a>
                 <Link
@@ -289,10 +274,10 @@ export default async function HomePage() {
               <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-sf-accent-on-dark" />
               <div>
                 <h2 className="text-sm font-semibold text-white">
-                  CE-godkjent · Norsk garanti
+                  EN 15194 · Norsk garanti
                 </h2>
                 <p className="mt-1 text-xs text-sf-on-dark-muted">
-                  Nye varer i originalemballasje. 2 års garanti og norsk
+                  250W / 25 km/t – lovlig på norsk vei. 2 års garanti og norsk
                   reklamasjonsrett.
                 </p>
               </div>
@@ -413,7 +398,7 @@ export default async function HomePage() {
             {[
               {
                 step: "1. Velg produkter",
-                desc: "Utforsk våre 13 kategorier, legg varene i handlekurven og gå videre til kassen. Alle priser inkluderer 25 % mva og gratis frakt.",
+                desc: `Utforsk våre ${CATEGORIES.length} kategorier med elsykler, legg sykkelen i handlekurven og gå videre til kassen. Alle priser inkluderer 25 % mva og gratis frakt.`,
               },
               {
                 step: "2. Sikker betaling via Stripe",
@@ -421,7 +406,7 @@ export default async function HomePage() {
               },
               {
                 step: "3. Rask og sporet levering",
-                desc: `Vi sender innen ${STORE_CONFIG.shipping.handlingDaysMin}–${STORE_CONFIG.shipping.handlingDaysMax} virkedager (${STORE_CONFIG.shipping.transitDaysMin}–${STORE_CONFIG.shipping.transitDaysMax} virkedager leveringstid). Større hvitevarer varsles på forhånd av transportør.`,
+                desc: `Vi sender innen ${STORE_CONFIG.shipping.handlingDaysMin}–${STORE_CONFIG.shipping.handlingDaysMax} virkedager (${STORE_CONFIG.shipping.transitDaysMin}–${STORE_CONFIG.shipping.transitDaysMax} virkedager leveringstid). Elsykler leveres som stykkgods og varsles på forhånd av transportør.`,
               },
             ].map((item) => (
               <div

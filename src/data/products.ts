@@ -1,19 +1,12 @@
 import catalogData from "./catalog.json";
 
 export type ProductCategory =
-  | "kjoleskap"
-  | "smarthus"
-  | "kjokkenmaskiner"
-  | "stovsugere"
-  | "mikrobolgeovner"
-  | "airfryere"
-  | "inneklima"
-  | "klespleie"
-  | "robotstovsugere"
-  | "kaffe"
-  | "innbygging"
-  | "data"
-  | "belysning";
+  | "bysykler"
+  | "terrengsykler"
+  | "sammenleggbare"
+  | "fatbike"
+  | "lastesykler"
+  | "hybrid";
 
 export interface ProductOption {
   name: string;
@@ -71,69 +64,34 @@ export interface CategoryMeta {
 
 export const CATEGORIES: CategoryMeta[] = [
   {
-    id: "kjoleskap",
-    label: "Kjøleskap & frys",
-    subtitle: "Kombiskap, side-by-side og kompakte kjøleskap",
+    id: "bysykler",
+    label: "Bysykler",
+    subtitle: "Komfortable elsykler for pendling og hverdag i byen",
   },
   {
-    id: "smarthus",
-    label: "Smarthus & sikkerhet",
-    subtitle: "Kameraer, videodørklokker, sensorer og smartstyring",
+    id: "terrengsykler",
+    label: "Terrengsykler",
+    subtitle: "Elektriske terrengsykler for sti, skog og fjell",
   },
   {
-    id: "kjokkenmaskiner",
-    label: "Kjøkkenmaskiner",
-    subtitle: "Foodprosessorer, kjøkken- og kokemaskiner",
+    id: "fatbike",
+    label: "Fatbike & Cruiser",
+    subtitle: "Brede dekk for snø, sand og grus – og avslappet cruising",
   },
   {
-    id: "stovsugere",
-    label: "Støvsugere",
-    subtitle: "Trådløse skaftstøvsugere, gulvstøvsugere og tepperensere",
+    id: "hybrid",
+    label: "Landevei & Hybrid",
+    subtitle: "Lette og raske elsykler for lange turer på asfalt og grus",
   },
   {
-    id: "mikrobolgeovner",
-    label: "Mikrobølgeovner",
-    subtitle: "Frittstående, kombi- og innbyggingsmodeller",
+    id: "sammenleggbare",
+    label: "Sammenleggbare",
+    subtitle: "Kompakte elsykler som enkelt tas med på buss, tog og båt",
   },
   {
-    id: "airfryere",
-    label: "Airfryere",
-    subtitle: "Sprø mat med lite olje – enkel og dobbel kurv",
-  },
-  {
-    id: "kaffe",
-    label: "Kaffe & espresso",
-    subtitle: "Espressomaskiner og presisjonskaffekverner",
-  },
-  {
-    id: "robotstovsugere",
-    label: "Robotstøvsugere",
-    subtitle: "Selvtømmende roboter med mopp og LiDAR",
-  },
-  {
-    id: "inneklima",
-    label: "Inneklima",
-    subtitle: "Mobile klimaanlegg, varmepumper og luftrensere",
-  },
-  {
-    id: "klespleie",
-    label: "Klespleie & stryking",
-    subtitle: "Dampstasjoner, strykesystemer og damp-klesskap",
-  },
-  {
-    id: "innbygging",
-    label: "Innbygging",
-    subtitle: "Induksjonstopper og integrerte hvitevarer",
-  },
-  {
-    id: "data",
-    label: "Data & tilbehør",
-    subtitle: "Webkamera, USB-C-dokking og laptopstativ",
-  },
-  {
-    id: "belysning",
-    label: "Belysning",
-    subtitle: "Moderne LED-skrivebordslamper og arbeidslys",
+    id: "lastesykler",
+    label: "Lastesykler",
+    subtitle: "Elektriske lastesykler for barn, handling og frakt",
   },
 ];
 
