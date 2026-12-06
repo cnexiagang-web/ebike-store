@@ -49,7 +49,7 @@ export const STORE_CONFIG = {
     restockingFee: 0,
     returnShippingResponsibility: "customer" as "customer" | "merchant",
     refundMethod:
-      "Tilbakebetaling via bankoverføring til kontoen du oppgir",
+      "bankoverføring til kontoen du oppgir",
   },
   googleSiteVerification:
     process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
