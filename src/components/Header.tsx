@@ -20,7 +20,7 @@ interface HeaderProps {
   announcement?: string;
 }
 
-const DEFAULT_ANNOUNCEMENT = `Gratis frakt i hele Norge · Trygg betaling med Visa, Mastercard, Apple Pay & Google Pay · ${STORE_CONFIG.returns.returnWindowDays} dagers åpent kjøp`;
+const DEFAULT_ANNOUNCEMENT = `Gratis frakt i hele Norge · Betal kontant ved levering · ${STORE_CONFIG.returns.returnWindowDays} dagers åpent kjøp`;
 
 export function Header({ announcement }: HeaderProps) {
   const { itemCount } = useCart();

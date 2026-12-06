@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Clock, CreditCard, Home, Mail, MapPin } from "lucide-react";
+import { Clock, Banknote, Home, Mail, MapPin } from "lucide-react";
 import { STORE_CONFIG } from "@/config/store";
 
 export function Footer() {
@@ -26,8 +26,8 @@ export function Footer() {
               inkluderer 25 % mva og gratis levering i hele Norge.
             </p>
             <div className="inline-flex items-center gap-2 rounded-md border border-white/15 bg-sf-primary-hover px-3 py-2 text-xs text-sf-accent-on-dark">
-              <CreditCard className="h-4 w-4 shrink-0" />
-              <span>Sikker betaling via Stripe</span>
+              <Banknote className="h-4 w-4 shrink-0" />
+              <span>Betaling ved levering</span>
             </div>
             <div className="flex flex-wrap gap-1.5 text-[11px] font-semibold text-sf-on-dark-muted">
               {STORE_CONFIG.payment.methods.map((method) => (

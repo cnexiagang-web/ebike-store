@@ -101,7 +101,7 @@ export default function OpenGraphImage() {
           {[
             "Gratis frakt i hele Norge",
             "30 dagers åpent kjøp",
-            "Visa · Mastercard · Apple Pay · Google Pay",
+            "Betal kontant ved levering",
           ].map((badge) => (
             <div
               key={badge}

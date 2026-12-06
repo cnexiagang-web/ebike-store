@@ -3,7 +3,7 @@ import { STORE_CONFIG } from "@/config/store";
 
 export const metadata: Metadata = {
   title: "Betalingsvilkår",
-  description: `Hos ${STORE_CONFIG.brandName} betaler du trygt på nett i NOK med Visa, Mastercard, Apple Pay og Google Pay via Stripe uten betalingsgebyrer.`,
+  description: `Hos ${STORE_CONFIG.brandName} betaler du kontant ved levering i NOK – ingen forhåndsbetaling og ingen gebyrer.`,
   alternates: { canonical: "/payment-policy" },
   openGraph: {
     type: "website",
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     url: `${STORE_CONFIG.siteUrl}/payment-policy`,
     siteName: STORE_CONFIG.brandName,
     title: `Betalingsvilkår | ${STORE_CONFIG.brandName}`,
-    description: `Hos ${STORE_CONFIG.brandName} betaler du trygt på nett i NOK med Visa, Mastercard, Apple Pay og Google Pay via Stripe uten betalingsgebyrer.`,
+    description: `Hos ${STORE_CONFIG.brandName} betaler du kontant ved levering i NOK – ingen forhåndsbetaling og ingen gebyrer.`,
   },
 };
 
@@ -29,18 +29,21 @@ export default function PaymentPolicyPage() {
       <div className="mt-8 space-y-8 text-sm leading-relaxed text-sf-ink">
         <section>
           <h2 className="text-lg font-semibold text-sf-ink">
-            1. Godkjente betalingsmåter
+            1. Betalingsmåte
           </h2>
           <p className="mt-2">
-            Hos {STORE_CONFIG.brandName} tilbyr vi sikker nettbetaling gjennom{" "}
-            <strong>{STORE_CONFIG.payment.providerName}</strong> med følgende
-            betalingsmetoder:
+            Hos {STORE_CONFIG.brandName} betaler du{" "}
+            <strong>kontant ved levering (oppkrav)</strong>. Du betaler ingenting
+            når du bestiller på nettsiden – hele beløpet betales kontant til
+            sjåføren når varen leveres til deg.
           </p>
           <ul className="mt-3 list-disc space-y-1.5 pl-5">
-            <li>Visa (debet- og kredittkort)</li>
-            <li>Mastercard (debet- og kredittkort)</li>
-            <li>Apple Pay</li>
-            <li>Google Pay</li>
+            <li>Ingen forhåndsbetaling og ingen kortopplysninger på nett</li>
+            <li>Ha det eksakte beløpet klart i kontanter ved levering</li>
+            <li>
+              Sjåføren ringer deg før levering på telefonnummeret du oppga i
+              kassen
+            </li>
           </ul>
         </section>
 
@@ -52,12 +55,12 @@ export default function PaymentPolicyPage() {
             Alle priser oppgis i{" "}
             <strong>norske kroner ({STORE_CONFIG.currency})</strong> og
             inkluderer {STORE_CONFIG.vatRatePercent} % merverdiavgift (mva).
-            Totalbeløpet som vises i kassen er det eksakte beløpet som belastes
-            ved bestilling.
+            Totalbeløpet som vises i kassen er det eksakte beløpet du betaler
+            ved levering.
           </p>
           <ul className="mt-3 list-disc space-y-1.5 pl-5">
             <li>
-              <strong>Betalingsgebyr:</strong> {STORE_CONFIG.payment.fee} kr.
+              <strong>Oppkravsgebyr:</strong> {STORE_CONFIG.payment.fee} kr.
             </li>
             <li>
               <strong>Frakt i Fastlands-Norge:</strong>{" "}
@@ -68,25 +71,24 @@ export default function PaymentPolicyPage() {
 
         <section>
           <h2 className="text-lg font-semibold text-sf-ink">
-            3. Sikkerhet og kryptering
+            3. Kvittering
           </h2>
           <p className="mt-2">
-            All betalingsbehandling utføres av Stripe (PCI DSS Level 1-sertifisert
-            betalingsleverandør) over kryptert TLS/SSL-tilkobling med støtte for
-            3D Secure-autentisering. {STORE_CONFIG.brandName} ser, behandler
-            eller lagrer aldri ditt fulle kortnummer eller CVC-kode.
+            Du mottar ordrebekreftelse på e-post straks bestillingen er
+            registrert, og kvittering med {STORE_CONFIG.vatRatePercent} % mva.
+            når betalingen er mottatt ved levering.
           </p>
         </section>
 
         <section>
           <h2 className="text-lg font-semibold text-sf-ink">
-            4. Kvittering og refusjon
+            4. Refusjon
           </h2>
           <p className="mt-2">
-            Straks betalingen er godkjent, mottar du ordrebekreftelse og
-            kvittering på e-post. Ved godkjent retur eller angrerett tilbakebetales
-            beløpet til din opprinnelige betalingsmåte innen{" "}
-            {STORE_CONFIG.returns.refundProcessingDays} virkedager.
+            Ved godkjent retur eller angrerett tilbakebetales beløpet via
+            bankoverføring til kontoen du oppgir, innen{" "}
+            {STORE_CONFIG.returns.refundProcessingDays} virkedager etter at vi
+            har mottatt returen.
           </p>
           <p className="mt-2">
             Har du spørsmål om betaling? Kontakt oss på{" "}

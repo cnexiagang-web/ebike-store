@@ -3,7 +3,7 @@ import Link from "next/link";
 import {
   ArrowRight,
   CheckCircle2,
-  CreditCard,
+  Banknote,
   RotateCcw,
   ShieldCheck,
   Sparkles,
@@ -102,7 +102,7 @@ export default async function HomePage() {
             name: "Hvilke betalingsmåter godtar dere?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Vi tilbyr sikker og kryptert nettbetaling via Stripe med Visa, Mastercard, Apple Pay og Google Pay (0 kr i betalingsgebyr). Alle betalinger er beskyttet med TLS/SSL-kryptering og 3D Secure. Vi lagrer aldri kortinformasjonen din.",
+              text: "Vi tilbyr kontant betaling ved levering (oppkrav). Du betaler ingenting på nett – hele beløpet betales kontant til sjåføren når elsykkelen leveres. 0 kr i gebyr.",
             },
           },
           {
@@ -180,10 +180,10 @@ export default async function HomePage() {
               <p className="mt-5 text-base leading-relaxed text-sf-on-dark-muted sm:text-lg">
                 Hos {STORE_CONFIG.brandName} finner du 250W elsykler godkjent
                 for norsk vei: bysykler, terrengsykler, fatbikes,
-                sammenleggbare elsykler, lastesykler og hybrid. Betal enkelt og
-                trygt med{" "}
+                sammenleggbare elsykler, lastesykler og hybrid. Ingen
+                forhåndsbetaling –{" "}
                 <strong className="font-semibold text-white">
-                  Visa, Mastercard, Apple Pay eller Google Pay
+                  du betaler kontant ved levering
                 </strong>{" "}
                 (0 kr i gebyr og gratis frakt).
               </p>
@@ -211,7 +211,7 @@ export default async function HomePage() {
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircle2 className="h-4 w-4 text-sf-accent-on-dark" />
-                  Kryptert Stripe-betaling
+                  Betal ved levering
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircle2 className="h-4 w-4 text-sf-accent-on-dark" />
@@ -247,14 +247,14 @@ export default async function HomePage() {
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <CreditCard className="mt-0.5 h-5 w-5 shrink-0 text-sf-accent-on-dark" />
+              <Banknote className="mt-0.5 h-5 w-5 shrink-0 text-sf-accent-on-dark" />
               <div>
                 <h2 className="text-sm font-semibold text-white">
-                  Sikker kort- &amp; mobilbetaling
+                  Kontant ved levering
                 </h2>
                 <p className="mt-1 text-xs text-sf-on-dark-muted">
-                  Visa, Mastercard, Apple Pay &amp; Google Pay via Stripe. 0 kr
-                  gebyr.
+                  Ingen forhåndsbetaling – betal sjåføren når sykkelen
+                  kommer. 0 kr gebyr.
                 </p>
               </div>
             </div>
@@ -265,7 +265,7 @@ export default async function HomePage() {
                   {STORE_CONFIG.returns.returnWindowDays} dagers returrett
                 </h2>
                 <p className="mt-1 text-xs text-sf-on-dark-muted">
-                  0 kr returgebyr. Refusjon til opprinnelig betalingsmåte innen{" "}
+                  0 kr returgebyr. Refusjon via bankoverføring innen{" "}
                   {STORE_CONFIG.returns.refundProcessingDays} virkedager.
                 </p>
               </div>
@@ -389,8 +389,8 @@ export default async function HomePage() {
               Enkel og trygg bestilling i hele Norge
             </h2>
             <p className="mt-2 text-sm text-sf-muted">
-              Hos {STORE_CONFIG.brandName} handler du trygt med kryptert
-              Stripe-betaling, tydelige priser inkl. 25 % mva og gratis frakt.
+              Hos {STORE_CONFIG.brandName} handler du trygt med betaling ved
+              levering, tydelige priser inkl. 25 % mva og gratis frakt.
             </p>
           </div>
 
@@ -401,8 +401,8 @@ export default async function HomePage() {
                 desc: `Utforsk våre ${CATEGORIES.length} kategorier med elsykler, legg sykkelen i handlekurven og gå videre til kassen. Alle priser inkluderer 25 % mva og gratis frakt.`,
               },
               {
-                step: "2. Sikker betaling via Stripe",
-                desc: "Betal trygt med Visa, Mastercard, Apple Pay eller Google Pay (0 kr gebyr). Betalingen er beskyttet med TLS/SSL-kryptering og 3D Secure.",
+                step: "2. Bekreft bestillingen – ingen forhåndsbetaling",
+                desc: "Fyll inn leveringsadresse og telefonnummer og bekreft bestillingen. Du betaler kontant til sjåføren ved levering (0 kr gebyr).",
               },
               {
                 step: "3. Rask og sporet levering",

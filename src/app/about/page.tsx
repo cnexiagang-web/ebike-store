@@ -39,10 +39,10 @@ export default function AboutPage() {
         </p>
         <p>
           For å gi kundene våre en enkel og trygg handleopplevelse tilbyr vi{" "}
-          <strong>{STORE_CONFIG.payment.methodLabel}</strong> gjennom Stripe
-          med {STORE_CONFIG.payment.fee} kr i betalingsgebyr og gratis frakt i
-          hele Fastlands-Norge. Du mottar kvittering på e-post med en gang og
-          følger sendingen med sporing helt frem.
+          <strong>{STORE_CONFIG.payment.methodLabel}</strong> med{" "}
+          {STORE_CONFIG.payment.fee} kr i gebyr og gratis frakt i hele
+          Fastlands-Norge. Du mottar ordrebekreftelse på e-post med en gang og
+          betaler først når sykkelen er levert.
         </p>
       </div>
 

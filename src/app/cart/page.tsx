@@ -33,7 +33,7 @@ export default function CartPage() {
         </h1>
         <p className="mt-2 text-sm text-sf-muted">
           Utforsk vårt utvalg av elsykler for by, terreng og frakt med
-          gratis frakt i hele Norge og sikker betaling via Stripe.
+          gratis frakt i hele Norge og betaling kontant ved levering.
         </p>
         <Link
           href="/shop"
@@ -165,8 +165,8 @@ export default function CartPage() {
           </dl>
 
           <p className="mt-4 rounded-lg border border-sf-secondary/30 bg-sf-secondary-soft p-3 text-xs text-sf-ink">
-            <strong>Sikker betaling:</strong> {STORE_CONFIG.payment.methodLabel}{" "}
-            via Stripe. 0 kr i gebyr.
+            <strong>Betaling:</strong> {STORE_CONFIG.payment.methodLabel}{" "}
+            – du betaler først når varen leveres. 0 kr i gebyr.
           </p>
 
           <Link

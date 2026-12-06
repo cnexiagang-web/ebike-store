@@ -63,6 +63,17 @@ export async function recordOrder(stripe, session) {
   return order;
 }
 
+// Cash-on-delivery order (no online payment). Amounts in øre like Stripe orders.
+export async function createCodOrder(order) {
+  const db = redis();
+  if (!db) throw new Error('Ordredatabasen er ikke tilkoblet.');
+  const created = await db.set(`order:${order.id}`, JSON.stringify(order), { nx: true });
+  if (!created) throw new Error('Ordren finnes allerede.');
+  await db.zadd('orders', { score: order.created, member: order.id });
+  await decrementStock(order.items);
+  return order;
+}
+
 // Pulls completed checkouts from Stripe that are not in Redis yet.
 export async function syncOrders({ max = 300, force = false } = {}) {
   const db = redis();

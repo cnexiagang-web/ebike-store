@@ -33,7 +33,7 @@ interface ConfirmedOrder {
 
 function OrderConfirmationContent() {
   const searchParams = useSearchParams();
-  const sessionId = searchParams.get("session_id");
+  const sessionId = searchParams.get("order");
   const { clearCart } = useCart();
 
   const [loading, setLoading] = useState(Boolean(sessionId));
@@ -48,13 +48,15 @@ function OrderConfirmationContent() {
     }
 
     let active = true;
-    fetch(`/api/checkout/confirm?session_id=${encodeURIComponent(sessionId)}`)
-      .then(async (res) => {
-        const data = await res.json();
-        if (!res.ok || !data.ok) {
-          throw new Error(data.error || "Kunne ikke bekrefte bestillingen.");
+    Promise.resolve()
+      .then(() => {
+        const raw = sessionStorage.getItem(`cod-order-${sessionId}`);
+        if (!raw) {
+          throw new Error(
+            `Bestilling #${sessionId} er mottatt. Ordrebekreftelsen er sendt på e-post.`
+          );
         }
-        return data.order as ConfirmedOrder;
+        return JSON.parse(raw) as ConfirmedOrder;
       })
       .then((confirmed) => {
         if (!active) return;
@@ -104,7 +106,7 @@ function OrderConfirmationContent() {
   if (loading) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-20 text-center text-sm text-sf-muted">
-        Bekrefter betalingen din…
+        Laster ordrebekreftelsen…
       </div>
     );
   }
@@ -116,19 +118,19 @@ function OrderConfirmationContent() {
           <div className="flex items-center gap-3 text-amber-900">
             <AlertCircle className="h-7 w-7 text-amber-700" />
             <h1 className="text-xl font-bold">
-              Kunne ikke hente ordrebekreftelse
+              Bestilling mottatt
             </h1>
           </div>
           <p className="mt-3 text-sm text-amber-900">{error}</p>
           <p className="mt-2 text-sm text-amber-900">
-            Kontakt oss gjerne på{" "}
+            Spørsmål? Kontakt oss på{" "}
             <a
               href={`mailto:${STORE_CONFIG.supportEmail}`}
               className="font-semibold underline"
             >
               {STORE_CONFIG.supportEmail}
-            </a>{" "}
-            hvis beløpet er trukket.
+            </a>
+            .
           </p>
           <div className="mt-6 flex gap-3">
             <Link
@@ -150,7 +152,7 @@ function OrderConfirmationContent() {
           <CheckCircle2 className="h-9 w-9 text-sf-secondary" />
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-sf-secondary">
-              Betaling bekreftet
+              Betaling ved levering
             </p>
             <h1 className="text-2xl font-bold text-sf-ink">
               Takk for din bestilling!
@@ -171,9 +173,10 @@ function OrderConfirmationContent() {
           <div className="flex items-start gap-2.5">
             <Mail className="mt-0.5 h-4 w-4 shrink-0 text-sf-secondary" />
             <p>
-              Kvittering og ordrebekreftelse sendes til{" "}
-              <strong>{order?.email || "din e-postadresse"}</strong>. Du mottar
-              også sporingsnummer så snart pakken sendes. Spørsmål? Kontakt{" "}
+              Ordrebekreftelse sendes til{" "}
+              <strong>{order?.email || "din e-postadresse"}</strong>. Du betaler{" "}
+              <strong>{order ? formatPrice(order.total) : "totalbeløpet"}</strong>{" "}
+              kontant til sjåføren ved levering. Spørsmål? Kontakt{" "}
               <a
                 href={`mailto:${STORE_CONFIG.supportEmail}`}
                 className="font-medium text-sf-accent-text underline"
@@ -225,7 +228,7 @@ function OrderConfirmationContent() {
                 </dd>
               </div>
               <div className="flex justify-between border-t border-sf-border pt-2 text-base font-bold text-sf-ink">
-                <dt>Totalt betalt (inkl. 25 % mva)</dt>
+                <dt>Å betale ved levering (inkl. 25 % mva)</dt>
                 <dd>{formatPrice(order.total)}</dd>
               </div>
             </dl>

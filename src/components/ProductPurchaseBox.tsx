@@ -475,34 +475,13 @@ export function ProductInteractiveView({
         {/* Payment Badges Row */}
         <div className="space-y-2 pt-1">
           <div className="flex flex-wrap items-center gap-2">
-            {/* VISA */}
-            <span className="inline-flex h-7 items-center rounded border border-sf-border bg-sf-surface px-2.5 text-[11px] font-black italic tracking-tight text-[#1a1f71] shadow-sm">
-              VISA
-            </span>
-            {/* Mastercard */}
-            <span
-              className="inline-flex h-7 items-center rounded border border-sf-border bg-sf-surface px-2 shadow-sm"
-              aria-label="Mastercard"
-            >
-              <span className="inline-block h-3.5 w-3.5 rounded-full bg-[#eb001b]" />
-              <span className="-ml-1.5 inline-block h-3.5 w-3.5 rounded-full bg-[#f79e1b]/90" />
-            </span>
-            {/* Apple Pay */}
-            <span className="inline-flex h-7 items-center rounded border border-sf-border bg-sf-surface px-2.5 text-[11px] font-semibold tracking-tight text-sf-ink shadow-sm">
-              Apple Pay
-            </span>
-            {/* Google Pay */}
-            <span className="inline-flex h-7 items-center rounded border border-sf-border bg-sf-surface px-2.5 text-[11px] font-semibold tracking-tight text-sf-ink shadow-sm">
-              Google Pay
-            </span>
-            {/* Stripe */}
-            <span className="inline-flex h-7 items-center rounded bg-[#635bff] px-2.5 text-[11px] font-extrabold lowercase tracking-tight text-white shadow-sm">
-              stripe
+            <span className="inline-flex h-7 items-center rounded border border-sf-secondary/40 bg-sf-secondary-soft px-2.5 text-[11px] font-bold tracking-tight text-sf-secondary shadow-sm">
+              💵 Kontant ved levering
             </span>
           </div>
           <p className="text-xs text-sf-muted">
-            Betaling kryptert via Stripe · Visa, Mastercard, Apple Pay &amp;
-            Google Pay (0 kr gebyr)
+            Betal kontant til sjåføren når sykkelen leveres · Ingen
+            forhåndsbetaling (0 kr gebyr)
           </p>
         </div>
 
@@ -531,9 +510,9 @@ export function ProductInteractiveView({
               <Check className="mt-0.5 h-4 w-4 shrink-0 text-sf-secondary" />
               <span>
                 <strong className="font-semibold text-sf-ink">
-                  Kryptert betaling
+                  Betal ved levering
                 </strong>{" "}
-                via Stripe – vi ser aldri kortopplysningene dine
+                – kontant til sjåføren, ingen kortopplysninger på nett
               </span>
             </li>
             <li className="flex items-start gap-2">

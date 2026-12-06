@@ -363,7 +363,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             <ul className="mt-4 space-y-3 text-sm text-sf-ink">
               {[
                 "Gratis frakt i hele Fastlands-Norge (0 kr)",
-                "Sikker betaling med Visa, Mastercard, Apple Pay & Google Pay (0 kr gebyr)",
+                "Betal kontant ved levering – ingen forhåndsbetaling (0 kr gebyr)",
                 `${STORE_CONFIG.returns.returnWindowDays} dagers åpent kjøp og enkel retur`,
                 "25 % norsk mva inkludert i prisen",
                 "Helt ny vare i forseglet originalemballasje",

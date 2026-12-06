@@ -7,7 +7,7 @@ import { STORE_CONFIG } from "@/config/store";
 const FAQ_ITEMS = [
   {
     q: "Hvilke betalingsmåter godtar dere?",
-    a: "Vi tilbyr sikker og kryptert nettbetaling via Stripe med Visa, Mastercard, Apple Pay og Google Pay (0 kr i betalingsgebyr). Alle betalinger er beskyttet med TLS/SSL-kryptering og 3D Secure. Vi lagrer aldri kortinformasjonen din.",
+    a: "Vi tilbyr kontant betaling ved levering (oppkrav). Du betaler ingenting på nett – hele beløpet betales kontant til sjåføren når elsykkelen leveres. 0 kr i gebyr.",
   },
   {
     q: "Hvordan leveres elsyklene?",

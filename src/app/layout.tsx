@@ -11,7 +11,7 @@ const inter = Inter({ subsets: ["latin"] });
 
 const DEFAULT_TITLE = `${STORE_CONFIG.brandName} | Elsykler i Norge – by, terreng, fatbike og lastesykkel`;
 const DEFAULT_DESCRIPTION =
-  "Kjøp 250W elsykler godkjent for norsk vei – bysykler, terrengsykler, fatbikes, sammenleggbare elsykler, lastesykler og hybrid – med gratis levering, 30 dagers returrett og sikker betaling med Visa, Mastercard, Apple Pay og Google Pay.";
+  "Kjøp 250W elsykler godkjent for norsk vei – bysykler, terrengsykler, fatbikes, sammenleggbare elsykler, lastesykler og hybrid – med gratis levering, 30 dagers returrett og betaling kontant ved levering.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(STORE_CONFIG.siteUrl),
@@ -79,7 +79,9 @@ export default async function RootLayout({
 }>) {
   const settings = await getSettings().catch(() => null);
   const announcement =
-    typeof settings?.announcement === "string" && settings.announcement.trim()
+    typeof settings?.announcement === "string" &&
+    settings.announcement.trim() &&
+    !/apple pay|google pay|visa|mastercard|kort/i.test(settings.announcement)
       ? settings.announcement.trim()
       : undefined;
 

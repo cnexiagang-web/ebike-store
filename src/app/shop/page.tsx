@@ -72,7 +72,7 @@ export async function generateMetadata({
   if (matchedBrand) {
     const count = products.filter((p) => p.brand === matchedBrand).length;
     const title = `${matchedBrand} (${count}) – Produkter med gratis frakt`;
-    const description = `Utforsk ${count} originale produkter fra ${matchedBrand} hos ${STORE_CONFIG.brandName}. Gratis frakt i hele Norge og sikker betaling med kort, Apple Pay og Google Pay.`;
+    const description = `Utforsk ${count} originale produkter fra ${matchedBrand} hos ${STORE_CONFIG.brandName}. Gratis frakt i hele Norge og betaling ved levering.`;
     const canonical = `/shop?brand=${encodeURIComponent(matchedBrand)}`;
     return {
       title,
@@ -95,7 +95,7 @@ export async function generateMetadata({
   }
 
   const title = `Alle produkter (${products.length})`;
-  const description = `Se alle ${products.length} elsykler – bysykler, terrengsykler, fatbikes, sammenleggbare, lastesykler og hybrid – hos ${STORE_CONFIG.brandName}. Gratis levering i Norge og sikker betaling med kort, Apple Pay og Google Pay.`;
+  const description = `Se alle ${products.length} elsykler – bysykler, terrengsykler, fatbikes, sammenleggbare, lastesykler og hybrid – hos ${STORE_CONFIG.brandName}. Gratis levering i Norge og betaling kontant ved levering.`;
   return {
     title,
     description,
@@ -230,9 +230,8 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
             : matchedBrand
             ? `Originale produkter fra ${matchedBrand}. `
             : `250W elsykler godkjent for norsk vei – for by, terreng, snø og frakt. `}
-          Prisene inkluderer 25 % mva, gratis frakt i hele Norge og sikker
-          betaling via Stripe (Visa, Mastercard, Apple Pay og Google Pay – 0 kr i
-          gebyr).
+          Prisene inkluderer 25 % mva, gratis frakt i hele Norge og
+          betaling kontant ved levering (0 kr i gebyr).
         </p>
       </div>
 

@@ -161,7 +161,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
             </div>
 
             <p className="mt-2.5 text-xs text-sf-muted">
-              {STORE_CONFIG.payment.shortLabel} · Visa, Mastercard, Apple Pay &amp; Google Pay
+              {STORE_CONFIG.payment.shortLabel} · Kontant til sjåføren, 0 kr gebyr
             </p>
 
             <div className="mt-4 grid grid-cols-2 gap-2.5">
