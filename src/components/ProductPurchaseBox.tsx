@@ -480,7 +480,7 @@ export function ProductInteractiveView({
             </span>
           </div>
           <p className="text-xs text-sf-muted">
-            Betal kontant til sjåføren når sykkelen leveres · Ingen
+            Betal kontant til sjåføren når bordet leveres · Ingen
             forhåndsbetaling (0 kr gebyr)
           </p>
         </div>

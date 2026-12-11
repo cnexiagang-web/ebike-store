@@ -21,8 +21,8 @@ export function Footer() {
               <span>{STORE_CONFIG.brandName}</span>
             </Link>
             <p className="text-sm leading-relaxed text-sf-on-dark-muted">
-              Norsk nettbutikk for 250W elsykler godkjent for norsk vei –
-              bysykler, terrengsykler, fatbikes og lastesykler. Alle priser
+              Norsk nettbutikk for gamingbord, hjørnebord, elektriske
+              hev/senk-bord og skrivebord – på lager i Norge. Alle priser
               inkluderer 25 % mva og gratis levering i hele Norge.
             </p>
             <div className="inline-flex items-center gap-2 rounded-md border border-white/15 bg-sf-primary-hover px-3 py-2 text-xs text-sf-accent-on-dark">
@@ -94,18 +94,18 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/shop?category=bysykler" className="hover:text-white">
-                  Bysykler
+                <Link href="/shop?category=gamingbord" className="hover:text-white">
+                  Gamingbord
                 </Link>
               </li>
               <li>
-                <Link href="/shop?category=terrengsykler" className="hover:text-white">
-                  Terrengsykler
+                <Link href="/shop?category=hjornebord" className="hover:text-white">
+                  Hjørnebord
                 </Link>
               </li>
               <li>
-                <Link href="/shop?category=fatbike" className="hover:text-white">
-                  Fatbike &amp; Cruiser
+                <Link href="/shop?category=hev-senk" className="hover:text-white">
+                  Hev/senk-bord
                 </Link>
               </li>
               <li>

@@ -20,9 +20,9 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 
 export const revalidate = 300;
 
-const HOME_TITLE = `${STORE_CONFIG.brandName} | Elsykler i Norge – by, terreng, fatbike og lastesykkel`;
+const HOME_TITLE = `${STORE_CONFIG.brandName} | Gamingbord og hev/senk-bord i Norge`;
 const HOME_DESCRIPTION =
-  "Kjøp 250W elsykler godkjent for norsk vei: bysykler, terrengsykler, fatbikes, sammenleggbare elsykler, lastesykler og hybrid. Gratis frakt i hele Norge og 30 dagers åpent kjøp.";
+  "Kjøp gamingbord, hjørnebord, elektriske hev/senk-bord og skrivebord på lager i Norge. Gratis frakt i hele Norge, betaling kontant ved levering og 30 dagers åpent kjøp.";
 
 export const metadata: Metadata = {
   title: { absolute: HOME_TITLE },
@@ -44,12 +44,10 @@ export const metadata: Metadata = {
 };
 
 const FEATURED_CATEGORY_IDS: ProductCategory[] = [
-  "bysykler",
-  "terrengsykler",
-  "fatbike",
-  "hybrid",
-  "sammenleggbare",
-  "lastesykler",
+  "gamingbord",
+  "hjornebord",
+  "hev-senk",
+  "skrivebord",
 ];
 
 export default async function HomePage() {
@@ -102,23 +100,23 @@ export default async function HomePage() {
             name: "Hvilke betalingsmåter godtar dere?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Vi tilbyr kontant betaling ved levering (oppkrav). Du betaler ingenting på nett – hele beløpet betales kontant til sjåføren når elsykkelen leveres. 0 kr i gebyr.",
+              text: "Vi tilbyr kontant betaling ved levering (oppkrav). Du betaler ingenting på nett – hele beløpet betales kontant til sjåføren når bordet leveres. 0 kr i gebyr.",
             },
           },
           {
             "@type": "Question",
-            name: "Hvordan leveres elsyklene?",
+            name: "Hvordan leveres bordene?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Frakt er gratis (0 kr) i hele Fastlands-Norge. Elsyklene leveres 85 % ferdigmontert i solid emballasje som stykkgods/hjemlevering med sporingsnummer. Transportøren kontakter deg på forhånd for å avtale tidspunkt. Du monterer styre, pedaler og forhjul på ca. 20–30 minutter med medfølgende verktøy.",
+              text: "Alle bord er på lager i Norge, og frakt er gratis (0 kr) i hele Fastlands-Norge. Bordene leveres flatpakket i solid emballasje med verktøy og monteringsanvisning. Større bord sendes som stykkgods/hjemlevering med sporingsnummer, og transportøren varsler deg på forhånd.",
             },
           },
           {
             "@type": "Question",
-            name: "Er elsyklene lovlige på norsk vei?",
+            name: "Er bordene vanskelige å montere?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Ja. Alle elsykler har 250W motor med pedalassistanse opptil 25 km/t og følger EN 15194. De regnes dermed som vanlige sykler i Norge og krever verken registrering, forsikring eller førerkort.",
+              text: "Nei. Alle bord leveres med nødvendig verktøy og en trinnvis monteringsanvisning. De fleste bord monteres av én til to personer. Elektriske hev/senk-bord kobles til en vanlig 230 V stikkontakt.",
             },
           },
           {
@@ -126,7 +124,7 @@ export default async function HomePage() {
             name: "Hva skjer hvis jeg angrer eller ønsker å returnere en vare?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: `Du har ${STORE_CONFIG.returns.returnWindowDays} dagers åpent kjøp og 0 kr i returgebyr. Send oss en e-post på ${STORE_CONFIG.supportEmail} med ordrenummeret ditt. Når returen er mottatt og kontrollert, tilbakebetaler vi hele beløpet til din opprinnelige betalingsmåte innen ${STORE_CONFIG.returns.refundProcessingDays} virkedager.`,
+              text: `Du har ${STORE_CONFIG.returns.returnWindowDays} dagers åpent kjøp og 0 kr i returgebyr. Send oss en e-post på ${STORE_CONFIG.supportEmail} med ordrenummeret ditt. Når returen er mottatt og kontrollert, tilbakebetaler vi hele beløpet via ${STORE_CONFIG.returns.refundMethod} innen ${STORE_CONFIG.returns.refundProcessingDays} virkedager.`,
             },
           },
           {
@@ -171,21 +169,21 @@ export default async function HomePage() {
             <div className="lg:col-span-6">
               <p className="inline-flex items-center gap-2 rounded-full border border-sf-accent-on-dark/35 bg-sf-accent-on-dark/10 px-3.5 py-1 text-xs font-semibold text-sf-accent-on-dark">
                 <Sparkles className="h-3.5 w-3.5" />
-                {products.length} elsykler på lager · {CATEGORIES.length}{" "}
+                {products.length} bord på lager i Norge · {CATEGORIES.length}{" "}
                 kategorier
               </p>
               <h1 className="mt-5 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:leading-[1.1]">
-                Elsykler for norske veier — gratis levering i hele Norge.
+                Gamingbord og hev/senk-bord — på lager i Norge.
               </h1>
               <p className="mt-5 text-base leading-relaxed text-sf-on-dark-muted sm:text-lg">
-                Hos {STORE_CONFIG.brandName} finner du 250W elsykler godkjent
-                for norsk vei: bysykler, terrengsykler, fatbikes,
-                sammenleggbare elsykler, lastesykler og hybrid. Ingen
+                Hos {STORE_CONFIG.brandName} finner du gamingbord med LED-lys,
+                romslige hjørnebord, elektriske hev/senk-bord og stilrene
+                skrivebord. Gratis frakt i hele Norge og ingen
                 forhåndsbetaling –{" "}
                 <strong className="font-semibold text-white">
                   du betaler kontant ved levering
                 </strong>{" "}
-                (0 kr i gebyr og gratis frakt).
+                (0 kr i gebyr).
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3.5">
@@ -193,7 +191,7 @@ export default async function HomePage() {
                   href="#alle-produkter"
                   className="inline-flex items-center gap-2 rounded-xl bg-sf-hero-cta px-6 py-3.5 text-sm font-semibold text-sf-primary shadow-lg shadow-black/25 transition-all hover:bg-sf-accent-on-dark"
                 >
-                  Utforsk alle {products.length} elsykler
+                  Se alle {products.length} bord
                   <ArrowRight className="h-4 w-4" />
                 </a>
                 <Link
@@ -253,7 +251,7 @@ export default async function HomePage() {
                   Kontant ved levering
                 </h2>
                 <p className="mt-1 text-xs text-sf-on-dark-muted">
-                  Ingen forhåndsbetaling – betal sjåføren når sykkelen
+                  Ingen forhåndsbetaling – betal sjåføren når bordet
                   kommer. 0 kr gebyr.
                 </p>
               </div>
@@ -274,10 +272,10 @@ export default async function HomePage() {
               <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-sf-accent-on-dark" />
               <div>
                 <h2 className="text-sm font-semibold text-white">
-                  EN 15194 · Norsk garanti
+                  På lager i Norge · Norsk garanti
                 </h2>
                 <p className="mt-1 text-xs text-sf-on-dark-muted">
-                  250W / 25 km/t – lovlig på norsk vei. 2 års garanti og norsk
+                  Sendes fra norsk lager. 2 års garanti og norsk
                   reklamasjonsrett.
                 </p>
               </div>
@@ -398,7 +396,7 @@ export default async function HomePage() {
             {[
               {
                 step: "1. Velg produkter",
-                desc: `Utforsk våre ${CATEGORIES.length} kategorier med elsykler, legg sykkelen i handlekurven og gå videre til kassen. Alle priser inkluderer 25 % mva og gratis frakt.`,
+                desc: `Utforsk våre ${CATEGORIES.length} kategorier med gamingbord, hjørnebord, hev/senk-bord og skrivebord, legg bordet i handlekurven og gå videre til kassen. Alle priser inkluderer 25 % mva og gratis frakt.`,
               },
               {
                 step: "2. Bekreft bestillingen – ingen forhåndsbetaling",
@@ -406,7 +404,7 @@ export default async function HomePage() {
               },
               {
                 step: "3. Rask og sporet levering",
-                desc: `Vi sender innen ${STORE_CONFIG.shipping.handlingDaysMin}–${STORE_CONFIG.shipping.handlingDaysMax} virkedager (${STORE_CONFIG.shipping.transitDaysMin}–${STORE_CONFIG.shipping.transitDaysMax} virkedager leveringstid). Elsykler leveres som stykkgods og varsles på forhånd av transportør.`,
+                desc: `Vi sender fra vårt lager i Norge innen ${STORE_CONFIG.shipping.handlingDaysMin}–${STORE_CONFIG.shipping.handlingDaysMax} virkedager (${STORE_CONFIG.shipping.transitDaysMin}–${STORE_CONFIG.shipping.transitDaysMax} virkedager leveringstid). Du får sporingsnummer på e-post, og større bord varsles på forhånd av transportør.`,
               },
             ].map((item) => (
               <div

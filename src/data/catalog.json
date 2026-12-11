@@ -1,3151 +1,626 @@
 [
   {
-    "id": "EBK-01",
-    "sku": "EBK-01",
-    "mpn": "EBK-01-250",
-    "slug": "fjord-s1-250w-klassisk-bysykkel",
-    "title": "Renform Fjord S1 250W Klassisk Bysykkel",
-    "shortTagline": "Tidløs matt sort bysykkel med brune skinndetaljer, bagasjebrett og kraftig frontlykt.",
-    "description": "Renform Fjord S1 kombinerer klassisk skandinavisk design med moderne 250W krankmotor og integrert rammebatteri. Den matte sorte rammen med brun komfortsal og matchende holker gir et stilrent uttrykk, mens heldekkende skjermer, solid bagasjebrett og kraftig rund LED-frontlykt gjør sykkelen klar for norsk hverdagspendling året rundt.\n\nI esken: Renform Fjord S1 (85 % ferdigmontert), 36V 14Ah integrert batteri + 2 nøkler, 230V batterilader, Bagasjebrett, skjermer og integrert LED-frontlykt, Verktøysett og brukermanual på norsk.",
+    "id": "RF-GD01",
+    "sku": "RF-GD01",
+    "mpn": "RF-GD01",
+    "slug": "nova-l-formet-gamingbord-carbon-led",
+    "title": "Renform Nova L-formet gamingbord med LED-kant – Carbon sort",
+    "shortTagline": "Romslig L-formet gamingbord med carbon-mønstret plate, opplyst LED-kant, koppholder og headsetkrok.",
+    "description": "Renform Nova er et romslig L-formet gamingbord laget for oppsett med flere skjermer. Bordplaten har slitesterk carbon-mønstret overflate og en opplyst LED-kant som gir et rent og moderne uttrykk i gamingrommet.\n\nDen stabile stålrammen med Y-formede bein og justerbare føtter holder bordet stødig, selv på ujevnt gulv. En integrert koppholder og headsetkrok holder drikke og headset unna arbeidsflaten.\n\nBordet leveres flatpakket med verktøy og monteringsanvisning.",
     "highlights": [
-      "250W børsteløs krankmotor med 5 assistansenivåer (60 Nm)",
-      "36V 14Ah (504 Wh) integrert, låsbart litiumbatteri – 70–100 km rekkevidde",
-      "Hydrauliske skivebremser foran og bak (160 mm)",
-      "28 tommer punkteringsbeskyttede bydekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
+      "L-formet bordplate med god plass til flere skjermer",
+      "Opplyst LED-kant rundt bordplaten",
+      "Carbon-mønstret, ripebestandig overflate",
+      "Koppholder og headsetkrok inkludert",
+      "Stålramme med justerbare føtter"
     ],
     "brand": "Renform",
-    "category": "bysykler",
-    "productType": "Elsykler > Bysykler",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 18490,
+    "category": "hjornebord",
+    "productType": "Møbler > Gamingbord > Hjørnebord",
+    "googleProductCategory": "Furniture > Office Furniture > Desks",
+    "price": 2490,
     "compareAtPrice": null,
     "discountPercent": 0,
-    "color": "Matt Sort / Brun sal",
+    "color": "Sort carbon / cyan LED",
     "bulkyItem": true,
-    "weightKg": 22.4,
+    "weightKg": 28,
     "availability": "in_stock",
     "condition": "new",
     "identifierExists": false,
     "featured": true,
     "images": {
-      "primary": "/images/products/ebike-01.jpg",
+      "primary": "/images/products/nova-l-formet-gamingbord-carbon-led-1.jpg",
       "gallery": [
-        "/images/products/ebike-01.jpg"
+        "/images/products/nova-l-formet-gamingbord-carbon-led-1.jpg",
+        "/images/products/nova-l-formet-gamingbord-carbon-led-2.jpg",
+        "/images/products/nova-l-formet-gamingbord-carbon-led-3.jpg"
       ]
     },
     "specifications": {
-      "Motor": "250W børsteløs krankmotor med 5 assistansenivåer (60 Nm)",
-      "Batteri": "36V 14Ah (504 Wh) integrert, låsbart litiumbatteri",
-      "Rekkevidde": "70–100 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "Hydrauliske skivebremser foran og bak (160 mm)",
-      "Hjulstørrelse": "28 tommer punkteringsbeskyttede bydekk",
-      "Ladetid": "4–5 timer med inkludert 230V lader",
-      "Rammestørrelse": "M/L (165–190 cm)",
-      "Maks belastning": "125 kg",
-      "Vekt": "22,4 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
+      "Bordtype": "L-formet hjørnebord",
+      "Mål (B × D)": "ca. 160 × 120 cm",
+      "Høyde": "ca. 75 cm",
+      "Bordplate": "Sponplate med carbon-mønstret overflate",
+      "Ramme": "Pulverlakkert stål",
+      "Belysning": "LED-kant",
+      "Tilbehør": "Koppholder og headsetkrok",
+      "Levering": "Flatpakket med verktøy og monteringsanvisning",
+      "Farge": "Sort carbon / cyan LED",
+      "Garanti": "2 års garanti og inntil 5 års reklamasjonsrett etter forbrukerkjøpsloven"
     },
     "options": [],
     "variants": [
       {
-        "id": "EBK-01",
-        "sku": "EBK-01",
+        "id": "RF-GD01",
+        "sku": "RF-GD01",
         "title": "Standard",
-        "color": "Matt Sort / Brun sal",
-        "price": 18490,
+        "color": "Sort carbon / cyan LED",
+        "price": 2490,
         "compareAtPrice": null,
         "availability": "in_stock",
-        "image": "/images/products/ebike-01.jpg"
+        "image": "/images/products/nova-l-formet-gamingbord-carbon-led-1.jpg"
       }
     ]
   },
   {
-    "id": "EBK-02",
-    "sku": "EBK-02",
-    "mpn": "EBK-02-250",
-    "slug": "nordby-w1-250w-lavt-innsteg-bysykkel",
-    "title": "Renform Nordby W1 250W Lavt Innsteg Bysykkel",
-    "shortTagline": "Elegant perlehvit bysykkel med ekstra lavt innsteg, brune komfortdetaljer og naturgummidekk.",
-    "description": "Renform Nordby W1 er laget for enkel av- og påstigning og avslappet, oppreist sittestilling. Den perlehvite aluminiumsrammen med stilige dekk i naturgummi, brun sal og fargematchet bagasjebrett gjør hver sykkeltur til en glede i både by og nabolag.\n\nI esken: Renform Nordby W1 (85 % ferdigmontert), 36V 14Ah integrert batteri + 2 nøkler, 230V batterilader, Fargematchet bagasjebrett, skjermer og LED-lys, Verktøysett og brukermanual på norsk.",
+    "id": "RF-GD02",
+    "sku": "RF-GD02",
+    "mpn": "RF-GD02",
+    "slug": "apex-elektrisk-hev-senk-bord-hvit",
+    "title": "Renform Apex elektrisk hev/senk-bord – Hvit",
+    "shortTagline": "Elektrisk hev/senk-bord i hvitt med enkelt kontrollpanel – veksle enkelt mellom sittende og stående stilling.",
+    "description": "Renform Apex er et elektrisk hev/senk-bord i rent hvitt design som passer like godt til gaming som til hjemmekontor. Med kontrollpanelet under bordplaten justerer du høyden enkelt og veksler mellom sittende og stående arbeidsstilling.\n\nTeleskopbeina i stål og de brede føttene gir et stabilt bord i alle høyder, og den avrundede bordplaten gir et rolig og minimalistisk uttrykk.\n\nBordet leveres flatpakket med verktøy og monteringsanvisning.",
     "highlights": [
-      "250W stillegående børsteløs motor med dreiemomentsensor (55 Nm)",
-      "36V 14Ah (504 Wh) helintegrert, avtakbart batteri – 65–95 km rekkevidde",
-      "Hydrauliske skivebremser (160 mm)",
-      "28 tommer bydekk med lys sidevegg",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
+      "Elektrisk høydejustering med kontrollpanel",
+      "Veksle mellom sittende og stående stilling",
+      "Stabile teleskopbein i stål",
+      "Avrundede hjørner og hvit, matt bordplate",
+      "Passer til gaming og hjemmekontor"
     ],
     "brand": "Renform",
-    "category": "bysykler",
-    "productType": "Elsykler > Bysykler",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 17990,
+    "category": "hev-senk",
+    "productType": "Møbler > Gamingbord > Hev/senk-bord",
+    "googleProductCategory": "Furniture > Office Furniture > Desks",
+    "price": 3490,
     "compareAtPrice": null,
     "discountPercent": 0,
-    "color": "Perlehvit / Brun",
+    "color": "Hvit",
     "bulkyItem": true,
-    "weightKg": 22.8,
+    "weightKg": 30,
     "availability": "in_stock",
     "condition": "new",
     "identifierExists": false,
     "featured": true,
     "images": {
-      "primary": "/images/products/ebike-02.jpg",
+      "primary": "/images/products/apex-elektrisk-hev-senk-bord-hvit-1.jpg",
       "gallery": [
-        "/images/products/ebike-02.jpg"
+        "/images/products/apex-elektrisk-hev-senk-bord-hvit-1.jpg",
+        "/images/products/apex-elektrisk-hev-senk-bord-hvit-2.jpg",
+        "/images/products/apex-elektrisk-hev-senk-bord-hvit-3.jpg"
       ]
     },
     "specifications": {
-      "Motor": "250W stillegående børsteløs motor med dreiemomentsensor (55 Nm)",
-      "Batteri": "36V 14Ah (504 Wh) helintegrert, avtakbart batteri",
-      "Rekkevidde": "65–95 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "Hydrauliske skivebremser (160 mm)",
-      "Hjulstørrelse": "28 tommer bydekk med lys sidevegg",
-      "Ladetid": "4–5 timer",
-      "Rammestørrelse": "S/M (155–182 cm)",
-      "Maks belastning": "120 kg",
-      "Vekt": "22,8 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
+      "Bordtype": "Elektrisk hev/senk-bord",
+      "Mål (B × D)": "ca. 120 × 60 cm",
+      "Høydejustering": "Elektrisk, ca. 72–118 cm",
+      "Bordplate": "Hvit, matt overflate med avrundede hjørner",
+      "Ramme": "Pulverlakkert stål, teleskopbein",
+      "Strøm": "230 V",
+      "Levering": "Flatpakket med verktøy og monteringsanvisning",
+      "Farge": "Hvit",
+      "Garanti": "2 års garanti og inntil 5 års reklamasjonsrett etter forbrukerkjøpsloven"
     },
     "options": [],
     "variants": [
       {
-        "id": "EBK-02",
-        "sku": "EBK-02",
+        "id": "RF-GD02",
+        "sku": "RF-GD02",
         "title": "Standard",
-        "color": "Perlehvit / Brun",
-        "price": 17990,
+        "color": "Hvit",
+        "price": 3490,
         "compareAtPrice": null,
         "availability": "in_stock",
-        "image": "/images/products/ebike-02.jpg"
+        "image": "/images/products/apex-elektrisk-hev-senk-bord-hvit-1.jpg"
       }
     ]
   },
   {
-    "id": "EBK-03",
-    "sku": "EBK-03",
-    "mpn": "EBK-03-250",
-    "slug": "skagen-a1-250w-lettvekts-pendler",
-    "title": "Renform Skagen A1 250W Lettvekts Pendler",
-    "shortTagline": "Minimalistisk børstet sølv pendlersykkel med lav vekt og smidig kjørefølelse.",
-    "description": "Renform Skagen A1 er en slank og lett el-sykkel i børstet sølvaluminium for raske hverdagsreiser. Med presis giring, helintegrert batteri i underrøret og lav egenvekt på kun 18,9 kg er den enkel å bære i trapper og svært lettkjørt selv uten motorassistanse.\n\nI esken: Renform Skagen A1 (85 % ferdigmontert), 36V 12,8Ah integrert batteri + 2 nøkler, 230V hurtiglader, Heldekkende skjermer og integrert frontlykt, Verktøysett og brukermanual på norsk.",
+    "id": "RF-GD03",
+    "sku": "RF-GD03",
+    "mpn": "RF-GD03",
+    "slug": "titan-160-gamingbord-med-skjermhylle-sort",
+    "title": "Renform Titan 160 gamingbord med skjermhylle – Sort",
+    "shortTagline": "Bredt 160 cm gamingbord med skjermhylle i full lengde, kabelbrett og robust Z-ramme.",
+    "description": "Renform Titan 160 gir deg god plass til to skjermer, tastatur og mus. Skjermhyllen i full lengde løfter skjermene til en mer ergonomisk høyde og frigjør plass på bordplaten.\n\nUnder bordplaten sitter et kabelbrett som samler strømskinne og ledninger, slik at oppsettet blir ryddig. Den solide Z-rammen i stål gir god beinplass og et stabilt bord.\n\nBordet leveres flatpakket med verktøy og monteringsanvisning.",
     "highlights": [
-      "250W lettvekts krankmotor med dreiemomentsensor (50 Nm)",
-      "36V 12,8Ah (460 Wh) slankt integrert rammebatteri – 65–95 km rekkevidde",
-      "Hydrauliske skivebremser (160 mm)",
-      "28 tommer raske asfaltdekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
+      "Bred bordplate på ca. 160 cm",
+      "Skjermhylle i full lengde",
+      "Kabelbrett for ryddig oppsett",
+      "Robust Z-ramme i stål med god beinplass",
+      "Justerbare føtter"
     ],
     "brand": "Renform",
-    "category": "bysykler",
-    "productType": "Elsykler > Bysykler",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 19990,
+    "category": "gamingbord",
+    "productType": "Møbler > Gamingbord",
+    "googleProductCategory": "Furniture > Office Furniture > Desks",
+    "price": 2290,
     "compareAtPrice": null,
     "discountPercent": 0,
-    "color": "Børstet Sølv",
+    "color": "Sort",
     "bulkyItem": true,
-    "weightKg": 18.9,
-    "availability": "in_stock",
-    "condition": "new",
-    "identifierExists": false,
-    "featured": false,
-    "images": {
-      "primary": "/images/products/ebike-03.jpg",
-      "gallery": [
-        "/images/products/ebike-03.jpg"
-      ]
-    },
-    "specifications": {
-      "Motor": "250W lettvekts krankmotor med dreiemomentsensor (50 Nm)",
-      "Batteri": "36V 12,8Ah (460 Wh) slankt integrert rammebatteri",
-      "Rekkevidde": "65–95 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "Hydrauliske skivebremser (160 mm)",
-      "Hjulstørrelse": "28 tommer raske asfaltdekk",
-      "Ladetid": "3,5–4,5 timer",
-      "Rammestørrelse": "M/L (168–192 cm)",
-      "Maks belastning": "120 kg",
-      "Vekt": "18,9 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    },
-    "options": [],
-    "variants": [
-      {
-        "id": "EBK-03",
-        "sku": "EBK-03",
-        "title": "Standard",
-        "color": "Børstet Sølv",
-        "price": 19990,
-        "compareAtPrice": null,
-        "availability": "in_stock",
-        "image": "/images/products/ebike-03.jpg"
-      }
-    ]
-  },
-  {
-    "id": "EBK-04",
-    "sku": "EBK-04",
-    "mpn": "EBK-04-250",
-    "slug": "solvik-c1-250w-bysykkel-med-frontkurv",
-    "title": "Renform Solvik C1 250W Bysykkel med Frontkurv",
-    "shortTagline": "Praktisk marineblå bysykkel med romslig frontkurv, lavt innsteg og bagasjebrett.",
-    "description": "Renform Solvik C1 i dyp marineblå er den ideelle hverdagssykkelen for handel, ærend og bytur. Den solide frontkurven gir enkel tilgang til veske eller handleposer, mens det lave innsteget, brune komfortdetaljer og myk pedalassistanse sørger for bekymringsfri sykling.\n\nI esken: Renform Solvik C1 (85 % ferdigmontert), 36V 13Ah batteri + 2 nøkler, Solid frontkurv, bagasjebrett og skjermer, 230V batterilader, Verktøysett og brukermanual på norsk.",
-    "highlights": [
-      "250W børsteløs krankmotor (55 Nm)",
-      "36V 13Ah (468 Wh) integrert litiumbatteri – 60–90 km rekkevidde",
-      "Hydrauliske skivebremser (160 mm)",
-      "28 tommer kremfargede bydekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    ],
-    "brand": "Renform",
-    "category": "bysykler",
-    "productType": "Elsykler > Bysykler",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 16990,
-    "compareAtPrice": null,
-    "discountPercent": 0,
-    "color": "Marineblå / Brun",
-    "bulkyItem": true,
-    "weightKg": 23.6,
-    "availability": "in_stock",
-    "condition": "new",
-    "identifierExists": false,
-    "featured": false,
-    "images": {
-      "primary": "/images/products/ebike-04.jpg",
-      "gallery": [
-        "/images/products/ebike-04.jpg"
-      ]
-    },
-    "specifications": {
-      "Motor": "250W børsteløs krankmotor (55 Nm)",
-      "Batteri": "36V 13Ah (468 Wh) integrert litiumbatteri",
-      "Rekkevidde": "60–90 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "Hydrauliske skivebremser (160 mm)",
-      "Hjulstørrelse": "28 tommer kremfargede bydekk",
-      "Ladetid": "4–5 timer",
-      "Rammestørrelse": "S/M (155–183 cm)",
-      "Maks belastning": "125 kg",
-      "Vekt": "23,6 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    },
-    "options": [],
-    "variants": [
-      {
-        "id": "EBK-04",
-        "sku": "EBK-04",
-        "title": "Standard",
-        "color": "Marineblå / Brun",
-        "price": 16990,
-        "compareAtPrice": null,
-        "availability": "in_stock",
-        "image": "/images/products/ebike-04.jpg"
-      }
-    ]
-  },
-  {
-    "id": "EBK-05",
-    "sku": "EBK-05",
-    "mpn": "EBK-05-250",
-    "slug": "enga-g1-250w-komfort-bysykkel",
-    "title": "Renform Enga G1 250W Komfort Bysykkel",
-    "shortTagline": "Salviegrønn lavt-innsteg bysykkel med dempegaffel og stilrene skjermer.",
-    "description": "Renform Enga G1 skiller seg ut med sin delikate salviegrønne lakk, brune komfortsal og varmt kontrastdesign på skjermene. Dempegaffelen foran tar opp brostein og ujevn asfalt, mens 250W krankmotor og 522 Wh batteri gir lang rekkevidde på pendlerveien.\n\nI esken: Renform Enga G1 (85 % ferdigmontert), 36V 14,5Ah batteri + 2 nøkler, 230V batterilader, Bagasjebrett, skjermer og LED-lykter, Verktøysett og brukermanual på norsk.",
-    "highlights": [
-      "250W børsteløs krankmotor (60 Nm)",
-      "36V 14,5Ah (522 Wh) avtakbart rammebatteri – 70–100 km rekkevidde",
-      "Hydrauliske skivebremser (160 mm)",
-      "28 tommer allværs bydekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    ],
-    "brand": "Renform",
-    "category": "bysykler",
-    "productType": "Elsykler > Bysykler",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 18990,
-    "compareAtPrice": null,
-    "discountPercent": 0,
-    "color": "Salviegrønn / Brun",
-    "bulkyItem": true,
-    "weightKg": 23.2,
-    "availability": "in_stock",
-    "condition": "new",
-    "identifierExists": false,
-    "featured": false,
-    "images": {
-      "primary": "/images/products/ebike-05.jpg",
-      "gallery": [
-        "/images/products/ebike-05.jpg"
-      ]
-    },
-    "specifications": {
-      "Motor": "250W børsteløs krankmotor (60 Nm)",
-      "Batteri": "36V 14,5Ah (522 Wh) avtakbart rammebatteri",
-      "Rekkevidde": "70–100 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "Hydrauliske skivebremser (160 mm)",
-      "Hjulstørrelse": "28 tommer allværs bydekk",
-      "Ladetid": "4–5 timer",
-      "Rammestørrelse": "S/M (156–185 cm)",
-      "Maks belastning": "125 kg",
-      "Vekt": "23,2 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    },
-    "options": [],
-    "variants": [
-      {
-        "id": "EBK-05",
-        "sku": "EBK-05",
-        "title": "Standard",
-        "color": "Salviegrønn / Brun",
-        "price": 18990,
-        "compareAtPrice": null,
-        "availability": "in_stock",
-        "image": "/images/products/ebike-05.jpg"
-      }
-    ]
-  },
-  {
-    "id": "EBK-06",
-    "sku": "EBK-06",
-    "mpn": "EBK-06-250",
-    "slug": "varde-u1-250w-urban-pendler",
-    "title": "Renform Varde U1 250W Urban Pendler",
-    "shortTagline": "Robust grafittgrå urban el-sykkel med kraftig integrert batteri og presis styring.",
-    "description": "Renform Varde U1 er en moderne pendlermaskin i dyp grafittgrå. Den stive rammen med bredt integrert underrørsbatteri på 540 Wh, brede bydekk og solid bakre bagasjebrett er skreddersydd for helårspendlere som krever driftssikkerhet og kontroll.\n\nI esken: Renform Varde U1 (85 % ferdigmontert), 36V 15Ah batteri + 2 nøkler, 230V batterilader, Skjermer, bagasjebrett, støtte og LED-lykter, Verktøysett og brukermanual på norsk.",
-    "highlights": [
-      "250W kraftig krankmotor med dreiemomentsensor (65 Nm)",
-      "36V 15Ah (540 Wh) integrert litiumbatteri – 75–110 km rekkevidde",
-      "Hydrauliske skivebremser (180 mm / 160 mm)",
-      "27,5 tommer brede bydekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    ],
-    "brand": "Renform",
-    "category": "bysykler",
-    "productType": "Elsykler > Bysykler",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 20490,
-    "compareAtPrice": null,
-    "discountPercent": 0,
-    "color": "Grafittgrå",
-    "bulkyItem": true,
-    "weightKg": 21.8,
-    "availability": "in_stock",
-    "condition": "new",
-    "identifierExists": false,
-    "featured": false,
-    "images": {
-      "primary": "/images/products/ebike-06.jpg",
-      "gallery": [
-        "/images/products/ebike-06.jpg"
-      ]
-    },
-    "specifications": {
-      "Motor": "250W kraftig krankmotor med dreiemomentsensor (65 Nm)",
-      "Batteri": "36V 15Ah (540 Wh) integrert litiumbatteri",
-      "Rekkevidde": "75–110 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "Hydrauliske skivebremser (180 mm / 160 mm)",
-      "Hjulstørrelse": "27,5 tommer brede bydekk",
-      "Ladetid": "4–5 timer",
-      "Rammestørrelse": "M/L (168–192 cm)",
-      "Maks belastning": "130 kg",
-      "Vekt": "21,8 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    },
-    "options": [],
-    "variants": [
-      {
-        "id": "EBK-06",
-        "sku": "EBK-06",
-        "title": "Standard",
-        "color": "Grafittgrå",
-        "price": 20490,
-        "compareAtPrice": null,
-        "availability": "in_stock",
-        "image": "/images/products/ebike-06.jpg"
-      }
-    ]
-  },
-  {
-    "id": "EBK-07",
-    "sku": "EBK-07",
-    "mpn": "EBK-07-250",
-    "slug": "lysaker-l1-250w-lavt-innsteg-komfort",
-    "title": "Renform Lysaker L1 250W Lavt Innsteg Komfort",
-    "shortTagline": "Eksklusiv champagne-gull komfortsykkel med dempegaffel og lang rekkevidde.",
-    "description": "Renform Lysaker L1 byr på førsteklasses komfort i en varm champagne-gull utførelse med brune skinndetaljer. Den ergonomiske sittestillingen, dempede forgaffelen og det romslige 540 Wh-batteriet gjør den perfekt for både daglig pendling og lengre søndagsturer.\n\nI esken: Renform Lysaker L1 (85 % ferdigmontert), 36V 15Ah integrert batteri + 2 nøkler, 230V batterilader, Fargematchet bagasjebrett, skjermer og LED-lykt, Verktøysett og brukermanual på norsk.",
-    "highlights": [
-      "250W børsteløs krankmotor (60 Nm)",
-      "36V 15Ah (540 Wh) integrert, låsbart rammebatteri – 75–105 km rekkevidde",
-      "Hydrauliske skivebremser (160 mm)",
-      "28 tommer punkteringsbeskyttede komfortdekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    ],
-    "brand": "Renform",
-    "category": "bysykler",
-    "productType": "Elsykler > Bysykler",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 19490,
-    "compareAtPrice": null,
-    "discountPercent": 0,
-    "color": "Champagne Gull / Brun",
-    "bulkyItem": true,
-    "weightKg": 23.5,
-    "availability": "in_stock",
-    "condition": "new",
-    "identifierExists": false,
-    "featured": false,
-    "images": {
-      "primary": "/images/products/ebike-07.jpg",
-      "gallery": [
-        "/images/products/ebike-07.jpg"
-      ]
-    },
-    "specifications": {
-      "Motor": "250W børsteløs krankmotor (60 Nm)",
-      "Batteri": "36V 15Ah (540 Wh) integrert, låsbart rammebatteri",
-      "Rekkevidde": "75–105 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "Hydrauliske skivebremser (160 mm)",
-      "Hjulstørrelse": "28 tommer punkteringsbeskyttede komfortdekk",
-      "Ladetid": "4–5 timer",
-      "Rammestørrelse": "S/M (155–185 cm)",
-      "Maks belastning": "125 kg",
-      "Vekt": "23,5 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    },
-    "options": [],
-    "variants": [
-      {
-        "id": "EBK-07",
-        "sku": "EBK-07",
-        "title": "Standard",
-        "color": "Champagne Gull / Brun",
-        "price": 19490,
-        "compareAtPrice": null,
-        "availability": "in_stock",
-        "image": "/images/products/ebike-07.jpg"
-      }
-    ]
-  },
-  {
-    "id": "EBK-08",
-    "sku": "EBK-08",
-    "mpn": "EBK-08-250",
-    "slug": "oslo-stealth-250w-minimalist-bysykkel",
-    "title": "Renform Oslo Stealth 250W Minimalist Bysykkel",
-    "shortTagline": "Ultralett og stilren helsort bysykkel på 17,4 kg med vedlikeholdsvennlig drivverk.",
-    "description": "Renform Oslo Stealth er skapt for deg som elsker rent, kompromissløst design. Uten synlige kabler og med skjult batteri i underrøret ser den ut som en klassisk designsykkel, mens den stille 250W baknavmotoren gir rask akselerasjon gjennom bytrafikken.\n\nI esken: Renform Oslo Stealth (85 % ferdigmontert), 36V 10Ah integrert batteri, 230V kompaktlader, Integrert front- og baklykt samt pedaler, Verktøysett og brukermanual på norsk.",
-    "highlights": [
-      "250W kompakt børsteløs baknavmotor (45 Nm)",
-      "36V 10Ah (360 Wh) skjult integrert rammebatteri – 55–80 km rekkevidde",
-      "Hydrauliske skivebremser (160 mm)",
-      "28 tommer raske bydekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    ],
-    "brand": "Renform",
-    "category": "bysykler",
-    "productType": "Elsykler > Bysykler",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 16490,
-    "compareAtPrice": null,
-    "discountPercent": 0,
-    "color": "Matt Sort",
-    "bulkyItem": true,
-    "weightKg": 17.4,
-    "availability": "in_stock",
-    "condition": "new",
-    "identifierExists": false,
-    "featured": false,
-    "images": {
-      "primary": "/images/products/ebike-08.jpg",
-      "gallery": [
-        "/images/products/ebike-08.jpg"
-      ]
-    },
-    "specifications": {
-      "Motor": "250W kompakt børsteløs baknavmotor (45 Nm)",
-      "Batteri": "36V 10Ah (360 Wh) skjult integrert rammebatteri",
-      "Rekkevidde": "55–80 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "Hydrauliske skivebremser (160 mm)",
-      "Hjulstørrelse": "28 tommer raske bydekk",
-      "Ladetid": "3–4 timer",
-      "Rammestørrelse": "M/L (168–193 cm)",
-      "Maks belastning": "115 kg",
-      "Vekt": "17,4 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    },
-    "options": [],
-    "variants": [
-      {
-        "id": "EBK-08",
-        "sku": "EBK-08",
-        "title": "Standard",
-        "color": "Matt Sort",
-        "price": 16490,
-        "compareAtPrice": null,
-        "availability": "in_stock",
-        "image": "/images/products/ebike-08.jpg"
-      }
-    ]
-  },
-  {
-    "id": "EBK-09",
-    "sku": "EBK-09",
-    "mpn": "EBK-09-250",
-    "slug": "brygge-b1-250w-mid-step-pendler",
-    "title": "Renform Brygge B1 250W Mid-Step Pendler",
-    "shortTagline": "Frisk isblå metallic pendlersykkel med mid-step ramme og integrert bagasjebrett.",
-    "description": "Renform Brygge B1 har en balansert mid-step ramme i isblå metallic som forener stabilitet og lett påstigning. Komplett utstyrt med lakkert bagasjebrett, skjermer og driftssikker 250W krankmotor er dette en allsidig sykkel for hele familien.\n\nI esken: Renform Brygge B1 (85 % ferdigmontert), 36V 14Ah batteri + 2 nøkler, 230V batterilader, Lakkert bagasjebrett og skjermer, Verktøysett og brukermanual på norsk.",
-    "highlights": [
-      "250W børsteløs krankmotor (60 Nm)",
-      "36V 14Ah (504 Wh) helintegrert rammebatteri – 70–100 km rekkevidde",
-      "Hydrauliske skivebremser (160 mm)",
-      "28 tommer allværsdekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    ],
-    "brand": "Renform",
-    "category": "bysykler",
-    "productType": "Elsykler > Bysykler",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 19990,
-    "compareAtPrice": null,
-    "discountPercent": 0,
-    "color": "Isblå Metallic",
-    "bulkyItem": true,
-    "weightKg": 21.6,
-    "availability": "in_stock",
-    "condition": "new",
-    "identifierExists": false,
-    "featured": false,
-    "images": {
-      "primary": "/images/products/ebike-09.jpg",
-      "gallery": [
-        "/images/products/ebike-09.jpg"
-      ]
-    },
-    "specifications": {
-      "Motor": "250W børsteløs krankmotor (60 Nm)",
-      "Batteri": "36V 14Ah (504 Wh) helintegrert rammebatteri",
-      "Rekkevidde": "70–100 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "Hydrauliske skivebremser (160 mm)",
-      "Hjulstørrelse": "28 tommer allværsdekk",
-      "Ladetid": "4–5 timer",
-      "Rammestørrelse": "M/L (162–188 cm)",
-      "Maks belastning": "125 kg",
-      "Vekt": "21,6 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    },
-    "options": [],
-    "variants": [
-      {
-        "id": "EBK-09",
-        "sku": "EBK-09",
-        "title": "Standard",
-        "color": "Isblå Metallic",
-        "price": 19990,
-        "compareAtPrice": null,
-        "availability": "in_stock",
-        "image": "/images/products/ebike-09.jpg"
-      }
-    ]
-  },
-  {
-    "id": "EBK-10",
-    "sku": "EBK-10",
-    "mpn": "EBK-10-250",
-    "slug": "drammen-t1-250w-touring-bysykkel",
-    "title": "Renform Drammen T1 250W Touring Bysykkel",
-    "shortTagline": "Burgunder rød pendler- og tursykkel levert komplett med sideveske og stort batteri.",
-    "description": "Renform Drammen T1 i dyp burgunder rød er bygget for deg som pendler langt eller ønsker ekstra lastekapasitet. Med romslig 576 Wh batteri, justerbar styrestamme for ergonomisk sittestilling og inkludert vanntett sykkelveske på bagasjebrettet er du klar for både jobb og helgetur.\n\nI esken: Renform Drammen T1 (85 % ferdigmontert), 36V 16Ah batteri + 2 nøkler, Bagasjebrett med avtakbar sideveske, 230V batterilader, skjermer og LED-lykter, Verktøysett og brukermanual på norsk.",
-    "highlights": [
-      "250W børsteløs krankmotor (65 Nm)",
-      "36V 16Ah (576 Wh) integrert litiumbatteri – 80–115 km rekkevidde",
-      "Hydrauliske skivebremser (180 mm / 160 mm)",
-      "28 tommer forsterkede touringdekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    ],
-    "brand": "Renform",
-    "category": "bysykler",
-    "productType": "Elsykler > Bysykler",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 21490,
-    "compareAtPrice": null,
-    "discountPercent": 0,
-    "color": "Burgunder Rød",
-    "bulkyItem": true,
-    "weightKg": 23.8,
-    "availability": "in_stock",
-    "condition": "new",
-    "identifierExists": false,
-    "featured": false,
-    "images": {
-      "primary": "/images/products/ebike-10.jpg",
-      "gallery": [
-        "/images/products/ebike-10.jpg"
-      ]
-    },
-    "specifications": {
-      "Motor": "250W børsteløs krankmotor (65 Nm)",
-      "Batteri": "36V 16Ah (576 Wh) integrert litiumbatteri",
-      "Rekkevidde": "80–115 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "Hydrauliske skivebremser (180 mm / 160 mm)",
-      "Hjulstørrelse": "28 tommer forsterkede touringdekk",
-      "Ladetid": "4,5–5,5 timer",
-      "Rammestørrelse": "M/L (168–192 cm)",
-      "Maks belastning": "130 kg",
-      "Vekt": "23,8 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    },
-    "options": [],
-    "variants": [
-      {
-        "id": "EBK-10",
-        "sku": "EBK-10",
-        "title": "Standard",
-        "color": "Burgunder Rød",
-        "price": 21490,
-        "compareAtPrice": null,
-        "availability": "in_stock",
-        "image": "/images/products/ebike-10.jpg"
-      }
-    ]
-  },
-  {
-    "id": "EBK-11",
-    "sku": "EBK-11",
-    "mpn": "EBK-11-250",
-    "slug": "tind-x1-250w-fulldempet-karbon-emtb",
-    "title": "Renform Tind X1 250W Fulldempet Karbon e-MTB",
-    "shortTagline": "Toppmodell i karbon med fulldemping, gullbelagt dempegaffel og 720 Wh batteri.",
-    "description": "Renform Tind X1 er vår råeste fulldempede el-terrengsykkel for tekniske norske fjellstier. Den lette karbonrammen i matt sort, førsteklasses langvandrende demping, 85 Nm krankmotor og stort 720 Wh batteri gir eksepsjonell klatreevne og full kontroll i krevende utforkjøringer.\n\nI esken: Renform Tind X1 (85 % ferdigmontert), 36V 20Ah integrert batteri + 2 nøkler, 230V hurtiglader, Plattformpedaler, reflekser og ringeklokke, Verktøysett og brukermanual på norsk.",
-    "highlights": [
-      "250W høymoment krankmotor med dreiemomentsensor (85 Nm)",
-      "36V 20Ah (720 Wh) integrert rammebatteri – 80–130 km rekkevidde",
-      "4-stempels hydrauliske skivebremser (203 mm)",
-      "29 tommer grove terrengdekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    ],
-    "brand": "Renform",
-    "category": "terrengsykler",
-    "productType": "Elsykler > Terrengsykler",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 34990,
-    "compareAtPrice": null,
-    "discountPercent": 0,
-    "color": "Matt Sort / Gull",
-    "bulkyItem": true,
-    "weightKg": 22.1,
+    "weightKg": 26,
     "availability": "in_stock",
     "condition": "new",
     "identifierExists": false,
     "featured": true,
     "images": {
-      "primary": "/images/products/ebike-11.jpg",
+      "primary": "/images/products/titan-160-gamingbord-med-skjermhylle-sort-1.jpg",
       "gallery": [
-        "/images/products/ebike-11.jpg"
+        "/images/products/titan-160-gamingbord-med-skjermhylle-sort-1.jpg",
+        "/images/products/titan-160-gamingbord-med-skjermhylle-sort-2.jpg",
+        "/images/products/titan-160-gamingbord-med-skjermhylle-sort-3.jpg"
       ]
     },
     "specifications": {
-      "Motor": "250W høymoment krankmotor med dreiemomentsensor (85 Nm)",
-      "Batteri": "36V 20Ah (720 Wh) integrert rammebatteri",
-      "Rekkevidde": "80–130 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "4-stempels hydrauliske skivebremser (203 mm)",
-      "Hjulstørrelse": "29 tommer grove terrengdekk",
-      "Ladetid": "5–6 timer",
-      "Rammestørrelse": "M/L (170–194 cm)",
-      "Maks belastning": "135 kg",
-      "Vekt": "22,1 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
+      "Bordtype": "Gamingbord med skjermhylle",
+      "Mål (B × D)": "ca. 160 × 60 cm",
+      "Høyde": "ca. 75 cm (bordplate)",
+      "Bordplate": "Sort sponplate",
+      "Ramme": "Pulverlakkert stål, Z-ramme",
+      "Tilbehør": "Skjermhylle og kabelbrett",
+      "Levering": "Flatpakket med verktøy og monteringsanvisning",
+      "Farge": "Sort",
+      "Garanti": "2 års garanti og inntil 5 års reklamasjonsrett etter forbrukerkjøpsloven"
     },
     "options": [],
     "variants": [
       {
-        "id": "EBK-11",
-        "sku": "EBK-11",
+        "id": "RF-GD03",
+        "sku": "RF-GD03",
         "title": "Standard",
-        "color": "Matt Sort / Gull",
-        "price": 34990,
+        "color": "Sort",
+        "price": 2290,
         "compareAtPrice": null,
         "availability": "in_stock",
-        "image": "/images/products/ebike-11.jpg"
+        "image": "/images/products/titan-160-gamingbord-med-skjermhylle-sort-1.jpg"
       }
     ]
   },
   {
-    "id": "EBK-12",
-    "sku": "EBK-12",
-    "mpn": "EBK-12-250",
-    "slug": "jotun-e2-250w-fulldempet-stisykkel",
-    "title": "Renform Jotun E2 250W Fulldempet Stisykkel",
-    "shortTagline": "Lekende limegrønn og sort fulldemper med fjærdemper bak og 85 Nm krankmotor.",
-    "description": "Renform Jotun E2 er bygget for røffe skogsstier og raske utforkjøringer. Den aggressive rammegeometrien i limegrønn og sort, kombinert med responsiv bakre spiralfjærdemper og kraftige 29-tommers knastedekk, gir maksimal grep og sykkelglede i bratt norsk terreng.\n\nI esken: Renform Jotun E2 (85 % ferdigmontert), 36V 17,5Ah batteri + 2 nøkler, 230V batterilader, Pedaler, reflekser og ringeklokke, Verktøysett og brukermanual på norsk.",
+    "id": "RF-GD04",
+    "sku": "RF-GD04",
+    "mpn": "RF-GD04",
+    "slug": "vortex-gamingbord-rgb-carbon",
+    "title": "Renform Vortex gamingbord med RGB-lys – Carbon sort",
+    "shortTagline": "Kompakt gamingbord med RGB-lys under bordplaten, carbon-overflate, koppholder, headsetkrok og sidekurv.",
+    "description": "Renform Vortex er et kompakt gamingbord med RGB-belysning under bordplaten som gir et stemningsfullt lys i rommet. Den carbon-mønstrede overflaten med røde kanter fungerer fint som underlag for mus og tastatur.\n\nBordet har koppholder, headsetkrok og en praktisk sidekurv for kontrollere og tilbehør. Z-rammen i stål gir god beinplass og et stabilt oppsett.\n\nBordet leveres flatpakket med verktøy og monteringsanvisning.",
     "highlights": [
-      "250W krankmotor med dreiemomentsensor (85 Nm)",
-      "36V 17,5Ah (630 Wh) integrert rammebatteri – 75–115 km rekkevidde",
-      "Hydrauliske skivebremser (203 mm / 180 mm)",
-      "29 tommer terrengdekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
+      "RGB-belysning under bordplaten",
+      "Carbon-mønstret overflate med røde kanter",
+      "Koppholder, headsetkrok og sidekurv",
+      "Z-ramme i stål med god beinplass",
+      "Kompakt størrelse for mindre rom"
     ],
     "brand": "Renform",
-    "category": "terrengsykler",
-    "productType": "Elsykler > Terrengsykler",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 29990,
+    "category": "gamingbord",
+    "productType": "Møbler > Gamingbord",
+    "googleProductCategory": "Furniture > Office Furniture > Desks",
+    "price": 1690,
     "compareAtPrice": null,
     "discountPercent": 0,
-    "color": "Limegrønn / Sort",
-    "bulkyItem": true,
-    "weightKg": 24.4,
+    "color": "Sort carbon / rød kant",
+    "bulkyItem": false,
+    "weightKg": 20,
     "availability": "in_stock",
     "condition": "new",
     "identifierExists": false,
     "featured": false,
     "images": {
-      "primary": "/images/products/ebike-12.jpg",
+      "primary": "/images/products/vortex-gamingbord-rgb-carbon-1.jpg",
       "gallery": [
-        "/images/products/ebike-12.jpg"
+        "/images/products/vortex-gamingbord-rgb-carbon-1.jpg",
+        "/images/products/vortex-gamingbord-rgb-carbon-2.jpg",
+        "/images/products/vortex-gamingbord-rgb-carbon-3.jpg"
       ]
     },
     "specifications": {
-      "Motor": "250W krankmotor med dreiemomentsensor (85 Nm)",
-      "Batteri": "36V 17,5Ah (630 Wh) integrert rammebatteri",
-      "Rekkevidde": "75–115 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "Hydrauliske skivebremser (203 mm / 180 mm)",
-      "Hjulstørrelse": "29 tommer terrengdekk",
-      "Ladetid": "5–6 timer",
-      "Rammestørrelse": "M/L (168–192 cm)",
-      "Maks belastning": "130 kg",
-      "Vekt": "24,4 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
+      "Bordtype": "Gamingbord",
+      "Mål (B × D)": "ca. 120 × 60 cm",
+      "Høyde": "ca. 75 cm",
+      "Bordplate": "Sponplate med carbon-mønstret overflate",
+      "Ramme": "Pulverlakkert stål, Z-ramme",
+      "Belysning": "RGB-lys under bordplaten",
+      "Tilbehør": "Koppholder, headsetkrok og sidekurv",
+      "Levering": "Flatpakket med verktøy og monteringsanvisning",
+      "Farge": "Sort carbon / rød kant",
+      "Garanti": "2 års garanti og inntil 5 års reklamasjonsrett etter forbrukerkjøpsloven"
     },
     "options": [],
     "variants": [
       {
-        "id": "EBK-12",
-        "sku": "EBK-12",
+        "id": "RF-GD04",
+        "sku": "RF-GD04",
         "title": "Standard",
-        "color": "Limegrønn / Sort",
-        "price": 29990,
+        "color": "Sort carbon / rød kant",
+        "price": 1690,
         "compareAtPrice": null,
         "availability": "in_stock",
-        "image": "/images/products/ebike-12.jpg"
+        "image": "/images/products/vortex-gamingbord-rgb-carbon-1.jpg"
       }
     ]
   },
   {
-    "id": "EBK-13",
-    "sku": "EBK-13",
-    "mpn": "EBK-13-250",
-    "slug": "dovre-h1-250w-hardtail-terrengsykkel",
-    "title": "Renform Dovre H1 250W Hardtail Terrengsykkel",
-    "shortTagline": "Allsidig hardtail e-MTB i matt ørkensand for grusveier, skog og fjellturer.",
-    "description": "Renform Dovre H1 er en solid og lettkjørt hardtail terrengsykkel i stilren matt ørkensand. Med låsbar dempegaffel, 80 Nm krankmotor og integrert 630 Wh batteri får du effektiv kraftoverføring på grusveier, stier og bratte fjellbakker.\n\nI esken: Renform Dovre H1 (85 % ferdigmontert), 36V 17,5Ah batteri + 2 nøkler, 230V batterilader og flaskeholder, Pedaler, reflekser og ringeklokke, Verktøysett og brukermanual på norsk.",
+    "id": "RF-GD05",
+    "sku": "RF-GD05",
+    "mpn": "RF-GD05",
+    "slug": "stealth-minimalistisk-skrivebord-valnott",
+    "title": "Renform Stealth minimalistisk skrivebord – Valnøtt/sort",
+    "shortTagline": "Minimalistisk skrivebord med bordplate i valnøtt-look, sorte meiebein og skjult kabelbrett.",
+    "description": "Renform Stealth er et rent og minimalistisk skrivebord for deg som vil ha et diskret gaming- eller arbeidsoppsett. Bordplaten i valnøtt-look gir et varmt uttrykk, mens de sorte meiebeina i stål gir et moderne preg.\n\nEt skjult kabelbrett under bordplaten holder ledninger og strømskinne ute av syne, slik at bordet ser ryddig ut fra alle vinkler.\n\nBordet leveres flatpakket med verktøy og monteringsanvisning.",
     "highlights": [
-      "250W krankmotor med dreiemomentsensor (80 Nm)",
-      "36V 17,5Ah (630 Wh) integrert rammebatteri – 80–120 km rekkevidde",
-      "Hydrauliske skivebremser (180 mm)",
-      "29 tommer terrengdekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
+      "Bordplate i varm valnøtt-look",
+      "Sorte meiebein i stål",
+      "Skjult kabelbrett under bordplaten",
+      "Avrundede hjørner",
+      "Passer til gaming og hjemmekontor"
     ],
     "brand": "Renform",
-    "category": "terrengsykler",
-    "productType": "Elsykler > Terrengsykler",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 22990,
+    "category": "skrivebord",
+    "productType": "Møbler > Skrivebord",
+    "googleProductCategory": "Furniture > Office Furniture > Desks",
+    "price": 2190,
     "compareAtPrice": null,
     "discountPercent": 0,
-    "color": "Ørkensand",
+    "color": "Valnøtt / sort",
     "bulkyItem": true,
-    "weightKg": 22.8,
+    "weightKg": 24,
     "availability": "in_stock",
     "condition": "new",
     "identifierExists": false,
     "featured": false,
     "images": {
-      "primary": "/images/products/ebike-13.jpg",
+      "primary": "/images/products/stealth-minimalistisk-skrivebord-valnott-1.jpg",
       "gallery": [
-        "/images/products/ebike-13.jpg"
+        "/images/products/stealth-minimalistisk-skrivebord-valnott-1.jpg",
+        "/images/products/stealth-minimalistisk-skrivebord-valnott-2.jpg",
+        "/images/products/stealth-minimalistisk-skrivebord-valnott-3.jpg"
       ]
     },
     "specifications": {
-      "Motor": "250W krankmotor med dreiemomentsensor (80 Nm)",
-      "Batteri": "36V 17,5Ah (630 Wh) integrert rammebatteri",
-      "Rekkevidde": "80–120 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "Hydrauliske skivebremser (180 mm)",
-      "Hjulstørrelse": "29 tommer terrengdekk",
-      "Ladetid": "5–6 timer",
-      "Rammestørrelse": "M/L (168–194 cm)",
-      "Maks belastning": "130 kg",
-      "Vekt": "22,8 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
+      "Bordtype": "Skrivebord",
+      "Mål (B × D)": "ca. 140 × 70 cm",
+      "Høyde": "ca. 75 cm",
+      "Bordplate": "Sponplate med valnøtt-look",
+      "Ramme": "Pulverlakkert stål, meiebein",
+      "Tilbehør": "Kabelbrett",
+      "Levering": "Flatpakket med verktøy og monteringsanvisning",
+      "Farge": "Valnøtt / sort",
+      "Garanti": "2 års garanti og inntil 5 års reklamasjonsrett etter forbrukerkjøpsloven"
     },
     "options": [],
     "variants": [
       {
-        "id": "EBK-13",
-        "sku": "EBK-13",
+        "id": "RF-GD05",
+        "sku": "RF-GD05",
         "title": "Standard",
-        "color": "Ørkensand",
-        "price": 22990,
+        "color": "Valnøtt / sort",
+        "price": 2190,
         "compareAtPrice": null,
         "availability": "in_stock",
-        "image": "/images/products/ebike-13.jpg"
+        "image": "/images/products/stealth-minimalistisk-skrivebord-valnott-1.jpg"
       }
     ]
   },
   {
-    "id": "EBK-14",
-    "sku": "EBK-14",
-    "mpn": "EBK-14-250",
-    "slug": "galdho-r3-250w-all-mountain-emtb",
-    "title": "Renform Galdhø R3 250W All-Mountain e-MTB",
-    "shortTagline": "Kraftig karmosinrød og sort fulldemper med spiralfjær og 672 Wh batteri.",
-    "description": "Renform Galdhø R3 kombinerer dyp karmosinrød metallic-lakk med seriøs all-mountain ytelse. Den stive bakrammen, responsive dempingen og sterke 85 Nm krankmotoren gjør at du enkelt tar deg opp de bratteste stiene og ned igjen med full selvtillit.\n\nI esken: Renform Galdhø R3 (85 % ferdigmontert), 48V 14Ah batteri + 2 nøkler, 230V batterilader, Pedaler, reflekser og ringeklokke, Verktøysett og brukermanual på norsk.",
+    "id": "RF-GD06",
+    "sku": "RF-GD06",
+    "mpn": "RF-GD06",
+    "slug": "blaze-hjornebord-gaming-sort-rod",
+    "title": "Renform Blaze hjørnebord for gaming med skjermhylle – Sort/rød",
+    "shortTagline": "L-formet hjørnebord med carbon-overflate, røde kanter, skjermhylle, koppholder og headsetkrok.",
+    "description": "Renform Blaze er et L-formet hjørnebord som utnytter hjørnet i rommet og gir stor arbeidsflate til flere skjermer. Carbon-mønstret overflate med røde kanter gir et tydelig gaminguttrykk.\n\nDen hevede skjermhyllen gir bedre ergonomi, og koppholder og headsetkrok holder orden på tilbehøret. Den solide X-rammen i stål med tverrstag gir et stabilt bord.\n\nBordet leveres flatpakket med verktøy og monteringsanvisning.",
     "highlights": [
-      "250W krankmotor med dreiemomentsensor (85 Nm)",
-      "48V 14Ah (672 Wh) integrert rammebatteri – 75–120 km rekkevidde",
-      "4-stempels hydrauliske skivebremser (203 mm)",
-      "29 tommer grove knastedekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
+      "L-formet hjørnebord med stor arbeidsflate",
+      "Hevet skjermhylle",
+      "Carbon-overflate med røde kanter",
+      "Koppholder og headsetkrok",
+      "Stabil X-ramme i stål"
     ],
     "brand": "Renform",
-    "category": "terrengsykler",
-    "productType": "Elsykler > Terrengsykler",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 31990,
+    "category": "hjornebord",
+    "productType": "Møbler > Gamingbord > Hjørnebord",
+    "googleProductCategory": "Furniture > Office Furniture > Desks",
+    "price": 2690,
     "compareAtPrice": null,
     "discountPercent": 0,
-    "color": "Karmosinrød / Sort",
+    "color": "Sort / rød",
     "bulkyItem": true,
-    "weightKg": 24.1,
-    "availability": "in_stock",
-    "condition": "new",
-    "identifierExists": false,
-    "featured": false,
-    "images": {
-      "primary": "/images/products/ebike-14.jpg",
-      "gallery": [
-        "/images/products/ebike-14.jpg"
-      ]
-    },
-    "specifications": {
-      "Motor": "250W krankmotor med dreiemomentsensor (85 Nm)",
-      "Batteri": "48V 14Ah (672 Wh) integrert rammebatteri",
-      "Rekkevidde": "75–120 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "4-stempels hydrauliske skivebremser (203 mm)",
-      "Hjulstørrelse": "29 tommer grove knastedekk",
-      "Ladetid": "5–6 timer",
-      "Rammestørrelse": "M/L (170–194 cm)",
-      "Maks belastning": "135 kg",
-      "Vekt": "24,1 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    },
-    "options": [],
-    "variants": [
-      {
-        "id": "EBK-14",
-        "sku": "EBK-14",
-        "title": "Standard",
-        "color": "Karmosinrød / Sort",
-        "price": 31990,
-        "compareAtPrice": null,
-        "availability": "in_stock",
-        "image": "/images/products/ebike-14.jpg"
-      }
-    ]
-  },
-  {
-    "id": "EBK-15",
-    "sku": "EBK-15",
-    "mpn": "EBK-15-250",
-    "slug": "breheimen-w2-250w-fulldempet-trail-emtb",
-    "title": "Renform Breheimen W2 250W Fulldempet Trail e-MTB",
-    "shortTagline": "Stilren hvit og turkis fulldempet stisykkel med balansert luftdemping.",
-    "description": "Renform Breheimen W2 har et skarpt nordisk uttrykk i hvit og turkis. Med justerbar luftdemping foran og bak, presis girutveksling og 80 Nm krankmotor er den ideell for lange dagsturer over fjelloverganger og raske skogsstier.\n\nI esken: Renform Breheimen W2 (85 % ferdigmontert), 36V 17,5Ah batteri + 2 nøkler, 230V batterilader, Pedaler, reflekser og ringeklokke, Verktøysett og brukermanual på norsk.",
-    "highlights": [
-      "250W krankmotor med dreiemomentsensor (80 Nm)",
-      "36V 17,5Ah (630 Wh) integrert litiumbatteri – 75–115 km rekkevidde",
-      "Hydrauliske skivebremser (180 mm)",
-      "29 tommer terrengdekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    ],
-    "brand": "Renform",
-    "category": "terrengsykler",
-    "productType": "Elsykler > Terrengsykler",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 28990,
-    "compareAtPrice": null,
-    "discountPercent": 0,
-    "color": "Hvit / Turkis",
-    "bulkyItem": true,
-    "weightKg": 23.6,
-    "availability": "in_stock",
-    "condition": "new",
-    "identifierExists": false,
-    "featured": false,
-    "images": {
-      "primary": "/images/products/ebike-15.jpg",
-      "gallery": [
-        "/images/products/ebike-15.jpg"
-      ]
-    },
-    "specifications": {
-      "Motor": "250W krankmotor med dreiemomentsensor (80 Nm)",
-      "Batteri": "36V 17,5Ah (630 Wh) integrert litiumbatteri",
-      "Rekkevidde": "75–115 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "Hydrauliske skivebremser (180 mm)",
-      "Hjulstørrelse": "29 tommer terrengdekk",
-      "Ladetid": "5–6 timer",
-      "Rammestørrelse": "M/L (165–190 cm)",
-      "Maks belastning": "130 kg",
-      "Vekt": "23,6 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    },
-    "options": [],
-    "variants": [
-      {
-        "id": "EBK-15",
-        "sku": "EBK-15",
-        "title": "Standard",
-        "color": "Hvit / Turkis",
-        "price": 28990,
-        "compareAtPrice": null,
-        "availability": "in_stock",
-        "image": "/images/products/ebike-15.jpg"
-      }
-    ]
-  },
-  {
-    "id": "EBK-16",
-    "sku": "EBK-16",
-    "mpn": "EBK-16-250",
-    "slug": "rondane-s4-250w-aluminium-fulldemper",
-    "title": "Renform Rondane S4 250W Aluminium Fulldemper",
-    "shortTagline": "Rå børstet sølv aluminiums-fulldemper bygget for holdbarhet og presis balanse.",
-    "description": "Renform Rondane S4 viser frem ren ingeniørkunst i børstet sølv aluminium. Den robuste rammen med luftdempet bakstilling, integrert 625 Wh batteri og 80 Nm krankmotor leverer en forutsigbar og stabil kjøreopplevelse i alt fra barnålsstier til steinete fjellterreng.\n\nI esken: Renform Rondane S4 (85 % ferdigmontert), 36V 17,4Ah batteri + 2 nøkler, 230V batterilader, Pedaler, reflekser og ringeklokke, Verktøysett og brukermanual på norsk.",
-    "highlights": [
-      "250W krankmotor med dreiemomentsensor (80 Nm)",
-      "36V 17,4Ah (625 Wh) integrert rammebatteri – 75–115 km rekkevidde",
-      "Hydrauliske skivebremser (180 mm)",
-      "29 tommer terrengdekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    ],
-    "brand": "Renform",
-    "category": "terrengsykler",
-    "productType": "Elsykler > Terrengsykler",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 27990,
-    "compareAtPrice": null,
-    "discountPercent": 0,
-    "color": "Rå Sølv",
-    "bulkyItem": true,
-    "weightKg": 23.9,
-    "availability": "in_stock",
-    "condition": "new",
-    "identifierExists": false,
-    "featured": false,
-    "images": {
-      "primary": "/images/products/ebike-16.jpg",
-      "gallery": [
-        "/images/products/ebike-16.jpg"
-      ]
-    },
-    "specifications": {
-      "Motor": "250W krankmotor med dreiemomentsensor (80 Nm)",
-      "Batteri": "36V 17,4Ah (625 Wh) integrert rammebatteri",
-      "Rekkevidde": "75–115 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "Hydrauliske skivebremser (180 mm)",
-      "Hjulstørrelse": "29 tommer terrengdekk",
-      "Ladetid": "5 timer",
-      "Rammestørrelse": "M/L (168–193 cm)",
-      "Maks belastning": "130 kg",
-      "Vekt": "23,9 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    },
-    "options": [],
-    "variants": [
-      {
-        "id": "EBK-16",
-        "sku": "EBK-16",
-        "title": "Standard",
-        "color": "Rå Sølv",
-        "price": 27990,
-        "compareAtPrice": null,
-        "availability": "in_stock",
-        "image": "/images/products/ebike-16.jpg"
-      }
-    ]
-  },
-  {
-    "id": "EBK-17",
-    "sku": "EBK-17",
-    "mpn": "EBK-17-250",
-    "slug": "vidda-pro-250w-fulldempet-terrengsykkel",
-    "title": "Renform Vidda Pro 250W Fulldempet Terrengsykkel",
-    "shortTagline": "Sporty koboltblå fulldemper med oransje proffgaffel og kraftig 85 Nm motor.",
-    "description": "Renform Vidda Pro i koboltblå med markant oransje dempegaffel er utviklet for deg som vil sykle fort i variert terreng. Det sterke dreiemomentet på 85 Nm, 672 Wh batteri og følsom fjæring foran og bak gjør selv bratte grusbakker og røtter lekende lette.\n\nI esken: Renform Vidda Pro (85 % ferdigmontert), 48V 14Ah batteri + 2 nøkler, 230V batterilader, Pedaler, reflekser og ringeklokke, Verktøysett og brukermanual på norsk.",
-    "highlights": [
-      "250W krankmotor med dreiemomentsensor (85 Nm)",
-      "48V 14Ah (672 Wh) integrert litiumbatteri – 80–120 km rekkevidde",
-      "4-stempels hydrauliske skivebremser (203 mm / 180 mm)",
-      "29 tommer terrengdekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    ],
-    "brand": "Renform",
-    "category": "terrengsykler",
-    "productType": "Elsykler > Terrengsykler",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 30990,
-    "compareAtPrice": null,
-    "discountPercent": 0,
-    "color": "Koboltblå / Oransje",
-    "bulkyItem": true,
-    "weightKg": 23.8,
-    "availability": "in_stock",
-    "condition": "new",
-    "identifierExists": false,
-    "featured": false,
-    "images": {
-      "primary": "/images/products/ebike-17.jpg",
-      "gallery": [
-        "/images/products/ebike-17.jpg"
-      ]
-    },
-    "specifications": {
-      "Motor": "250W krankmotor med dreiemomentsensor (85 Nm)",
-      "Batteri": "48V 14Ah (672 Wh) integrert litiumbatteri",
-      "Rekkevidde": "80–120 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "4-stempels hydrauliske skivebremser (203 mm / 180 mm)",
-      "Hjulstørrelse": "29 tommer terrengdekk",
-      "Ladetid": "5–6 timer",
-      "Rammestørrelse": "M/L (170–194 cm)",
-      "Maks belastning": "135 kg",
-      "Vekt": "23,8 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    },
-    "options": [],
-    "variants": [
-      {
-        "id": "EBK-17",
-        "sku": "EBK-17",
-        "title": "Standard",
-        "color": "Koboltblå / Oransje",
-        "price": 30990,
-        "compareAtPrice": null,
-        "availability": "in_stock",
-        "image": "/images/products/ebike-17.jpg"
-      }
-    ]
-  },
-  {
-    "id": "EBK-18",
-    "sku": "EBK-18",
-    "mpn": "EBK-18-250",
-    "slug": "marka-suv-250w-fulldempet-tur-mtb",
-    "title": "Renform Marka SUV 250W Fulldempet Tur-MTB",
-    "shortTagline": "Olivengrønn fulldempet SUV el-sykkel med bagasjebrett og kraftig frontlykt.",
-    "description": "Renform Marka SUV bygger bro mellom ekte fulldempet terrengsykkel og praktisk tursykkel. Den olivengrønne rammen er utstyrt med robust bakre bagasjebrett og kraftig frontlykt, slik at du kan ta med deg utstyr på hytteturen, fisketuren eller helårspendling på skogsvei.\n\nI esken: Renform Marka SUV (85 % ferdigmontert), 36V 17,5Ah batteri + 2 nøkler, Integrert bagasjebrett og kraftig LED-frontlykt, 230V batterilader og pedaler, Verktøysett og brukermanual på norsk.",
-    "highlights": [
-      "250W krankmotor med dreiemomentsensor (80 Nm)",
-      "36V 17,5Ah (630 Wh) integrert rammebatteri – 75–115 km rekkevidde",
-      "Hydrauliske skivebremser (180 mm)",
-      "29 tommer all-terrain knastedekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    ],
-    "brand": "Renform",
-    "category": "terrengsykler",
-    "productType": "Elsykler > Terrengsykler",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 28490,
-    "compareAtPrice": null,
-    "discountPercent": 0,
-    "color": "Olivengrønn",
-    "bulkyItem": true,
-    "weightKg": 25.2,
-    "availability": "in_stock",
-    "condition": "new",
-    "identifierExists": false,
-    "featured": false,
-    "images": {
-      "primary": "/images/products/ebike-18.jpg",
-      "gallery": [
-        "/images/products/ebike-18.jpg"
-      ]
-    },
-    "specifications": {
-      "Motor": "250W krankmotor med dreiemomentsensor (80 Nm)",
-      "Batteri": "36V 17,5Ah (630 Wh) integrert rammebatteri",
-      "Rekkevidde": "75–115 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "Hydrauliske skivebremser (180 mm)",
-      "Hjulstørrelse": "29 tommer all-terrain knastedekk",
-      "Ladetid": "5–6 timer",
-      "Rammestørrelse": "M/L (168–193 cm)",
-      "Maks belastning": "135 kg",
-      "Vekt": "25,2 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    },
-    "options": [],
-    "variants": [
-      {
-        "id": "EBK-18",
-        "sku": "EBK-18",
-        "title": "Standard",
-        "color": "Olivengrønn",
-        "price": 28490,
-        "compareAtPrice": null,
-        "availability": "in_stock",
-        "image": "/images/products/ebike-18.jpg"
-      }
-    ]
-  },
-  {
-    "id": "EBK-19",
-    "sku": "EBK-19",
-    "mpn": "EBK-19-250",
-    "slug": "narvik-e5-250w-enduro-fulldemper",
-    "title": "Renform Narvik E5 250W Enduro Fulldemper",
-    "shortTagline": "Skifergrå og neongul enduro e-MTB med spiralfjær og 720 Wh langdistansebatteri.",
-    "description": "Renform Narvik E5 er konstruert for bratte fjellsider og krevende enduro-løyper. Med kontrastdetaljer i neongul, solid spiralfjærdemper bak, kraftige 203 mm skivebremser og 720 Wh batteri får du lang kjøretid og kompromissløs stabilitet.\n\nI esken: Renform Narvik E5 (85 % ferdigmontert), 36V 20Ah batteri + 2 nøkler, 230V hurtiglader, Pedaler, reflekser og ringeklokke, Verktøysett og brukermanual på norsk.",
-    "highlights": [
-      "250W høymoment krankmotor (85 Nm)",
-      "36V 20Ah (720 Wh) integrert rammebatteri – 80–125 km rekkevidde",
-      "4-stempels hydrauliske skivebremser (203 mm)",
-      "29 tommer enduro terrengdekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    ],
-    "brand": "Renform",
-    "category": "terrengsykler",
-    "productType": "Elsykler > Terrengsykler",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 32990,
-    "compareAtPrice": null,
-    "discountPercent": 0,
-    "color": "Skifergrå / Neongul",
-    "bulkyItem": true,
-    "weightKg": 24.5,
-    "availability": "in_stock",
-    "condition": "new",
-    "identifierExists": false,
-    "featured": false,
-    "images": {
-      "primary": "/images/products/ebike-19.jpg",
-      "gallery": [
-        "/images/products/ebike-19.jpg"
-      ]
-    },
-    "specifications": {
-      "Motor": "250W høymoment krankmotor (85 Nm)",
-      "Batteri": "36V 20Ah (720 Wh) integrert rammebatteri",
-      "Rekkevidde": "80–125 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "4-stempels hydrauliske skivebremser (203 mm)",
-      "Hjulstørrelse": "29 tommer enduro terrengdekk",
-      "Ladetid": "5–6 timer",
-      "Rammestørrelse": "M/L (170–194 cm)",
-      "Maks belastning": "135 kg",
-      "Vekt": "24,5 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    },
-    "options": [],
-    "variants": [
-      {
-        "id": "EBK-19",
-        "sku": "EBK-19",
-        "title": "Standard",
-        "color": "Skifergrå / Neongul",
-        "price": 32990,
-        "compareAtPrice": null,
-        "availability": "in_stock",
-        "image": "/images/products/ebike-19.jpg"
-      }
-    ]
-  },
-  {
-    "id": "EBK-20",
-    "sku": "EBK-20",
-    "mpn": "EBK-20-250",
-    "slug": "femund-h2-250w-hardtail-terrengsykkel",
-    "title": "Renform Femund H2 250W Hardtail Terrengsykkel",
-    "shortTagline": "Eksklusiv kobber-bronse hardtail terrengsykkel med helintegrert batteri.",
-    "description": "Renform Femund H2 i varm metallisk kobber-bronse leverer kraftig terrengytelse i en lett og responsiv hardtail-pakke. Perfekt for grusveier, skogsstier og aktiv trening med pålitelig 80 Nm krankmotor og presis dempegaffel.\n\nI esken: Renform Femund H2 (85 % ferdigmontert), 36V 17,5Ah batteri + 2 nøkler, 230V batterilader, Pedaler, reflekser og ringeklokke, Verktøysett og brukermanual på norsk.",
-    "highlights": [
-      "250W krankmotor med dreiemomentsensor (80 Nm)",
-      "36V 17,5Ah (630 Wh) integrert rammebatteri – 80–120 km rekkevidde",
-      "Hydrauliske skivebremser (180 mm)",
-      "29 tommer terrengdekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    ],
-    "brand": "Renform",
-    "category": "terrengsykler",
-    "productType": "Elsykler > Terrengsykler",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 23990,
-    "compareAtPrice": null,
-    "discountPercent": 0,
-    "color": "Kobber Bronse",
-    "bulkyItem": true,
-    "weightKg": 22.6,
-    "availability": "in_stock",
-    "condition": "new",
-    "identifierExists": false,
-    "featured": false,
-    "images": {
-      "primary": "/images/products/ebike-20.jpg",
-      "gallery": [
-        "/images/products/ebike-20.jpg"
-      ]
-    },
-    "specifications": {
-      "Motor": "250W krankmotor med dreiemomentsensor (80 Nm)",
-      "Batteri": "36V 17,5Ah (630 Wh) integrert rammebatteri",
-      "Rekkevidde": "80–120 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "Hydrauliske skivebremser (180 mm)",
-      "Hjulstørrelse": "29 tommer terrengdekk",
-      "Ladetid": "5–6 timer",
-      "Rammestørrelse": "M/L (168–194 cm)",
-      "Maks belastning": "130 kg",
-      "Vekt": "22,6 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    },
-    "options": [],
-    "variants": [
-      {
-        "id": "EBK-20",
-        "sku": "EBK-20",
-        "title": "Standard",
-        "color": "Kobber Bronse",
-        "price": 23990,
-        "compareAtPrice": null,
-        "availability": "in_stock",
-        "image": "/images/products/ebike-20.jpg"
-      }
-    ]
-  },
-  {
-    "id": "EBK-21",
-    "sku": "EBK-21",
-    "mpn": "EBK-21-250",
-    "slug": "kompakt-rx-250w-sammenleggbar-fatbike",
-    "title": "Renform Kompakt RX 250W Sammenleggbar Fatbike",
-    "shortTagline": "Tøff matt sort sammenleggbar fatbike med 20-tommers støpte felger og bagasjebrett.",
-    "description": "Renform Kompakt RX kombinerer bred fatbike-komfort med smart sammenleggbar ramme. Perfekt i bobilen, båten eller bagasjerommet. De brede 20×4,0-tommers dekkene på kraftige magnesiumfelger ruller stødig over både asfalt, grus og snø.\n\nI esken: Renform Kompakt RX (ferdig sammenleggbar), 48V 14Ah batteri + 2 nøkler, 230V batterilader, Bagasjebrett, skjermer og LED-frontlykt, Verktøysett og brukermanual på norsk.",
-    "highlights": [
-      "250W børsteløs navmotor (55 Nm)",
-      "48V 14Ah (672 Wh) skjult sammenleggbart rammebatteri – 60–95 km rekkevidde",
-      "Hydrauliske skivebremser (160 mm)",
-      "20 × 4,0 tommer fatbike-dekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    ],
-    "brand": "Renform",
-    "category": "sammenleggbare",
-    "productType": "Elsykler > Sammenleggbare elsykler",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 16990,
-    "compareAtPrice": null,
-    "discountPercent": 0,
-    "color": "Matt Sort",
-    "bulkyItem": true,
-    "weightKg": 24.8,
+    "weightKg": 32,
     "availability": "in_stock",
     "condition": "new",
     "identifierExists": false,
     "featured": true,
     "images": {
-      "primary": "/images/products/ebike-21.jpg",
+      "primary": "/images/products/blaze-hjornebord-gaming-sort-rod-1.jpg",
       "gallery": [
-        "/images/products/ebike-21.jpg"
+        "/images/products/blaze-hjornebord-gaming-sort-rod-1.jpg",
+        "/images/products/blaze-hjornebord-gaming-sort-rod-2.jpg",
+        "/images/products/blaze-hjornebord-gaming-sort-rod-3.jpg"
       ]
     },
     "specifications": {
-      "Motor": "250W børsteløs navmotor (55 Nm)",
-      "Batteri": "48V 14Ah (672 Wh) skjult sammenleggbart rammebatteri",
-      "Rekkevidde": "60–95 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "Hydrauliske skivebremser (160 mm)",
-      "Hjulstørrelse": "20 × 4,0 tommer fatbike-dekk",
-      "Ladetid": "5–6 timer",
-      "Rammestørrelse": "One Size (155–195 cm)",
-      "Maks belastning": "130 kg",
-      "Vekt": "24,8 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
+      "Bordtype": "L-formet hjørnebord",
+      "Mål (B × D)": "ca. 160 × 120 cm",
+      "Høyde": "ca. 75 cm",
+      "Bordplate": "Sponplate med carbon-mønstret overflate",
+      "Ramme": "Pulverlakkert stål, X-ramme",
+      "Tilbehør": "Skjermhylle, koppholder og headsetkrok",
+      "Levering": "Flatpakket med verktøy og monteringsanvisning",
+      "Farge": "Sort / rød",
+      "Garanti": "2 års garanti og inntil 5 års reklamasjonsrett etter forbrukerkjøpsloven"
     },
     "options": [],
     "variants": [
       {
-        "id": "EBK-21",
-        "sku": "EBK-21",
+        "id": "RF-GD06",
+        "sku": "RF-GD06",
         "title": "Standard",
-        "color": "Matt Sort",
-        "price": 16990,
+        "color": "Sort / rød",
+        "price": 2690,
         "compareAtPrice": null,
         "availability": "in_stock",
-        "image": "/images/products/ebike-21.jpg"
+        "image": "/images/products/blaze-hjornebord-gaming-sort-rod-1.jpg"
       }
     ]
   },
   {
-    "id": "EBK-22",
-    "sku": "EBK-22",
-    "mpn": "EBK-22-250",
-    "slug": "svalbard-f1-250w-fulldempet-fatbike",
-    "title": "Renform Svalbard F1 250W Fulldempet Fatbike",
-    "shortTagline": "Børstet sølv helårs-fatbike med fulldemping, 26-tommers brede dekk og retro lykt.",
-    "description": "Renform Svalbard F1 er bygget for tøffe norske forhold gjennom alle fire årstider. Med 26×4,0-tommers brede fatbike-dekk, fulldempet aluminiumsramme i børstet sølv, stor rund LED-lykt med gitter og kraftig 720 Wh batteri tar den deg frem på snø, sand og skogsvei.\n\nI esken: Renform Svalbard F1 (85 % ferdigmontert), 48V 15Ah batteri + 2 nøkler, 230V batterilader, Retro LED-frontlykt, støtte og pedaler, Verktøysett og brukermanual på norsk.",
+    "id": "RF-GD07",
+    "sku": "RF-GD07",
+    "mpn": "RF-GD07",
+    "slug": "frost-hvitt-gamingbord-glassplate-led",
+    "title": "Renform Frost hvitt gamingbord med glassplate og LED",
+    "shortTagline": "Hvitt gamingbord med herdet glassplate, LED-lys, skjermhylle, koppholder og headsetkrok.",
+    "description": "Renform Frost er et hvitt gamingbord med bordplate i herdet glass og integrert LED-lys som gir et lyst og moderne uttrykk. Den hevede skjermhyllen gir bedre ergonomi og ekstra plass til tilbehør.\n\nBordet har koppholder og headsetkrok, og den hvite Z-rammen i stål gir god beinplass og stabilitet.\n\nBordet leveres flatpakket med verktøy og monteringsanvisning.",
     "highlights": [
-      "250W høymoment børsteløs motor (75 Nm)",
-      "48V 15Ah (720 Wh) avtakbart rammebatteri – 70–105 km rekkevidde",
-      "Hydrauliske skivebremser (180 mm)",
-      "26 × 4,0 tommer fatbike-dekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
+      "Bordplate i herdet glass",
+      "Integrert LED-lys",
+      "Hevet skjermhylle",
+      "Koppholder og headsetkrok",
+      "Hvit Z-ramme i stål"
     ],
     "brand": "Renform",
-    "category": "fatbike",
-    "productType": "Elsykler > Fatbike & Cruiser",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 24990,
+    "category": "gamingbord",
+    "productType": "Møbler > Gamingbord",
+    "googleProductCategory": "Furniture > Office Furniture > Desks",
+    "price": 2990,
     "compareAtPrice": null,
     "discountPercent": 0,
-    "color": "Børstet Sølv",
+    "color": "Hvit",
     "bulkyItem": true,
-    "weightKg": 28.4,
+    "weightKg": 30,
     "availability": "in_stock",
     "condition": "new",
     "identifierExists": false,
     "featured": false,
     "images": {
-      "primary": "/images/products/ebike-22.jpg",
+      "primary": "/images/products/frost-hvitt-gamingbord-glassplate-led-1.jpg",
       "gallery": [
-        "/images/products/ebike-22.jpg"
+        "/images/products/frost-hvitt-gamingbord-glassplate-led-1.jpg",
+        "/images/products/frost-hvitt-gamingbord-glassplate-led-2.jpg",
+        "/images/products/frost-hvitt-gamingbord-glassplate-led-3.jpg"
       ]
     },
     "specifications": {
-      "Motor": "250W høymoment børsteløs motor (75 Nm)",
-      "Batteri": "48V 15Ah (720 Wh) avtakbart rammebatteri",
-      "Rekkevidde": "70–105 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "Hydrauliske skivebremser (180 mm)",
-      "Hjulstørrelse": "26 × 4,0 tommer fatbike-dekk",
-      "Ladetid": "5–6 timer",
-      "Rammestørrelse": "M/L (168–195 cm)",
-      "Maks belastning": "140 kg",
-      "Vekt": "28,4 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
+      "Bordtype": "Gamingbord med glassplate",
+      "Mål (B × D)": "ca. 140 × 60 cm",
+      "Høyde": "ca. 75 cm",
+      "Bordplate": "Herdet glass",
+      "Ramme": "Hvit pulverlakkert stål, Z-ramme",
+      "Belysning": "LED-lys",
+      "Tilbehør": "Skjermhylle, koppholder og headsetkrok",
+      "Levering": "Flatpakket med verktøy og monteringsanvisning",
+      "Farge": "Hvit",
+      "Garanti": "2 års garanti og inntil 5 års reklamasjonsrett etter forbrukerkjøpsloven"
     },
     "options": [],
     "variants": [
       {
-        "id": "EBK-22",
-        "sku": "EBK-22",
+        "id": "RF-GD07",
+        "sku": "RF-GD07",
         "title": "Standard",
-        "color": "Børstet Sølv",
-        "price": 24990,
+        "color": "Hvit",
+        "price": 2990,
         "compareAtPrice": null,
         "availability": "in_stock",
-        "image": "/images/products/ebike-22.jpg"
+        "image": "/images/products/frost-hvitt-gamingbord-glassplate-led-1.jpg"
       }
     ]
   },
   {
-    "id": "EBK-23",
-    "sku": "EBK-23",
-    "mpn": "EBK-23-250",
-    "slug": "folde-s2-250w-lavt-innsteg-sammenleggbar",
-    "title": "Renform Folde S2 250W Lavt Innsteg Sammenleggbar",
-    "shortTagline": "Brent oransje sammenleggbar el-sykkel med lavt innsteg og integrert bagasjebrett.",
-    "description": "Renform Folde S2 i brent oransje gjør det ekstra enkelt å stige av og på takket være den lave innstegsrammen. Foldes sammen på sekunder for bilferie og bobil, og byr på stødig grep med 20-tommers brede dekk, skjermer og fargematchet bagasjebrett.\n\nI esken: Renform Folde S2 (ferdig sammenleggbar), 48V 13Ah batteri + 2 nøkler, 230V batterilader, Integrert bagasjebrett, skjermer og LED-lykt, Verktøysett og brukermanual på norsk.",
+    "id": "RF-GD08",
+    "sku": "RF-GD08",
+    "mpn": "RF-GD08",
+    "slug": "pulse-kompakt-gamingbord-100-gra",
+    "title": "Renform Pulse kompakt gamingbord 100 cm – Grå",
+    "shortTagline": "Kompakt 100 cm gamingbord med grå tre-look, innebygde hyller og headsetkrok – perfekt for mindre rom.",
+    "description": "Renform Pulse er et kompakt gamingbord på 100 cm som passer godt på gutterommet, i hybelen eller på hjemmekontoret. Bordplaten i grå tre-look gir et nøytralt uttrykk.\n\nTo innebygde hyller på siden gir plass til konsoll, spill eller bøker, og headsetkroken holder headsettet lett tilgjengelig. Den sorte stålrammen er avstivet for god stabilitet.\n\nBordet leveres flatpakket med verktøy og monteringsanvisning.",
     "highlights": [
-      "250W børsteløs navmotor (55 Nm)",
-      "48V 13Ah (624 Wh) integrert rammebatteri – 55–85 km rekkevidde",
-      "Hydrauliske skivebremser (160 mm)",
-      "20 × 4,0 tommer allværs fatbike-dekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
+      "Kompakt bredde på ca. 100 cm",
+      "To innebygde sidehyller",
+      "Bordplate i grå tre-look",
+      "Headsetkrok",
+      "Avstivet stålramme"
     ],
     "brand": "Renform",
-    "category": "sammenleggbare",
-    "productType": "Elsykler > Sammenleggbare elsykler",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 16490,
+    "category": "gamingbord",
+    "productType": "Møbler > Gamingbord",
+    "googleProductCategory": "Furniture > Office Furniture > Desks",
+    "price": 1290,
     "compareAtPrice": null,
     "discountPercent": 0,
-    "color": "Brent Oransje",
-    "bulkyItem": true,
-    "weightKg": 24.2,
+    "color": "Grå tre-look / sort",
+    "bulkyItem": false,
+    "weightKg": 16,
     "availability": "in_stock",
     "condition": "new",
     "identifierExists": false,
     "featured": false,
     "images": {
-      "primary": "/images/products/ebike-23.jpg",
+      "primary": "/images/products/pulse-kompakt-gamingbord-100-gra-1.jpg",
       "gallery": [
-        "/images/products/ebike-23.jpg"
+        "/images/products/pulse-kompakt-gamingbord-100-gra-1.jpg",
+        "/images/products/pulse-kompakt-gamingbord-100-gra-2.jpg",
+        "/images/products/pulse-kompakt-gamingbord-100-gra-3.jpg"
       ]
     },
     "specifications": {
-      "Motor": "250W børsteløs navmotor (55 Nm)",
-      "Batteri": "48V 13Ah (624 Wh) integrert rammebatteri",
-      "Rekkevidde": "55–85 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "Hydrauliske skivebremser (160 mm)",
-      "Hjulstørrelse": "20 × 4,0 tommer allværs fatbike-dekk",
-      "Ladetid": "4,5–5,5 timer",
-      "Rammestørrelse": "One Size (150–190 cm)",
-      "Maks belastning": "125 kg",
-      "Vekt": "24,2 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
+      "Bordtype": "Kompakt gamingbord",
+      "Mål (B × D)": "ca. 100 × 50 cm",
+      "Høyde": "ca. 75 cm",
+      "Bordplate": "Sponplate med grå tre-look",
+      "Ramme": "Pulverlakkert stål",
+      "Tilbehør": "To sidehyller og headsetkrok",
+      "Levering": "Flatpakket med verktøy og monteringsanvisning",
+      "Farge": "Grå tre-look / sort",
+      "Garanti": "2 års garanti og inntil 5 års reklamasjonsrett etter forbrukerkjøpsloven"
     },
     "options": [],
     "variants": [
       {
-        "id": "EBK-23",
-        "sku": "EBK-23",
+        "id": "RF-GD08",
+        "sku": "RF-GD08",
         "title": "Standard",
-        "color": "Brent Oransje",
-        "price": 16490,
+        "color": "Grå tre-look / sort",
+        "price": 1290,
         "compareAtPrice": null,
         "availability": "in_stock",
-        "image": "/images/products/ebike-23.jpg"
+        "image": "/images/products/pulse-kompakt-gamingbord-100-gra-1.jpg"
       }
     ]
   },
   {
-    "id": "EBK-24",
-    "sku": "EBK-24",
-    "mpn": "EBK-24-250",
-    "slug": "aerofold-c1-250w-ultralett-sammenleggbar",
-    "title": "Renform AeroFold C1 250W Ultralett Sammenleggbar",
-    "shortTagline": "Prisvinnende skulpturell foldesykkel på kun 15,8 kg i matt karbon-grafitt.",
-    "description": "Renform AeroFold C1 er en fjærlett og lynrask sammenleggbar pendlersykkel i helformet mørk grafitt. Med en totalvekt på kun 15,8 kg og sømløs sammenlegging på 10 sekunder er den skreddersydd for tog, buss, leilighet og båtliv.\n\nI esken: Renform AeroFold C1 (ferdig sammenleggbar), 36V 10Ah batteri + 2 nøkler, 230V kompaktlader, Sammenleggbare pedaler og integrerte lys, Verktøysett og brukermanual på norsk.",
+    "id": "RF-GD09",
+    "sku": "RF-GD09",
+    "mpn": "RF-GD09",
+    "slug": "command-hev-senk-bord-dobbel-motor-tradlos-lading",
+    "title": "Renform Command hev/senk-bord med to motorer og trådløs lading – Sort",
+    "shortTagline": "Elektrisk hev/senk-bord med to motorer, 4 minneposisjoner, trådløs lader og USB-A/USB-C-porter.",
+    "description": "Renform Command er vårt mest avanserte bord, med to motorer for jevn og stabil høydejustering. Kontrollpanelet har fire minneposisjoner, slik at du raskt bytter mellom favorittoppsettene dine.\n\nI bordplaten er det innebygd trådløs lader for mobil, og i kanten sitter USB-A- og USB-C-porter for lading av tilbehør. Den sorte, matte bordplaten og de kraftige stålbeina gir et stilrent og stabilt bord.\n\nBordet leveres flatpakket med verktøy og monteringsanvisning.",
     "highlights": [
-      "250W ultralett børsteløs navmotor (42 Nm)",
-      "36V 10Ah (360 Wh) avtakbart setepinne-/rammebatteri – 50–75 km rekkevidde",
-      "Hydrauliske skivebremser (160 mm)",
-      "20 tommer lettløpende bydekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
+      "To motorer for jevn og stabil høydejustering",
+      "Kontrollpanel med 4 minneposisjoner",
+      "Innebygd trådløs lader i bordplaten",
+      "USB-A- og USB-C-porter",
+      "Matt sort bordplate og kraftige stålbein"
     ],
     "brand": "Renform",
-    "category": "sammenleggbare",
-    "productType": "Elsykler > Sammenleggbare elsykler",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 19990,
+    "category": "hev-senk",
+    "productType": "Møbler > Gamingbord > Hev/senk-bord",
+    "googleProductCategory": "Furniture > Office Furniture > Desks",
+    "price": 5490,
     "compareAtPrice": null,
     "discountPercent": 0,
-    "color": "Karbon Grafitt",
+    "color": "Sort",
     "bulkyItem": true,
-    "weightKg": 15.8,
-    "availability": "in_stock",
-    "condition": "new",
-    "identifierExists": false,
-    "featured": false,
-    "images": {
-      "primary": "/images/products/ebike-24.jpg",
-      "gallery": [
-        "/images/products/ebike-24.jpg"
-      ]
-    },
-    "specifications": {
-      "Motor": "250W ultralett børsteløs navmotor (42 Nm)",
-      "Batteri": "36V 10Ah (360 Wh) avtakbart setepinne-/rammebatteri",
-      "Rekkevidde": "50–75 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "Hydrauliske skivebremser (160 mm)",
-      "Hjulstørrelse": "20 tommer lettløpende bydekk",
-      "Ladetid": "3–4 timer",
-      "Rammestørrelse": "One Size (155–192 cm)",
-      "Maks belastning": "115 kg",
-      "Vekt": "15,8 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    },
-    "options": [],
-    "variants": [
-      {
-        "id": "EBK-24",
-        "sku": "EBK-24",
-        "title": "Standard",
-        "color": "Karbon Grafitt",
-        "price": 19990,
-        "compareAtPrice": null,
-        "availability": "in_stock",
-        "image": "/images/products/ebike-24.jpg"
-      }
-    ]
-  },
-  {
-    "id": "EBK-25",
-    "sku": "EBK-25",
-    "mpn": "EBK-25-250",
-    "slug": "villmark-o1-250w-ekspedisjon-fatbike",
-    "title": "Renform Villmark O1 250W Ekspedisjon Fatbike",
-    "shortTagline": "Skogsgrønn tur-fatbike med frontkurv, bagasjebrett, tursekk og 720 Wh batteri.",
-    "description": "Renform Villmark O1 er den ultimate el-sykkelen for jakt, fiske, hytteliv og villmarksturer. Lakkert i matt skogsgrønn med brun sal, kraftige 26-tommers fatbike-dekk, frontmontert lastekurv og bakre bagasjebrett utstyrt med praktiske turvesker.\n\nI esken: Renform Villmark O1 (85 % ferdigmontert), 48V 15Ah batteri + 2 nøkler, Frontkurv, bakre bagasjebrett og turveskesett, 230V batterilader og pedaler, Verktøysett og brukermanual på norsk.",
-    "highlights": [
-      "250W sterk krankmotor (80 Nm)",
-      "48V 15Ah (720 Wh) avtakbart litiumbatteri – 70–110 km rekkevidde",
-      "Hydrauliske skivebremser (180 mm)",
-      "26 × 4,0 tommer grove fatbike-dekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    ],
-    "brand": "Renform",
-    "category": "fatbike",
-    "productType": "Elsykler > Fatbike & Cruiser",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 23990,
-    "compareAtPrice": null,
-    "discountPercent": 0,
-    "color": "Skogsgrønn / Brun",
-    "bulkyItem": true,
-    "weightKg": 29.2,
-    "availability": "in_stock",
-    "condition": "new",
-    "identifierExists": false,
-    "featured": false,
-    "images": {
-      "primary": "/images/products/ebike-25.jpg",
-      "gallery": [
-        "/images/products/ebike-25.jpg"
-      ]
-    },
-    "specifications": {
-      "Motor": "250W sterk krankmotor (80 Nm)",
-      "Batteri": "48V 15Ah (720 Wh) avtakbart litiumbatteri",
-      "Rekkevidde": "70–110 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "Hydrauliske skivebremser (180 mm)",
-      "Hjulstørrelse": "26 × 4,0 tommer grove fatbike-dekk",
-      "Ladetid": "5–6 timer",
-      "Rammestørrelse": "M/L (168–195 cm)",
-      "Maks belastning": "145 kg",
-      "Vekt": "29,2 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    },
-    "options": [],
-    "variants": [
-      {
-        "id": "EBK-25",
-        "sku": "EBK-25",
-        "title": "Standard",
-        "color": "Skogsgrønn / Brun",
-        "price": 23990,
-        "compareAtPrice": null,
-        "availability": "in_stock",
-        "image": "/images/products/ebike-25.jpg"
-      }
-    ]
-  },
-  {
-    "id": "EBK-26",
-    "sku": "EBK-26",
-    "mpn": "EBK-26-250",
-    "slug": "kompakt-w3-250w-sammenleggbar-bysykkel",
-    "title": "Renform Kompakt W3 250W Sammenleggbar Bysykkel",
-    "shortTagline": "Prisgunstig perlehvit sammenleggbar pendlersykkel med skjermer og bagasjebrett.",
-    "description": "Renform Kompakt W3 er en lett, smidig og prisgunstig sammenleggbar bysykkel i frisk perlehvit. Den tar minimalt med plass i gangen, på toget eller i bobilen, og leveres klar til bruk med skjermer, bagasjebrett og LED-frontlykt.\n\nI esken: Renform Kompakt W3 (ferdig sammenleggbar), 36V 10,4Ah batteri + 2 nøkler, 230V batterilader, Bagasjebrett, skjermer og LED-frontlykt, Verktøysett og brukermanual på norsk.",
-    "highlights": [
-      "250W børsteløs navmotor (42 Nm)",
-      "36V 10,4Ah (374 Wh) skjult rammebatteri – 45–75 km rekkevidde",
-      "Skivebremser foran og bak (160 mm)",
-      "20 tommer punkteringsbeskyttede bydekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    ],
-    "brand": "Renform",
-    "category": "sammenleggbare",
-    "productType": "Elsykler > Sammenleggbare elsykler",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 14990,
-    "compareAtPrice": null,
-    "discountPercent": 0,
-    "color": "Perlehvit",
-    "bulkyItem": true,
-    "weightKg": 19.2,
-    "availability": "in_stock",
-    "condition": "new",
-    "identifierExists": false,
-    "featured": false,
-    "images": {
-      "primary": "/images/products/ebike-26.jpg",
-      "gallery": [
-        "/images/products/ebike-26.jpg"
-      ]
-    },
-    "specifications": {
-      "Motor": "250W børsteløs navmotor (42 Nm)",
-      "Batteri": "36V 10,4Ah (374 Wh) skjult rammebatteri",
-      "Rekkevidde": "45–75 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "Skivebremser foran og bak (160 mm)",
-      "Hjulstørrelse": "20 tommer punkteringsbeskyttede bydekk",
-      "Ladetid": "4–5 timer",
-      "Rammestørrelse": "One Size (150–190 cm)",
-      "Maks belastning": "115 kg",
-      "Vekt": "19,2 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    },
-    "options": [],
-    "variants": [
-      {
-        "id": "EBK-26",
-        "sku": "EBK-26",
-        "title": "Standard",
-        "color": "Perlehvit",
-        "price": 14990,
-        "compareAtPrice": null,
-        "availability": "in_stock",
-        "image": "/images/products/ebike-26.jpg"
-      }
-    ]
-  },
-  {
-    "id": "EBK-27",
-    "sku": "EBK-27",
-    "mpn": "EBK-27-250",
-    "slug": "solkyst-f2-250w-cruiser-fatbike",
-    "title": "Renform Solkyst F2 250W Cruiser Fatbike",
-    "shortTagline": "Solgul cruiser-fatbike med brede beige-kantede dekk, frontkurv og bagasjebrett.",
-    "description": "Renform Solkyst F2 sprer kjøreglede med sin klare solgule cruiser-ramme, brede komfortdekk med lys sidevegg og brune skinndetaljer. Utstyrt med romslig frontkurv og bakre bagasjebrett er den like praktisk til stranda og butikken som på lange kystturer.\n\nI esken: Renform Solkyst F2 (85 % ferdigmontert), 48V 13Ah batteri + 2 nøkler, Frontkurv, bagasjebrett og støtte, 230V batterilader og pedaler, Verktøysett og brukermanual på norsk.",
-    "highlights": [
-      "250W børsteløs navmotor (60 Nm)",
-      "48V 13Ah (624 Wh) integrert rammebatteri – 65–95 km rekkevidde",
-      "Hydrauliske skivebremser (180 mm)",
-      "26 × 4,0 tommer cruiser fatbike-dekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    ],
-    "brand": "Renform",
-    "category": "fatbike",
-    "productType": "Elsykler > Fatbike & Cruiser",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 19490,
-    "compareAtPrice": null,
-    "discountPercent": 0,
-    "color": "Solgul / Brun",
-    "bulkyItem": true,
-    "weightKg": 27.4,
-    "availability": "in_stock",
-    "condition": "new",
-    "identifierExists": false,
-    "featured": false,
-    "images": {
-      "primary": "/images/products/ebike-27.jpg",
-      "gallery": [
-        "/images/products/ebike-27.jpg"
-      ]
-    },
-    "specifications": {
-      "Motor": "250W børsteløs navmotor (60 Nm)",
-      "Batteri": "48V 13Ah (624 Wh) integrert rammebatteri",
-      "Rekkevidde": "65–95 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "Hydrauliske skivebremser (180 mm)",
-      "Hjulstørrelse": "26 × 4,0 tommer cruiser fatbike-dekk",
-      "Ladetid": "4,5–5,5 timer",
-      "Rammestørrelse": "M/L (160–190 cm)",
-      "Maks belastning": "135 kg",
-      "Vekt": "27,4 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    },
-    "options": [],
-    "variants": [
-      {
-        "id": "EBK-27",
-        "sku": "EBK-27",
-        "title": "Standard",
-        "color": "Solgul / Brun",
-        "price": 19490,
-        "compareAtPrice": null,
-        "availability": "in_stock",
-        "image": "/images/products/ebike-27.jpg"
-      }
-    ]
-  },
-  {
-    "id": "EBK-28",
-    "sku": "EBK-28",
-    "mpn": "EBK-28-250",
-    "slug": "familietur-u2-250w-fatbike-med-passasjersete",
-    "title": "Renform Familietur U2 250W Fatbike med Passasjersete",
-    "shortTagline": "Skiferblå lavt-innsteg fatbike med polstret baksete, ryggstøtte og stort batteri.",
-    "description": "Renform Familietur U2 i skiferblå er en ekstra stødig og brukervennlig el-sykkel med kraftig integrert bagasjebrett utstyrt med komfortpute og ryggstøtte. Det lave innsteget, dempegaffelen og brede 20-tommers dekk gir trygg balanse i by og nabolag.\n\nI esken: Renform Familietur U2 (85 % ferdigmontert), 48V 15Ah batteri + 2 nøkler, Polstret baksete med ryggstøtte og fothvilere, 230V batterilader, skjermer og LED-lykt, Verktøysett og brukermanual på norsk.",
-    "highlights": [
-      "250W høymoment navmotor (65 Nm)",
-      "48V 15Ah (720 Wh) integrert rammebatteri – 65–100 km rekkevidde",
-      "Hydrauliske skivebremser (180 mm)",
-      "20 × 4,0 tommer brede fatbike-dekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    ],
-    "brand": "Renform",
-    "category": "fatbike",
-    "productType": "Elsykler > Fatbike & Cruiser",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 21990,
-    "compareAtPrice": null,
-    "discountPercent": 0,
-    "color": "Skiferblå",
-    "bulkyItem": true,
-    "weightKg": 28.8,
-    "availability": "in_stock",
-    "condition": "new",
-    "identifierExists": false,
-    "featured": false,
-    "images": {
-      "primary": "/images/products/ebike-28.jpg",
-      "gallery": [
-        "/images/products/ebike-28.jpg"
-      ]
-    },
-    "specifications": {
-      "Motor": "250W høymoment navmotor (65 Nm)",
-      "Batteri": "48V 15Ah (720 Wh) integrert rammebatteri",
-      "Rekkevidde": "65–100 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "Hydrauliske skivebremser (180 mm)",
-      "Hjulstørrelse": "20 × 4,0 tommer brede fatbike-dekk",
-      "Ladetid": "5–6 timer",
-      "Rammestørrelse": "One Size (155–192 cm)",
-      "Maks belastning": "150 kg",
-      "Vekt": "28,8 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    },
-    "options": [],
-    "variants": [
-      {
-        "id": "EBK-28",
-        "sku": "EBK-28",
-        "title": "Standard",
-        "color": "Skiferblå",
-        "price": 21990,
-        "compareAtPrice": null,
-        "availability": "in_stock",
-        "image": "/images/products/ebike-28.jpg"
-      }
-    ]
-  },
-  {
-    "id": "EBK-29",
-    "sku": "EBK-29",
-    "mpn": "EBK-29-250",
-    "slug": "lomme-t1-250w-ultra-kompakt-sammenleggbar",
-    "title": "Renform Lomme T1 250W Ultra-Kompakt Sammenleggbar",
-    "shortTagline": "Rå titan-sølv trippelfoldende el-sykkel på 14,9 kg som får plass under pulten.",
-    "description": "Renform Lomme T1 er vår mest kompakte el-sykkel noensinne. Med klassisk trippel-foldemekanisme i rå titan-sølv, 16-tommers hjul og vekt på kun 14,9 kg tar du den enkelt med deg inn på toget, kontoret, kafeen eller i båten.\n\nI esken: Renform Lomme T1 (ferdig sammenleggbar), 36V 8,6Ah batteri + 2 nøkler, 230V kompaktlader, Skjermer, lite transportbrett med trillehjul, Verktøysett og brukermanual på norsk.",
-    "highlights": [
-      "250W kompakt børsteløs navmotor (40 Nm)",
-      "36V 8,6Ah (310 Wh) kompakt hurtigladende litiumbatteri – 40–65 km rekkevidde",
-      "Presise skive-/felgbremser med kort stopplengde",
-      "16 tommer punkteringsbeskyttede bydekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    ],
-    "brand": "Renform",
-    "category": "sammenleggbare",
-    "productType": "Elsykler > Sammenleggbare elsykler",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 18490,
-    "compareAtPrice": null,
-    "discountPercent": 0,
-    "color": "Titan Sølv",
-    "bulkyItem": true,
-    "weightKg": 14.9,
-    "availability": "in_stock",
-    "condition": "new",
-    "identifierExists": false,
-    "featured": false,
-    "images": {
-      "primary": "/images/products/ebike-29.jpg",
-      "gallery": [
-        "/images/products/ebike-29.jpg"
-      ]
-    },
-    "specifications": {
-      "Motor": "250W kompakt børsteløs navmotor (40 Nm)",
-      "Batteri": "36V 8,6Ah (310 Wh) kompakt hurtigladende litiumbatteri",
-      "Rekkevidde": "40–65 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "Presise skive-/felgbremser med kort stopplengde",
-      "Hjulstørrelse": "16 tommer punkteringsbeskyttede bydekk",
-      "Ladetid": "3–3,5 timer",
-      "Rammestørrelse": "One Size (150–190 cm)",
-      "Maks belastning": "110 kg",
-      "Vekt": "14,9 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    },
-    "options": [],
-    "variants": [
-      {
-        "id": "EBK-29",
-        "sku": "EBK-29",
-        "title": "Standard",
-        "color": "Titan Sølv",
-        "price": 18490,
-        "compareAtPrice": null,
-        "availability": "in_stock",
-        "image": "/images/products/ebike-29.jpg"
-      }
-    ]
-  },
-  {
-    "id": "EBK-30",
-    "sku": "EBK-30",
-    "mpn": "EBK-30-250",
-    "slug": "arktis-f3-250w-fulldempet-terreng-fatbike",
-    "title": "Renform Arktis F3 250W Fulldempet Terreng-Fatbike",
-    "shortTagline": "Matt sort og rød fulldempet vinter- og terrengfatbike med 26-tommers knastedekk.",
-    "description": "Renform Arktis F3 er skapt for norske vintre og krevende underlag. Den markante sorte rammen med rød dempegaffel, full bakdemping og grove 26×4,0-tommers terrengdekk gir overlegen fremkommelighet over snø, slaps, grus og skogsstier.\n\nI esken: Renform Arktis F3 (85 % ferdigmontert), 48V 15Ah batteri + 2 nøkler, 230V batterilader, Pedaler, reflekser og ringeklokke, Verktøysett og brukermanual på norsk.",
-    "highlights": [
-      "250W høymoment børsteløs motor (80 Nm)",
-      "48V 15Ah (720 Wh) integrert rammebatteri – 70–105 km rekkevidde",
-      "Hydrauliske skivebremser (180 mm)",
-      "26 × 4,0 tommer grove vinter-/terrengdekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    ],
-    "brand": "Renform",
-    "category": "fatbike",
-    "productType": "Elsykler > Fatbike & Cruiser",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 26990,
-    "compareAtPrice": null,
-    "discountPercent": 0,
-    "color": "Matt Sort / Rød",
-    "bulkyItem": true,
-    "weightKg": 28.6,
-    "availability": "in_stock",
-    "condition": "new",
-    "identifierExists": false,
-    "featured": false,
-    "images": {
-      "primary": "/images/products/ebike-30.jpg",
-      "gallery": [
-        "/images/products/ebike-30.jpg"
-      ]
-    },
-    "specifications": {
-      "Motor": "250W høymoment børsteløs motor (80 Nm)",
-      "Batteri": "48V 15Ah (720 Wh) integrert rammebatteri",
-      "Rekkevidde": "70–105 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "Hydrauliske skivebremser (180 mm)",
-      "Hjulstørrelse": "26 × 4,0 tommer grove vinter-/terrengdekk",
-      "Ladetid": "5–6 timer",
-      "Rammestørrelse": "M/L (170–195 cm)",
-      "Maks belastning": "140 kg",
-      "Vekt": "28,6 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    },
-    "options": [],
-    "variants": [
-      {
-        "id": "EBK-30",
-        "sku": "EBK-30",
-        "title": "Standard",
-        "color": "Matt Sort / Rød",
-        "price": 26990,
-        "compareAtPrice": null,
-        "availability": "in_stock",
-        "image": "/images/products/ebike-30.jpg"
-      }
-    ]
-  },
-  {
-    "id": "EBK-31",
-    "sku": "EBK-31",
-    "mpn": "EBK-31-250",
-    "slug": "retro-scrambler-s1-250w-fatbike",
-    "title": "Renform Retro Scrambler S1 250W Fatbike",
-    "shortTagline": "Ikonisk matt sort café-racer el-sykkel med ribbet brunt skinnsete og gul retrolykt.",
-    "description": "Renform Retro Scrambler S1 vekker oppsikt i enhver gate. Med klassisk rørkonstruksjon i matt sort, langt ribbet brunt skinnsete, gul retro LED-frontlykt og brede 20-tommers dekk får du en rå urban cruiser som er 100 % godkjent som el-sykkel i Norge (250W / 25 km/t).\n\nI esken: Renform Retro Scrambler S1 (85 % ferdigmontert), 48V 15Ah batteri + 2 nøkler, 230V batterilader, Retro LED-frontlykt, baklykt, skjermer og støtte, Verktøysett og brukermanual på norsk.",
-    "highlights": [
-      "250W børsteløs baknavmotor (65 Nm)",
-      "48V 15Ah (720 Wh) låsbart rammebatteri – 65–100 km rekkevidde",
-      "Hydrauliske skivebremser (180 mm)",
-      "20 × 4,0 tommer fatbike-dekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    ],
-    "brand": "Renform",
-    "category": "fatbike",
-    "productType": "Elsykler > Fatbike & Cruiser",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 22990,
-    "compareAtPrice": null,
-    "discountPercent": 0,
-    "color": "Matt Sort / Brun sal",
-    "bulkyItem": true,
-    "weightKg": 28.5,
+    "weightKg": 38,
     "availability": "in_stock",
     "condition": "new",
     "identifierExists": false,
     "featured": true,
     "images": {
-      "primary": "/images/products/ebike-31.jpg",
+      "primary": "/images/products/command-hev-senk-bord-dobbel-motor-tradlos-lading-1.jpg",
       "gallery": [
-        "/images/products/ebike-31.jpg"
+        "/images/products/command-hev-senk-bord-dobbel-motor-tradlos-lading-1.jpg",
+        "/images/products/command-hev-senk-bord-dobbel-motor-tradlos-lading-2.jpg",
+        "/images/products/command-hev-senk-bord-dobbel-motor-tradlos-lading-3.jpg"
       ]
     },
     "specifications": {
-      "Motor": "250W børsteløs baknavmotor (65 Nm)",
-      "Batteri": "48V 15Ah (720 Wh) låsbart rammebatteri",
-      "Rekkevidde": "65–100 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "Hydrauliske skivebremser (180 mm)",
-      "Hjulstørrelse": "20 × 4,0 tommer fatbike-dekk",
-      "Ladetid": "5–6 timer",
-      "Rammestørrelse": "One Size (165–195 cm)",
-      "Maks belastning": "140 kg",
-      "Vekt": "28,5 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
+      "Bordtype": "Elektrisk hev/senk-bord",
+      "Mål (B × D)": "ca. 140 × 70 cm",
+      "Høydejustering": "Elektrisk med to motorer, ca. 70–120 cm",
+      "Kontrollpanel": "4 minneposisjoner",
+      "Lading": "Trådløs lader, USB-A og USB-C",
+      "Bordplate": "Matt sort",
+      "Ramme": "Pulverlakkert stål, teleskopbein",
+      "Strøm": "230 V",
+      "Levering": "Flatpakket med verktøy og monteringsanvisning",
+      "Farge": "Sort",
+      "Garanti": "2 års garanti og inntil 5 års reklamasjonsrett etter forbrukerkjøpsloven"
     },
     "options": [],
     "variants": [
       {
-        "id": "EBK-31",
-        "sku": "EBK-31",
+        "id": "RF-GD09",
+        "sku": "RF-GD09",
         "title": "Standard",
-        "color": "Matt Sort / Brun sal",
-        "price": 22990,
+        "color": "Sort",
+        "price": 5490,
         "compareAtPrice": null,
         "availability": "in_stock",
-        "image": "/images/products/ebike-31.jpg"
+        "image": "/images/products/command-hev-senk-bord-dobbel-motor-tradlos-lading-1.jpg"
       }
     ]
   },
   {
-    "id": "EBK-32",
-    "sku": "EBK-32",
-    "mpn": "EBK-32-250",
-    "slug": "chrome-scrambler-s2-250w-fulldemper",
-    "title": "Renform Chrome Scrambler S2 250W Fulldemper",
-    "shortTagline": "Børstet aluminium scrambler med dobbeltkrone-gaffel og brunt komfortsete.",
-    "description": "Renform Chrome Scrambler S2 i polert sølv aluminium forener retro-estetikk med solid terrengkomfort. Dobbeltkrone dempegaffel, brede knastedekk og kraftig 720 Wh batteri sørger for myk flyt over brostein, grus og kyststier.\n\nI esken: Renform Chrome Scrambler S2 (85 % ferdigmontert), 48V 15Ah batteri + 2 nøkler, 230V batterilader, Rund LED-frontlykt, bakskjerm og støtte, Verktøysett og brukermanual på norsk.",
+    "id": "RF-GD10",
+    "sku": "RF-GD10",
+    "mpn": "RF-GD10",
+    "slug": "arena-180-skrivebord-med-hylleoverbygg-eik",
+    "title": "Renform Arena 180 skrivebord med hylleoverbygg – Mørk eik",
+    "shortTagline": "Ekstra bredt 180 cm skrivebord med hylleoverbygg i mørk eik-look – plass til to skjermer og PC-kabinett.",
+    "description": "Renform Arena 180 er et ekstra bredt skrivebord med hylleoverbygg som gir plass til både to skjermer, PC-kabinett og samleobjekter. Bordplaten og hyllene i mørk eik-look gir et varmt og eksklusivt uttrykk.\n\nHylleoverbygget har åpne hyller i to nivåer, og den sorte stålrammen med diagonalstag sørger for at bordet står stødig selv med tungt utstyr.\n\nBordet leveres flatpakket med verktøy og monteringsanvisning.",
     "highlights": [
-      "250W høymoment motor (70 Nm)",
-      "48V 15Ah (720 Wh) avtakbart litiumbatteri – 65–100 km rekkevidde",
-      "Hydrauliske skivebremser (180 mm)",
-      "20 × 4,0 tommer grove all-terrain dekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
+      "Ekstra bred bordplate på ca. 180 cm",
+      "Hylleoverbygg med åpne hyller",
+      "Bordplate og hyller i mørk eik-look",
+      "Plass til to skjermer og PC-kabinett",
+      "Stabil stålramme med diagonalstag"
     ],
     "brand": "Renform",
-    "category": "fatbike",
-    "productType": "Elsykler > Fatbike & Cruiser",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 25490,
+    "category": "skrivebord",
+    "productType": "Møbler > Skrivebord",
+    "googleProductCategory": "Furniture > Office Furniture > Desks",
+    "price": 3290,
     "compareAtPrice": null,
     "discountPercent": 0,
-    "color": "Børstet Aluminium / Brun",
+    "color": "Mørk eik-look / sort",
     "bulkyItem": true,
-    "weightKg": 29,
+    "weightKg": 40,
     "availability": "in_stock",
     "condition": "new",
     "identifierExists": false,
     "featured": false,
     "images": {
-      "primary": "/images/products/ebike-32.jpg",
+      "primary": "/images/products/arena-180-skrivebord-med-hylleoverbygg-eik-1.jpg",
       "gallery": [
-        "/images/products/ebike-32.jpg"
+        "/images/products/arena-180-skrivebord-med-hylleoverbygg-eik-1.jpg",
+        "/images/products/arena-180-skrivebord-med-hylleoverbygg-eik-2.jpg",
+        "/images/products/arena-180-skrivebord-med-hylleoverbygg-eik-3.jpg"
       ]
     },
     "specifications": {
-      "Motor": "250W høymoment motor (70 Nm)",
-      "Batteri": "48V 15Ah (720 Wh) avtakbart litiumbatteri",
-      "Rekkevidde": "65–100 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "Hydrauliske skivebremser (180 mm)",
-      "Hjulstørrelse": "20 × 4,0 tommer grove all-terrain dekk",
-      "Ladetid": "5–6 timer",
-      "Rammestørrelse": "One Size (165–195 cm)",
-      "Maks belastning": "145 kg",
-      "Vekt": "29 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
+      "Bordtype": "Skrivebord med hylleoverbygg",
+      "Mål (B × D)": "ca. 180 × 60 cm",
+      "Høyde": "ca. 75 cm (bordplate)",
+      "Bordplate": "Sponplate med mørk eik-look",
+      "Ramme": "Pulverlakkert stål med diagonalstag",
+      "Tilbehør": "Hylleoverbygg med åpne hyller",
+      "Levering": "Flatpakket med verktøy og monteringsanvisning",
+      "Farge": "Mørk eik-look / sort",
+      "Garanti": "2 års garanti og inntil 5 års reklamasjonsrett etter forbrukerkjøpsloven"
     },
     "options": [],
     "variants": [
       {
-        "id": "EBK-32",
-        "sku": "EBK-32",
+        "id": "RF-GD10",
+        "sku": "RF-GD10",
         "title": "Standard",
-        "color": "Børstet Aluminium / Brun",
-        "price": 25490,
+        "color": "Mørk eik-look / sort",
+        "price": 3290,
         "compareAtPrice": null,
         "availability": "in_stock",
-        "image": "/images/products/ebike-32.jpg"
-      }
-    ]
-  },
-  {
-    "id": "EBK-33",
-    "sku": "EBK-33",
-    "mpn": "EBK-33-250",
-    "slug": "familie-longtail-l1-250w-lastesykkel",
-    "title": "Renform Familie Longtail L1 250W Lastesykkel",
-    "shortTagline": "Petrolblå familie-lastesykkel med fotbrett i tre, sikkerhetsbøyle og frontbrett.",
-    "description": "Renform Familie Longtail L1 erstatter bil nummer to i hverdagen. Den ekstra lange og stive rammen i petrolblå er utstyrt med fotbrett i tre, beskyttelsesramme bak for opptil to barn, solid frontbrett og sterk 85 Nm krankmotor som enkelt drar full last opp norske bakker.\n\nI esken: Renform Familie Longtail L1 (85 % ferdigmontert), 48V 15Ah batteri + 2 nøkler, Frontbrett, sikkerhetsbøyle bak, fotbrett i tre og dobbeltstøtte, 230V hurtiglader, skjermer og integrerte LED-lys, Verktøysett og brukermanual på norsk.",
-    "highlights": [
-      "250W kraftig lastesykkel-krankmotor (85 Nm)",
-      "48V 15Ah (720 Wh) låsbart rammebatteri – 65–100 km rekkevidde",
-      "4-stempels hydrauliske skivebremser (203 mm / 180 mm)",
-      "26 tommer foran / 20 tommer forsterket bakhjul",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    ],
-    "brand": "Renform",
-    "category": "lastesykler",
-    "productType": "Elsykler > Lastesykler",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 31990,
-    "compareAtPrice": null,
-    "discountPercent": 0,
-    "color": "Petrolblå",
-    "bulkyItem": true,
-    "weightKg": 32.4,
-    "availability": "in_stock",
-    "condition": "new",
-    "identifierExists": false,
-    "featured": true,
-    "images": {
-      "primary": "/images/products/ebike-33.jpg",
-      "gallery": [
-        "/images/products/ebike-33.jpg"
-      ]
-    },
-    "specifications": {
-      "Motor": "250W kraftig lastesykkel-krankmotor (85 Nm)",
-      "Batteri": "48V 15Ah (720 Wh) låsbart rammebatteri",
-      "Rekkevidde": "65–100 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "4-stempels hydrauliske skivebremser (203 mm / 180 mm)",
-      "Hjulstørrelse": "26 tommer foran / 20 tommer forsterket bakhjul",
-      "Ladetid": "5–6 timer",
-      "Rammestørrelse": "One Size (158–195 cm)",
-      "Maks belastning": "180 kg",
-      "Vekt": "32,4 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    },
-    "options": [],
-    "variants": [
-      {
-        "id": "EBK-33",
-        "sku": "EBK-33",
-        "title": "Standard",
-        "color": "Petrolblå",
-        "price": 31990,
-        "compareAtPrice": null,
-        "availability": "in_stock",
-        "image": "/images/products/ebike-33.jpg"
-      }
-    ]
-  },
-  {
-    "id": "EBK-34",
-    "sku": "EBK-34",
-    "mpn": "EBK-34-250",
-    "slug": "boks-cargo-b1-250w-front-lastesykkel",
-    "title": "Renform Boks Cargo B1 250W Front-Lastesykkel",
-    "shortTagline": "Koksgrå front-lastesykkel med formstøpt transportkasse, barnesete og 200 kg lastekapasitet.",
-    "description": "Renform Boks Cargo B1 er en førsteklasses to-hjuls front-lastesykkel i moderne koksgrå. Den lette og støtdempende kassen foran har ferdig montert sete og god plass til barn, ukeshandel eller hund, mens lavt tyngdepunkt og 85 Nm krankmotor gir suveren stabilitet.\n\nI esken: Renform Boks Cargo B1 (delvis ferdigmontert), 48V 15Ah batteri + 2 nøkler, Formstøpt lastekasse med integrert barnesete og dobbeltstøtte, 230V hurtiglader, skjermer og kraftige LED-lykter, Verktøysett og brukermanual på norsk.",
-    "highlights": [
-      "250W kraftig cargo krankmotor (85 Nm)",
-      "48V 15Ah (720 Wh) integrert batteri – 55–85 km rekkevidde",
-      "4-stempels hydrauliske skivebremser (203 mm)",
-      "20 tommer foran / 26 tommer bak (forsterket)",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    ],
-    "brand": "Renform",
-    "category": "lastesykler",
-    "productType": "Elsykler > Lastesykler",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 38990,
-    "compareAtPrice": null,
-    "discountPercent": 0,
-    "color": "Koksgrå",
-    "bulkyItem": true,
-    "weightKg": 38.5,
-    "availability": "in_stock",
-    "condition": "new",
-    "identifierExists": false,
-    "featured": false,
-    "images": {
-      "primary": "/images/products/ebike-34.jpg",
-      "gallery": [
-        "/images/products/ebike-34.jpg"
-      ]
-    },
-    "specifications": {
-      "Motor": "250W kraftig cargo krankmotor (85 Nm)",
-      "Batteri": "48V 15Ah (720 Wh) integrert batteri",
-      "Rekkevidde": "55–85 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "4-stempels hydrauliske skivebremser (203 mm)",
-      "Hjulstørrelse": "20 tommer foran / 26 tommer bak (forsterket)",
-      "Ladetid": "5–6 timer",
-      "Rammestørrelse": "One Size (160–195 cm)",
-      "Maks belastning": "200 kg",
-      "Vekt": "38,5 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    },
-    "options": [],
-    "variants": [
-      {
-        "id": "EBK-34",
-        "sku": "EBK-34",
-        "title": "Standard",
-        "color": "Koksgrå",
-        "price": 38990,
-        "compareAtPrice": null,
-        "availability": "in_stock",
-        "image": "/images/products/ebike-34.jpg"
-      }
-    ]
-  },
-  {
-    "id": "EBK-35",
-    "sku": "EBK-35",
-    "mpn": "EBK-35-250",
-    "slug": "heritage-v1-250w-vintage-cruiser",
-    "title": "Renform Heritage V1 250W Vintage Cruiser",
-    "shortTagline": "Britisk racinggrønn retro cruiser med kremhvite dekk, fjærsal i skinn og kromlykt.",
-    "description": "Renform Heritage V1 hyller klassisk motorsykkel- og sykkeldesign fra 1950-tallet. Med lakk i dyp britisk racinggrønn, skjult batteri i tankrammen, fjæret skinnsal, kremfargede ballongdekk og krommet frontlykt får du en uforglemmelig cruise-opplevelse.\n\nI esken: Renform Heritage V1 (85 % ferdigmontert), 36V 14Ah integrert batteri + 2 nøkler, 230V batterilader, Krommet LED-frontlykt, lakkerte skjermer og fjærsal, Verktøysett og brukermanual på norsk.",
-    "highlights": [
-      "250W stillegående krankmotor (55 Nm)",
-      "36V 14Ah (504 Wh) skjult tank-integrert batteri – 65–95 km rekkevidde",
-      "Hydrauliske skivebremser (160 mm)",
-      "26 tommer kremfargede cruiserdekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    ],
-    "brand": "Renform",
-    "category": "fatbike",
-    "productType": "Elsykler > Fatbike & Cruiser",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 21990,
-    "compareAtPrice": null,
-    "discountPercent": 0,
-    "color": "Britisk Racinggrønn / Krem",
-    "bulkyItem": true,
-    "weightKg": 24.4,
-    "availability": "in_stock",
-    "condition": "new",
-    "identifierExists": false,
-    "featured": false,
-    "images": {
-      "primary": "/images/products/ebike-35.jpg",
-      "gallery": [
-        "/images/products/ebike-35.jpg"
-      ]
-    },
-    "specifications": {
-      "Motor": "250W stillegående krankmotor (55 Nm)",
-      "Batteri": "36V 14Ah (504 Wh) skjult tank-integrert batteri",
-      "Rekkevidde": "65–95 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "Hydrauliske skivebremser (160 mm)",
-      "Hjulstørrelse": "26 tommer kremfargede cruiserdekk",
-      "Ladetid": "4–5 timer",
-      "Rammestørrelse": "M/L (165–192 cm)",
-      "Maks belastning": "125 kg",
-      "Vekt": "24,4 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    },
-    "options": [],
-    "variants": [
-      {
-        "id": "EBK-35",
-        "sku": "EBK-35",
-        "title": "Standard",
-        "color": "Britisk Racinggrønn / Krem",
-        "price": 21990,
-        "compareAtPrice": null,
-        "availability": "in_stock",
-        "image": "/images/products/ebike-35.jpg"
-      }
-    ]
-  },
-  {
-    "id": "EBK-36",
-    "sku": "EBK-36",
-    "mpn": "EBK-36-250",
-    "slug": "neon-street-x1-250w-urban-moto-elsykkel",
-    "title": "Renform Neon Street X1 250W Urban Cruiser",
-    "shortTagline": "Futuristisk helsort street-cruiser med fulldemping, LED-aksenter og 840 Wh batteri.",
-    "description": "Renform Neon Street X1 leverer et unikt, futuristisk uttrykk i matt sort med diskrete LED-linjer, kraftig fulldemping og lavt tyngdepunkt. Utstyrt med EN 15194-godkjent 250W pedalassistanse opptil 25 km/t og et stort 840 Wh batteri for lange kveldsturer i byen.\n\nI esken: Renform Neon Street X1 (85 % ferdigmontert), 48V 17,5Ah batteri + 2 nøkler, 230V hurtiglader, Integrert LED-lyssystem og pedaler, Verktøysett og brukermanual på norsk.",
-    "highlights": [
-      "250W høymoment børsteløs motor (75 Nm)",
-      "48V 17,5Ah (840 Wh) integrert høykapasitetsbatteri – 75–115 km rekkevidde",
-      "4-stempels hydrauliske skivebremser (203 mm)",
-      "20 tommer brede gatedekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    ],
-    "brand": "Renform",
-    "category": "fatbike",
-    "productType": "Elsykler > Fatbike & Cruiser",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 29990,
-    "compareAtPrice": null,
-    "discountPercent": 0,
-    "color": "Matt Sort / Neon",
-    "bulkyItem": true,
-    "weightKg": 33,
-    "availability": "in_stock",
-    "condition": "new",
-    "identifierExists": false,
-    "featured": false,
-    "images": {
-      "primary": "/images/products/ebike-36.jpg",
-      "gallery": [
-        "/images/products/ebike-36.jpg"
-      ]
-    },
-    "specifications": {
-      "Motor": "250W høymoment børsteløs motor (75 Nm)",
-      "Batteri": "48V 17,5Ah (840 Wh) integrert høykapasitetsbatteri",
-      "Rekkevidde": "75–115 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "4-stempels hydrauliske skivebremser (203 mm)",
-      "Hjulstørrelse": "20 tommer brede gatedekk",
-      "Ladetid": "5,5–6,5 timer",
-      "Rammestørrelse": "One Size (168–195 cm)",
-      "Maks belastning": "150 kg",
-      "Vekt": "33 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    },
-    "options": [],
-    "variants": [
-      {
-        "id": "EBK-36",
-        "sku": "EBK-36",
-        "title": "Standard",
-        "color": "Matt Sort / Neon",
-        "price": 29990,
-        "compareAtPrice": null,
-        "availability": "in_stock",
-        "image": "/images/products/ebike-36.jpg"
-      }
-    ]
-  },
-  {
-    "id": "EBK-37",
-    "sku": "EBK-37",
-    "mpn": "EBK-37-250",
-    "slug": "byfrakt-c2-250w-kompakt-lastesykkel",
-    "title": "Renform Byfrakt C2 250W Kompakt Lastesykkel",
-    "shortTagline": "Signaloransje kompakt lastesykkel med solid frontkasse, bakbrett og 160 kg kapasitet.",
-    "description": "Renform Byfrakt C2 er smidig som en bysykkel, men sterk som en lastesykkel. Den synlige signaloransje rammen har kraftig frontmontert lastekasse, solid bakre bagasjebrett, stabil midtstøtte og 20-tommers forsterkede hjul – perfekt til både dagligvarer og budkjøring.\n\nI esken: Renform Byfrakt C2 (85 % ferdigmontert), 48V 14Ah batteri + 2 nøkler, Frontkasse, bakre bagasjebrett og kraftig midtstøtte, 230V batterilader, skjermer og LED-lykter, Verktøysett og brukermanual på norsk.",
-    "highlights": [
-      "250W sterk krankmotor (75 Nm)",
-      "48V 14Ah (672 Wh) avtakbart rammebatteri – 60–95 km rekkevidde",
-      "Hydrauliske skivebremser (180 mm)",
-      "20 × 3,0 tommer forsterkede cargo-dekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    ],
-    "brand": "Renform",
-    "category": "lastesykler",
-    "productType": "Elsykler > Lastesykler",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 24990,
-    "compareAtPrice": null,
-    "discountPercent": 0,
-    "color": "Signaloransje",
-    "bulkyItem": true,
-    "weightKg": 29.8,
-    "availability": "in_stock",
-    "condition": "new",
-    "identifierExists": false,
-    "featured": false,
-    "images": {
-      "primary": "/images/products/ebike-37.jpg",
-      "gallery": [
-        "/images/products/ebike-37.jpg"
-      ]
-    },
-    "specifications": {
-      "Motor": "250W sterk krankmotor (75 Nm)",
-      "Batteri": "48V 14Ah (672 Wh) avtakbart rammebatteri",
-      "Rekkevidde": "60–95 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "Hydrauliske skivebremser (180 mm)",
-      "Hjulstørrelse": "20 × 3,0 tommer forsterkede cargo-dekk",
-      "Ladetid": "5–6 timer",
-      "Rammestørrelse": "One Size (155–192 cm)",
-      "Maks belastning": "160 kg",
-      "Vekt": "29,8 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    },
-    "options": [],
-    "variants": [
-      {
-        "id": "EBK-37",
-        "sku": "EBK-37",
-        "title": "Standard",
-        "color": "Signaloransje",
-        "price": 24990,
-        "compareAtPrice": null,
-        "availability": "in_stock",
-        "image": "/images/products/ebike-37.jpg"
-      }
-    ]
-  },
-  {
-    "id": "EBK-38",
-    "sku": "EBK-38",
-    "mpn": "EBK-38-250",
-    "slug": "nomad-d1-250w-langrekkevidde-scrambler",
-    "title": "Renform Nomad D1 250W Langrekkevidde Scrambler",
-    "shortTagline": "Ørkenkhaki fulldempet ekspedisjons-scrambler med dobbelt batteri og opptil 140 km rekkevidde.",
-    "description": "Renform Nomad D1 er bygget for lange eventyr uten rekkeviddeangst. Med dobbelt batterisystem på hele 960 Wh, fulldempet ramme i ørkenkhaki, kraftig bagasjebrett og stor rund LED-lykt tar denne sykkelen deg opptil 140 km på én lading.\n\nI esken: Renform Nomad D1 (85 % ferdigmontert), Dobbelt 48V batterisystem (960 Wh) + nøkler, 230V hurtiglader, Bakre bagasjebrett, rund LED-lykt og støtte, Verktøysett og brukermanual på norsk.",
-    "highlights": [
-      "250W høymoment børsteløs motor (75 Nm)",
-      "48V 20Ah (960 Wh) dobbelt litiumbatteri-system – 90–140 km rekkevidde",
-      "4-stempels hydrauliske skivebremser (180 mm)",
-      "20 × 4,0 tommer all-terrain fatbike-dekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    ],
-    "brand": "Renform",
-    "category": "fatbike",
-    "productType": "Elsykler > Fatbike & Cruiser",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 27990,
-    "compareAtPrice": null,
-    "discountPercent": 0,
-    "color": "Ørkenkhaki",
-    "bulkyItem": true,
-    "weightKg": 31.5,
-    "availability": "in_stock",
-    "condition": "new",
-    "identifierExists": false,
-    "featured": false,
-    "images": {
-      "primary": "/images/products/ebike-38.jpg",
-      "gallery": [
-        "/images/products/ebike-38.jpg"
-      ]
-    },
-    "specifications": {
-      "Motor": "250W høymoment børsteløs motor (75 Nm)",
-      "Batteri": "48V 20Ah (960 Wh) dobbelt litiumbatteri-system",
-      "Rekkevidde": "90–140 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "4-stempels hydrauliske skivebremser (180 mm)",
-      "Hjulstørrelse": "20 × 4,0 tommer all-terrain fatbike-dekk",
-      "Ladetid": "6–7 timer",
-      "Rammestørrelse": "One Size (165–195 cm)",
-      "Maks belastning": "150 kg",
-      "Vekt": "31,5 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    },
-    "options": [],
-    "variants": [
-      {
-        "id": "EBK-38",
-        "sku": "EBK-38",
-        "title": "Standard",
-        "color": "Ørkenkhaki",
-        "price": 27990,
-        "compareAtPrice": null,
-        "availability": "in_stock",
-        "image": "/images/products/ebike-38.jpg"
-      }
-    ]
-  },
-  {
-    "id": "EBK-39",
-    "sku": "EBK-39",
-    "mpn": "EBK-39-250",
-    "slug": "sommer-breeze-250w-strandcruiser",
-    "title": "Renform Sommer Breeze 250W Strandcruiser",
-    "shortTagline": "Sjarmerende korallrosa og mintgrønn cruiser med flettet kurv og kremfargede dekk.",
-    "description": "Renform Sommer Breeze bringer ekte feriefølelse til hver sykkeltur. Den lekne korallrosa og mintgrønne rammen med lavt innsteg, flettet frontkurv, kremhvite dekk og myk brun sal gjør den til en favoritt langs kysten, i parken og til sommerhytta.\n\nI esken: Renform Sommer Breeze (85 % ferdigmontert), 36V 13Ah batteri + 2 nøkler, Flettet frontkurv, lakkert bagasjebrett og skjermer, 230V batterilader og pedaler, Verktøysett og brukermanual på norsk.",
-    "highlights": [
-      "250W stillegående navmotor (48 Nm)",
-      "36V 13Ah (468 Wh) integrert rammebatteri – 60–85 km rekkevidde",
-      "Skivebremser foran og bak (160 mm)",
-      "26 tommer kremfargede cruiserdekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    ],
-    "brand": "Renform",
-    "category": "fatbike",
-    "productType": "Elsykler > Fatbike & Cruiser",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 16990,
-    "compareAtPrice": null,
-    "discountPercent": 0,
-    "color": "Korallrosa / Mintgrønn",
-    "bulkyItem": true,
-    "weightKg": 23.8,
-    "availability": "in_stock",
-    "condition": "new",
-    "identifierExists": false,
-    "featured": false,
-    "images": {
-      "primary": "/images/products/ebike-39.jpg",
-      "gallery": [
-        "/images/products/ebike-39.jpg"
-      ]
-    },
-    "specifications": {
-      "Motor": "250W stillegående navmotor (48 Nm)",
-      "Batteri": "36V 13Ah (468 Wh) integrert rammebatteri",
-      "Rekkevidde": "60–85 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "Skivebremser foran og bak (160 mm)",
-      "Hjulstørrelse": "26 tommer kremfargede cruiserdekk",
-      "Ladetid": "4–5 timer",
-      "Rammestørrelse": "S/M (152–182 cm)",
-      "Maks belastning": "120 kg",
-      "Vekt": "23,8 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    },
-    "options": [],
-    "variants": [
-      {
-        "id": "EBK-39",
-        "sku": "EBK-39",
-        "title": "Standard",
-        "color": "Korallrosa / Mintgrønn",
-        "price": 16990,
-        "compareAtPrice": null,
-        "availability": "in_stock",
-        "image": "/images/products/ebike-39.jpg"
-      }
-    ]
-  },
-  {
-    "id": "EBK-40",
-    "sku": "EBK-40",
-    "mpn": "EBK-40-250",
-    "slug": "apex-m1-250w-fulldempet-street-fatbike",
-    "title": "Renform Apex M1 250W Fulldempet Street-Fatbike",
-    "shortTagline": "Rå sølv og sort fulldempet fatbike med gullfarget opp-ned dempegaffel.",
-    "description": "Renform Apex M1 skiller seg ut med sin markante opp-ned gullgaffel, kraftige fulldemping og åpne sølv-og-sorte aluminiumsramme. Med bredt grep, god bakkeklaring og 720 Wh batteri får du en leken og solid el-sykkel for både asfalt og grus.\n\nI esken: Renform Apex M1 (85 % ferdigmontert), 48V 15Ah batteri + 2 nøkler, 230V batterilader, Kraftig rund LED-frontlykt, bakskjerm og pedaler, Verktøysett og brukermanual på norsk.",
-    "highlights": [
-      "250W høymoment krankmotor (80 Nm)",
-      "48V 15Ah (720 Wh) integrert batteri – 70–105 km rekkevidde",
-      "4-stempels hydrauliske skivebremser (203 mm)",
-      "20 × 4,0 tommer brede terrengdekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    ],
-    "brand": "Renform",
-    "category": "fatbike",
-    "productType": "Elsykler > Fatbike & Cruiser",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 28990,
-    "compareAtPrice": null,
-    "discountPercent": 0,
-    "color": "Sølv / Sort / Gull",
-    "bulkyItem": true,
-    "weightKg": 29.6,
-    "availability": "in_stock",
-    "condition": "new",
-    "identifierExists": false,
-    "featured": false,
-    "images": {
-      "primary": "/images/products/ebike-40.jpg",
-      "gallery": [
-        "/images/products/ebike-40.jpg"
-      ]
-    },
-    "specifications": {
-      "Motor": "250W høymoment krankmotor (80 Nm)",
-      "Batteri": "48V 15Ah (720 Wh) integrert batteri",
-      "Rekkevidde": "70–105 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "4-stempels hydrauliske skivebremser (203 mm)",
-      "Hjulstørrelse": "20 × 4,0 tommer brede terrengdekk",
-      "Ladetid": "5–6 timer",
-      "Rammestørrelse": "One Size (168–195 cm)",
-      "Maks belastning": "145 kg",
-      "Vekt": "29,6 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    },
-    "options": [],
-    "variants": [
-      {
-        "id": "EBK-40",
-        "sku": "EBK-40",
-        "title": "Standard",
-        "color": "Sølv / Sort / Gull",
-        "price": 28990,
-        "compareAtPrice": null,
-        "availability": "in_stock",
-        "image": "/images/products/ebike-40.jpg"
-      }
-    ]
-  },
-  {
-    "id": "EBK-41",
-    "sku": "EBK-41",
-    "mpn": "EBK-41-250",
-    "slug": "aero-karbon-r1-250w-landevei-elsykkel",
-    "title": "Renform Aero Karbon R1 250W Landevei El-sykkel",
-    "shortTagline": "Fjærlett matt sort karbon landeveissykkel på 14,8 kg med bukkestyre og aero-hjul.",
-    "description": "Renform Aero Karbon R1 er en lynrask landeveissykkel med skjult 250W hjelpemotor som kun hjelper deg når bakkene blir bratte eller motvinden tar i. Med helkarbonramme, høyprofilhjul og vekt på kun 14,8 kg føles den som en rendyrket racingsykkel.\n\nI esken: Renform Aero Karbon R1 (85 % ferdigmontert), 36V 10Ah integrert batteri, 230V kompaktlader og flaskeholder, Reflekser og ringeklokke, Verktøysett og brukermanual på norsk.",
-    "highlights": [
-      "250W ultralett landeveis-krankmotor (50 Nm)",
-      "36V 10Ah (360 Wh) helintegrert karbonramme-batteri – 70–110 km rekkevidde",
-      "Hydrauliske landeveis-skivebremser (160 mm)",
-      "28 tommer karbon aero-hjulsett",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    ],
-    "brand": "Renform",
-    "category": "hybrid",
-    "productType": "Elsykler > Landevei & Hybrid",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 34990,
-    "compareAtPrice": null,
-    "discountPercent": 0,
-    "color": "Matt Karbon Sort",
-    "bulkyItem": true,
-    "weightKg": 14.8,
-    "availability": "in_stock",
-    "condition": "new",
-    "identifierExists": false,
-    "featured": true,
-    "images": {
-      "primary": "/images/products/ebike-41.jpg",
-      "gallery": [
-        "/images/products/ebike-41.jpg"
-      ]
-    },
-    "specifications": {
-      "Motor": "250W ultralett landeveis-krankmotor (50 Nm)",
-      "Batteri": "36V 10Ah (360 Wh) helintegrert karbonramme-batteri",
-      "Rekkevidde": "70–110 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "Hydrauliske landeveis-skivebremser (160 mm)",
-      "Hjulstørrelse": "28 tommer karbon aero-hjulsett",
-      "Ladetid": "3–4 timer",
-      "Rammestørrelse": "M/L (170–192 cm)",
-      "Maks belastning": "115 kg",
-      "Vekt": "14,8 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    },
-    "options": [],
-    "variants": [
-      {
-        "id": "EBK-41",
-        "sku": "EBK-41",
-        "title": "Standard",
-        "color": "Matt Karbon Sort",
-        "price": 34990,
-        "compareAtPrice": null,
-        "availability": "in_stock",
-        "image": "/images/products/ebike-41.jpg"
-      }
-    ]
-  },
-  {
-    "id": "EBK-42",
-    "sku": "EBK-42",
-    "mpn": "EBK-42-250",
-    "slug": "grus-g1-250w-karbon-gravel-elsykkel",
-    "title": "Renform Grus G1 250W Karbon Gravel El-sykkel",
-    "shortTagline": "Smaragdgrønn karbon grussykkel med bukkestyre og brede tan-wall graveldekk.",
-    "description": "Renform Grus G1 i dyp smaragdgrønn metallic er skapt for norske grusveier, fjelloverganger og langpendling i høyt tempo. Karbonrammen demper vibrasjoner fra grusen, mens 420 Wh batteri og 55 Nm lettvektsmotor gir uanstrengt klatring hele dagen.\n\nI esken: Renform Grus G1 (85 % ferdigmontert), 36V 11,6Ah integrert batteri, 230V batterilader og flaskeholdere, Pedaler, reflekser og ringeklokke, Verktøysett og brukermanual på norsk.",
-    "highlights": [
-      "250W lettvekts krankmotor (55 Nm)",
-      "36V 11,6Ah (420 Wh) integrert rammebatteri – 75–115 km rekkevidde",
-      "Hydrauliske skivebremser (160 mm)",
-      "28 tommer graveldekk med lys sidevegg",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    ],
-    "brand": "Renform",
-    "category": "hybrid",
-    "productType": "Elsykler > Landevei & Hybrid",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 31990,
-    "compareAtPrice": null,
-    "discountPercent": 0,
-    "color": "Smaragdgrønn",
-    "bulkyItem": true,
-    "weightKg": 15.6,
-    "availability": "in_stock",
-    "condition": "new",
-    "identifierExists": false,
-    "featured": false,
-    "images": {
-      "primary": "/images/products/ebike-42.jpg",
-      "gallery": [
-        "/images/products/ebike-42.jpg"
-      ]
-    },
-    "specifications": {
-      "Motor": "250W lettvekts krankmotor (55 Nm)",
-      "Batteri": "36V 11,6Ah (420 Wh) integrert rammebatteri",
-      "Rekkevidde": "75–115 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "Hydrauliske skivebremser (160 mm)",
-      "Hjulstørrelse": "28 tommer graveldekk med lys sidevegg",
-      "Ladetid": "3,5–4,5 timer",
-      "Rammestørrelse": "M/L (168–192 cm)",
-      "Maks belastning": "120 kg",
-      "Vekt": "15,6 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    },
-    "options": [],
-    "variants": [
-      {
-        "id": "EBK-42",
-        "sku": "EBK-42",
-        "title": "Standard",
-        "color": "Smaragdgrønn",
-        "price": 31990,
-        "compareAtPrice": null,
-        "availability": "in_stock",
-        "image": "/images/products/ebike-42.jpg"
-      }
-    ]
-  },
-  {
-    "id": "EBK-43",
-    "sku": "EBK-43",
-    "mpn": "EBK-43-250",
-    "slug": "langtur-t2-250w-premium-touring-hybrid",
-    "title": "Renform Langtur T2 250W Premium Touring Hybrid",
-    "shortTagline": "Matt skifergrå langtur- og helårspendler med beltdrift, dempegaffel og sideveske.",
-    "description": "Renform Langtur T2 er den komplette helårssykkelen for krevende pendlere og sykkelturister. Vedlikeholdsfri beltdrift, 630 Wh integrert batteri, kraftig frontdemping, heldekkende skjermer og medfølgende vanntett sideveske gjør den klar for tusenvis av problemfrie kilometer.\n\nI esken: Renform Langtur T2 (85 % ferdigmontert), 36V 17,5Ah batteri + 2 nøkler, Bagasjebrett med vanntett sideveske, skjermer og LED-lys, 230V batterilader og pedaler, Verktøysett og brukermanual på norsk.",
-    "highlights": [
-      "250W krankmotor med dreiemomentsensor (75 Nm)",
-      "36V 17,5Ah (630 Wh) integrert, låsbart rammebatteri – 85–125 km rekkevidde",
-      "Hydrauliske skivebremser (180 mm)",
-      "28 tommer helårs touringdekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    ],
-    "brand": "Renform",
-    "category": "hybrid",
-    "productType": "Elsykler > Landevei & Hybrid",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 25990,
-    "compareAtPrice": null,
-    "discountPercent": 0,
-    "color": "Matt Skifergrå",
-    "bulkyItem": true,
-    "weightKg": 23.2,
-    "availability": "in_stock",
-    "condition": "new",
-    "identifierExists": false,
-    "featured": false,
-    "images": {
-      "primary": "/images/products/ebike-43.jpg",
-      "gallery": [
-        "/images/products/ebike-43.jpg"
-      ]
-    },
-    "specifications": {
-      "Motor": "250W krankmotor med dreiemomentsensor (75 Nm)",
-      "Batteri": "36V 17,5Ah (630 Wh) integrert, låsbart rammebatteri",
-      "Rekkevidde": "85–125 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "Hydrauliske skivebremser (180 mm)",
-      "Hjulstørrelse": "28 tommer helårs touringdekk",
-      "Ladetid": "5–6 timer",
-      "Rammestørrelse": "M/L (168–194 cm)",
-      "Maks belastning": "135 kg",
-      "Vekt": "23,2 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    },
-    "options": [],
-    "variants": [
-      {
-        "id": "EBK-43",
-        "sku": "EBK-43",
-        "title": "Standard",
-        "color": "Matt Skifergrå",
-        "price": 25990,
-        "compareAtPrice": null,
-        "availability": "in_stock",
-        "image": "/images/products/ebike-43.jpg"
-      }
-    ]
-  },
-  {
-    "id": "EBK-44",
-    "sku": "EBK-44",
-    "mpn": "EBK-44-250",
-    "slug": "corsa-r2-250w-karbon-aero-landevei",
-    "title": "Renform Corsa R2 250W Karbon Aero Landevei",
-    "shortTagline": "Italienskinspirert rubinrød karbonracer på 14,6 kg med integrert elektrisk assistanse.",
-    "description": "Renform Corsa R2 i glødende metallic rubinrød kombinerer aerodynamisk karbonkonstruksjon med diskret elektrisk hjelp i stigningene. Med 14,6 kg egenvekt og responsiv geometri holder du enkelt følge med treningsgruppa over lange distanser.\n\nI esken: Renform Corsa R2 (85 % ferdigmontert), 36V 10Ah integrert batteri, 230V hurtiglader, Reflekser og ringeklokke, Verktøysett og brukermanual på norsk.",
-    "highlights": [
-      "250W ultralett landeveis-krankmotor (50 Nm)",
-      "36V 10Ah (360 Wh) skjult rammebatteri – 70–110 km rekkevidde",
-      "Hydrauliske skivebremser (160 mm)",
-      "28 tommer karbon høyprofilhjul",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    ],
-    "brand": "Renform",
-    "category": "hybrid",
-    "productType": "Elsykler > Landevei & Hybrid",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 35990,
-    "compareAtPrice": null,
-    "discountPercent": 0,
-    "color": "Metallic Rubinrød",
-    "bulkyItem": true,
-    "weightKg": 14.6,
-    "availability": "in_stock",
-    "condition": "new",
-    "identifierExists": false,
-    "featured": false,
-    "images": {
-      "primary": "/images/products/ebike-44.jpg",
-      "gallery": [
-        "/images/products/ebike-44.jpg"
-      ]
-    },
-    "specifications": {
-      "Motor": "250W ultralett landeveis-krankmotor (50 Nm)",
-      "Batteri": "36V 10Ah (360 Wh) skjult rammebatteri",
-      "Rekkevidde": "70–110 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "Hydrauliske skivebremser (160 mm)",
-      "Hjulstørrelse": "28 tommer karbon høyprofilhjul",
-      "Ladetid": "3–4 timer",
-      "Rammestørrelse": "M/L (170–192 cm)",
-      "Maks belastning": "115 kg",
-      "Vekt": "14,6 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    },
-    "options": [],
-    "variants": [
-      {
-        "id": "EBK-44",
-        "sku": "EBK-44",
-        "title": "Standard",
-        "color": "Metallic Rubinrød",
-        "price": 35990,
-        "compareAtPrice": null,
-        "availability": "in_stock",
-        "image": "/images/products/ebike-44.jpg"
-      }
-    ]
-  },
-  {
-    "id": "EBK-45",
-    "sku": "EBK-45",
-    "mpn": "EBK-45-250",
-    "slug": "stigrus-g2-250w-karbon-gravel-elsykkel",
-    "title": "Renform StiGrus G2 250W Karbon Gravel El-sykkel",
-    "shortTagline": "Sandbeige karbon grussykkel med kraftige hjul for bikepacking og langtur.",
-    "description": "Renform StiGrus G2 i matt sandbeige er en allsidig el-grussykkel med rikelig dekklaring og solid hjulsett. Enten du utforsker øde fjellveier, pendler raskt eller planlegger bikepacking-helg, gir karbonrammen og 420 Wh-batteriet maksimal frihet.\n\nI esken: Renform StiGrus G2 (85 % ferdigmontert), 36V 11,6Ah integrert batteri, 230V batterilader, Pedaler, reflekser og ringeklokke, Verktøysett og brukermanual på norsk.",
-    "highlights": [
-      "250W lettvekts krankmotor (55 Nm)",
-      "36V 11,6Ah (420 Wh) integrert rammebatteri – 75–115 km rekkevidde",
-      "Hydrauliske skivebremser (160 mm)",
-      "28 tommer brede graveldekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    ],
-    "brand": "Renform",
-    "category": "hybrid",
-    "productType": "Elsykler > Landevei & Hybrid",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 30990,
-    "compareAtPrice": null,
-    "discountPercent": 0,
-    "color": "Sandbeige",
-    "bulkyItem": true,
-    "weightKg": 15.9,
-    "availability": "in_stock",
-    "condition": "new",
-    "identifierExists": false,
-    "featured": false,
-    "images": {
-      "primary": "/images/products/ebike-45.jpg",
-      "gallery": [
-        "/images/products/ebike-45.jpg"
-      ]
-    },
-    "specifications": {
-      "Motor": "250W lettvekts krankmotor (55 Nm)",
-      "Batteri": "36V 11,6Ah (420 Wh) integrert rammebatteri",
-      "Rekkevidde": "75–115 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "Hydrauliske skivebremser (160 mm)",
-      "Hjulstørrelse": "28 tommer brede graveldekk",
-      "Ladetid": "3,5–4,5 timer",
-      "Rammestørrelse": "M/L (168–192 cm)",
-      "Maks belastning": "120 kg",
-      "Vekt": "15,9 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    },
-    "options": [],
-    "variants": [
-      {
-        "id": "EBK-45",
-        "sku": "EBK-45",
-        "title": "Standard",
-        "color": "Sandbeige",
-        "price": 30990,
-        "compareAtPrice": null,
-        "availability": "in_stock",
-        "image": "/images/products/ebike-45.jpg"
-      }
-    ]
-  },
-  {
-    "id": "EBK-46",
-    "sku": "EBK-46",
-    "mpn": "EBK-46-250",
-    "slug": "kystvei-t3-250w-lavt-innsteg-touring",
-    "title": "Renform Kystvei T3 250W Lavt Innsteg Touring",
-    "shortTagline": "Stålblå metallic touring-hybrid med lavt innsteg, dempegaffel og lang rekkevidde.",
-    "description": "Renform Kystvei T3 kombinerer enkel påstigning med ekte tursykkel-kapasitet. Den stålblå rammen har kraftig integrert 576 Wh batteri, låsbar dempegaffel, fullt skjermsett og solid bagasjebrett som takler både sykkelvesker og barnesete.\n\nI esken: Renform Kystvei T3 (85 % ferdigmontert), 36V 16Ah batteri + 2 nøkler, Bagasjebrett, skjermer og integrerte LED-lykter, 230V batterilader og pedaler, Verktøysett og brukermanual på norsk.",
-    "highlights": [
-      "250W børsteløs krankmotor (65 Nm)",
-      "36V 16Ah (576 Wh) integrert, låsbart litiumbatteri – 80–115 km rekkevidde",
-      "Hydrauliske skivebremser (180 mm / 160 mm)",
-      "28 tommer allværs touringdekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    ],
-    "brand": "Renform",
-    "category": "hybrid",
-    "productType": "Elsykler > Landevei & Hybrid",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 22990,
-    "compareAtPrice": null,
-    "discountPercent": 0,
-    "color": "Stålblå Metallic",
-    "bulkyItem": true,
-    "weightKg": 23.4,
-    "availability": "in_stock",
-    "condition": "new",
-    "identifierExists": false,
-    "featured": false,
-    "images": {
-      "primary": "/images/products/ebike-46.jpg",
-      "gallery": [
-        "/images/products/ebike-46.jpg"
-      ]
-    },
-    "specifications": {
-      "Motor": "250W børsteløs krankmotor (65 Nm)",
-      "Batteri": "36V 16Ah (576 Wh) integrert, låsbart litiumbatteri",
-      "Rekkevidde": "80–115 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "Hydrauliske skivebremser (180 mm / 160 mm)",
-      "Hjulstørrelse": "28 tommer allværs touringdekk",
-      "Ladetid": "4,5–5,5 timer",
-      "Rammestørrelse": "S/M (158–186 cm)",
-      "Maks belastning": "130 kg",
-      "Vekt": "23,4 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    },
-    "options": [],
-    "variants": [
-      {
-        "id": "EBK-46",
-        "sku": "EBK-46",
-        "title": "Standard",
-        "color": "Stålblå Metallic",
-        "price": 22990,
-        "compareAtPrice": null,
-        "availability": "in_stock",
-        "image": "/images/products/ebike-46.jpg"
-      }
-    ]
-  },
-  {
-    "id": "EBK-47",
-    "sku": "EBK-47",
-    "mpn": "EBK-47-250",
-    "slug": "mono-carbon-u1-250w-design-elsykkel",
-    "title": "Renform Mono Carbon U1 250W Design El-sykkel",
-    "shortTagline": "Futuristisk monocoque karbon el-sykkel med 3-eikers karbonhjul og integrert baklys.",
-    "description": "Renform Mono Carbon U1 er et blikkfang uten sidestykke. Støpt i ett stykke karbonfiber med 3-eikers karbonhjul, sømløst integrert rødt LED-baklys og vekt på kun 15,2 kg, gir den en elektrisk og lynrask kjøreopplevelse i toppklassen.\n\nI esken: Renform Mono Carbon U1 (85 % ferdigmontert), 36V 11,1Ah integrert batteri, 230V hurtiglader, Integrert LED-baklys og pedaler, Verktøysett og brukermanual på norsk.",
-    "highlights": [
-      "250W integrert lettvekts krankmotor (55 Nm)",
-      "36V 11,1Ah (400 Wh) integrert rammebatteri – 65–100 km rekkevidde",
-      "Hydrauliske skivebremser (160 mm)",
-      "28 tommer 3-eikers karbonhjul",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    ],
-    "brand": "Renform",
-    "category": "hybrid",
-    "productType": "Elsykler > Landevei & Hybrid",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 36990,
-    "compareAtPrice": null,
-    "discountPercent": 0,
-    "color": "Matt Karbon Sort",
-    "bulkyItem": true,
-    "weightKg": 15.2,
-    "availability": "in_stock",
-    "condition": "new",
-    "identifierExists": false,
-    "featured": true,
-    "images": {
-      "primary": "/images/products/ebike-47.jpg",
-      "gallery": [
-        "/images/products/ebike-47.jpg"
-      ]
-    },
-    "specifications": {
-      "Motor": "250W integrert lettvekts krankmotor (55 Nm)",
-      "Batteri": "36V 11,1Ah (400 Wh) integrert rammebatteri",
-      "Rekkevidde": "65–100 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "Hydrauliske skivebremser (160 mm)",
-      "Hjulstørrelse": "28 tommer 3-eikers karbonhjul",
-      "Ladetid": "3,5–4 timer",
-      "Rammestørrelse": "M/L (168–192 cm)",
-      "Maks belastning": "115 kg",
-      "Vekt": "15,2 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    },
-    "options": [],
-    "variants": [
-      {
-        "id": "EBK-47",
-        "sku": "EBK-47",
-        "title": "Standard",
-        "color": "Matt Karbon Sort",
-        "price": 36990,
-        "compareAtPrice": null,
-        "availability": "in_stock",
-        "image": "/images/products/ebike-47.jpg"
-      }
-    ]
-  },
-  {
-    "id": "EBK-48",
-    "sku": "EBK-48",
-    "mpn": "EBK-48-250",
-    "slug": "terra-suv-250w-fulldempet-touring-hybrid",
-    "title": "Renform Terra SUV 250W Fulldempet Touring Hybrid",
-    "shortTagline": "Metallic bronse fulldempet SUV trekking-sykkel komplett med skjermer, lys og bagasjebrett.",
-    "description": "Renform Terra SUV gir deg maksimal komfort på både hullete asfalt, grusveier og skogsstier. Den fulldempede rammen i metallic bronse kommer ferdig utstyrt med heldekkende skjermer, bagasjebrett, kraftig belysning og stort 672 Wh batteri.\n\nI esken: Renform Terra SUV (85 % ferdigmontert), 48V 14Ah batteri + 2 nøkler, Skjermer, bagasjebrett og integrerte LED-lykter, 230V batterilader og pedaler, Verktøysett og brukermanual på norsk.",
-    "highlights": [
-      "250W krankmotor med dreiemomentsensor (80 Nm)",
-      "48V 14Ah (672 Wh) integrert rammebatteri – 80–120 km rekkevidde",
-      "Hydrauliske skivebremser (180 mm)",
-      "27,5 tommer all-terrain SUV-dekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    ],
-    "brand": "Renform",
-    "category": "hybrid",
-    "productType": "Elsykler > Landevei & Hybrid",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 29490,
-    "compareAtPrice": null,
-    "discountPercent": 0,
-    "color": "Metallic Bronse",
-    "bulkyItem": true,
-    "weightKg": 25.4,
-    "availability": "in_stock",
-    "condition": "new",
-    "identifierExists": false,
-    "featured": false,
-    "images": {
-      "primary": "/images/products/ebike-48.jpg",
-      "gallery": [
-        "/images/products/ebike-48.jpg"
-      ]
-    },
-    "specifications": {
-      "Motor": "250W krankmotor med dreiemomentsensor (80 Nm)",
-      "Batteri": "48V 14Ah (672 Wh) integrert rammebatteri",
-      "Rekkevidde": "80–120 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "Hydrauliske skivebremser (180 mm)",
-      "Hjulstørrelse": "27,5 tommer all-terrain SUV-dekk",
-      "Ladetid": "5–6 timer",
-      "Rammestørrelse": "M/L (168–194 cm)",
-      "Maks belastning": "135 kg",
-      "Vekt": "25,4 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    },
-    "options": [],
-    "variants": [
-      {
-        "id": "EBK-48",
-        "sku": "EBK-48",
-        "title": "Standard",
-        "color": "Metallic Bronse",
-        "price": 29490,
-        "compareAtPrice": null,
-        "availability": "in_stock",
-        "image": "/images/products/ebike-48.jpg"
-      }
-    ]
-  },
-  {
-    "id": "EBK-49",
-    "sku": "EBK-49",
-    "mpn": "EBK-49-250",
-    "slug": "veloce-r3-250w-endurance-landevei",
-    "title": "Renform Veloce R3 250W Endurance Landevei",
-    "shortTagline": "Hvit og sort karbon endurance landeveissykkel med oppreist komfortgeometri.",
-    "description": "Renform Veloce R3 i kontrastrik hvit og karbon sort er utviklet for lange landeveisturer der komfort og fart går hånd i hånd. Med lav vekt på 15,1 kg, bukkestyre og sømløs elektrisk assistanse blir motbakker og langetapper en ren fornøyelse.\n\nI esken: Renform Veloce R3 (85 % ferdigmontert), 36V 10,5Ah integrert batteri, 230V kompaktlader, Reflekser og ringeklokke, Verktøysett og brukermanual på norsk.",
-    "highlights": [
-      "250W lettvekts landeveis-krankmotor (50 Nm)",
-      "36V 10,5Ah (380 Wh) integrert rammebatteri – 75–115 km rekkevidde",
-      "Hydrauliske landeveis-skivebremser (160 mm)",
-      "28 tommer raske landeveisdekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    ],
-    "brand": "Renform",
-    "category": "hybrid",
-    "productType": "Elsykler > Landevei & Hybrid",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 32990,
-    "compareAtPrice": null,
-    "discountPercent": 0,
-    "color": "Hvit / Karbon Sort",
-    "bulkyItem": true,
-    "weightKg": 15.1,
-    "availability": "in_stock",
-    "condition": "new",
-    "identifierExists": false,
-    "featured": false,
-    "images": {
-      "primary": "/images/products/ebike-49.jpg",
-      "gallery": [
-        "/images/products/ebike-49.jpg"
-      ]
-    },
-    "specifications": {
-      "Motor": "250W lettvekts landeveis-krankmotor (50 Nm)",
-      "Batteri": "36V 10,5Ah (380 Wh) integrert rammebatteri",
-      "Rekkevidde": "75–115 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "Hydrauliske landeveis-skivebremser (160 mm)",
-      "Hjulstørrelse": "28 tommer raske landeveisdekk",
-      "Ladetid": "3,5–4 timer",
-      "Rammestørrelse": "M/L (168–192 cm)",
-      "Maks belastning": "115 kg",
-      "Vekt": "15,1 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    },
-    "options": [],
-    "variants": [
-      {
-        "id": "EBK-49",
-        "sku": "EBK-49",
-        "title": "Standard",
-        "color": "Hvit / Karbon Sort",
-        "price": 32990,
-        "compareAtPrice": null,
-        "availability": "in_stock",
-        "image": "/images/products/ebike-49.jpg"
-      }
-    ]
-  },
-  {
-    "id": "EBK-50",
-    "sku": "EBK-50",
-    "mpn": "EBK-50-250",
-    "slug": "titan-classic-250w-touring-pendler",
-    "title": "Renform Titan Classic 250W Touring Pendler",
-    "shortTagline": "Tidløs rå titan-sølv pendlersykkel med brun skinnsal, skjermer og bagasjebrett.",
-    "description": "Renform Titan Classic forener varig håndverksfølelse med lett vekt på kun 19,6 kg. Den børstede sølvrammen med klassisk brun skinnsal, matchende holker, kraftig frontlykt og praktisk bagasjebrett passer perfekt til stilbevisste pendlere som vil ha kvalitet i hvert ledd.\n\nI esken: Renform Titan Classic (85 % ferdigmontert), 36V 14Ah batteri + 2 nøkler, Bagasjebrett, skjermer og LED-frontlykt, 230V batterilader og pedaler, Verktøysett og brukermanual på norsk.",
-    "highlights": [
-      "250W stillegående krankmotor (60 Nm)",
-      "36V 14Ah (504 Wh) helintegrert rammebatteri – 75–110 km rekkevidde",
-      "Hydrauliske skivebremser (160 mm)",
-      "28 tommer punkteringsbeskyttede touringdekk",
-      "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    ],
-    "brand": "Renform",
-    "category": "hybrid",
-    "productType": "Elsykler > Landevei & Hybrid",
-    "googleProductCategory": "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-    "price": 23490,
-    "compareAtPrice": null,
-    "discountPercent": 0,
-    "color": "Rå Titan / Brun sal",
-    "bulkyItem": true,
-    "weightKg": 19.6,
-    "availability": "in_stock",
-    "condition": "new",
-    "identifierExists": false,
-    "featured": false,
-    "images": {
-      "primary": "/images/products/ebike-50.jpg",
-      "gallery": [
-        "/images/products/ebike-50.jpg"
-      ]
-    },
-    "specifications": {
-      "Motor": "250W stillegående krankmotor (60 Nm)",
-      "Batteri": "36V 14Ah (504 Wh) helintegrert rammebatteri",
-      "Rekkevidde": "75–110 km per lading",
-      "Toppfart": "25 km/t (lovlig pedalassistanse)",
-      "Bremser": "Hydrauliske skivebremser (160 mm)",
-      "Hjulstørrelse": "28 tommer punkteringsbeskyttede touringdekk",
-      "Ladetid": "4–5 timer",
-      "Rammestørrelse": "M/L (168–193 cm)",
-      "Maks belastning": "125 kg",
-      "Vekt": "19,6 kg",
-      "Garanti": "2 års garanti og 5 års reklamasjonsrett i Norge",
-      "Veigodkjenning": "Godkjent for bruk på offentlig vei i Norge (EN 15194 / 250W / maks 25 km/t assistanse)."
-    },
-    "options": [],
-    "variants": [
-      {
-        "id": "EBK-50",
-        "sku": "EBK-50",
-        "title": "Standard",
-        "color": "Rå Titan / Brun sal",
-        "price": 23490,
-        "compareAtPrice": null,
-        "availability": "in_stock",
-        "image": "/images/products/ebike-50.jpg"
+        "image": "/images/products/arena-180-skrivebord-med-hylleoverbygg-eik-1.jpg"
       }
     ]
   }

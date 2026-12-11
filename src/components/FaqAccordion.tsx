@@ -7,19 +7,19 @@ import { STORE_CONFIG } from "@/config/store";
 const FAQ_ITEMS = [
   {
     q: "Hvilke betalingsmåter godtar dere?",
-    a: "Vi tilbyr kontant betaling ved levering (oppkrav). Du betaler ingenting på nett – hele beløpet betales kontant til sjåføren når elsykkelen leveres. 0 kr i gebyr.",
+    a: "Vi tilbyr kontant betaling ved levering (oppkrav). Du betaler ingenting på nett – hele beløpet betales kontant til sjåføren når bordet leveres. 0 kr i gebyr.",
   },
   {
-    q: "Hvordan leveres elsyklene?",
-    a: "Frakt er gratis (0 kr) i hele Fastlands-Norge. Elsyklene leveres 85 % ferdigmontert i solid emballasje som stykkgods/hjemlevering med sporingsnummer. Transportøren kontakter deg på forhånd for å avtale tidspunkt. Du monterer styre, pedaler og forhjul på ca. 20–30 minutter med medfølgende verktøy.",
+    q: "Hvordan leveres bordene?",
+    a: "Alle bord er på lager i Norge, og frakt er gratis (0 kr) i hele Fastlands-Norge. Bordene leveres flatpakket i solid emballasje med verktøy og monteringsanvisning. Større bord sendes som stykkgods/hjemlevering med sporingsnummer, og transportøren varsler deg på forhånd.",
   },
   {
-    q: "Er elsyklene lovlige på norsk vei?",
-    a: "Ja. Alle elsykler har 250W motor med pedalassistanse opptil 25 km/t og følger EN 15194. De regnes dermed som vanlige sykler i Norge og krever verken registrering, forsikring eller førerkort.",
+    q: "Er bordene vanskelige å montere?",
+    a: "Nei. Alle bord leveres med nødvendig verktøy og en trinnvis monteringsanvisning. De fleste bord monteres av én til to personer. Elektriske hev/senk-bord kobles til en vanlig 230 V stikkontakt.",
   },
   {
     q: "Hva skjer hvis jeg angrer eller ønsker å returnere en vare?",
-    a: `Du har ${STORE_CONFIG.returns.returnWindowDays} dagers åpent kjøp og 0 kr i returgebyr. Send oss en e-post på ${STORE_CONFIG.supportEmail} med ordrenummeret ditt. Når returen er mottatt og kontrollert, tilbakebetaler vi hele beløpet til din opprinnelige betalingsmåte innen ${STORE_CONFIG.returns.refundProcessingDays} virkedager.`,
+    a: `Du har ${STORE_CONFIG.returns.returnWindowDays} dagers åpent kjøp og 0 kr i returgebyr. Send oss en e-post på ${STORE_CONFIG.supportEmail} med ordrenummeret ditt. Når returen er mottatt og kontrollert, tilbakebetaler vi hele beløpet via ${STORE_CONFIG.returns.refundMethod} innen ${STORE_CONFIG.returns.refundProcessingDays} virkedager.`,
   },
   {
     q: "Hvilken garanti og reklamasjonsrett får jeg?",
