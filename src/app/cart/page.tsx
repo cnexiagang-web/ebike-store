@@ -54,7 +54,7 @@ export default function CartPage() {
 
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
-          {items.map(({ key, product, variant, quantity, lineTotal }) => {
+          {items.map(({ key, product, variant, quantity, unitPrice, lineTotal }) => {
             const href = product.multiVariant
               ? `/products/${product.slug}?variant=${encodeURIComponent(
                   variant.sku
