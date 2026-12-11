@@ -32,7 +32,7 @@ export default function CartPage() {
           Handlekurven din er tom
         </h1>
         <p className="mt-2 text-sm text-sf-muted">
-          Utforsk vårt utvalg av elsykler for by, terreng og frakt med
+          Utforsk vårt utvalg av gamingbord, hjørnebord og hev/senk-bord med
           gratis frakt i hele Norge og betaling kontant ved levering.
         </p>
         <Link
@@ -54,7 +54,7 @@ export default function CartPage() {
 
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
-          {items.map(({ key, product, variant, quantity, unitPrice, lineTotal }) => {
+          {items.map(({ key, product, variant, quantity, lineTotal }) => {
             const href = product.multiVariant
               ? `/products/${product.slug}?variant=${encodeURIComponent(
                   variant.sku
