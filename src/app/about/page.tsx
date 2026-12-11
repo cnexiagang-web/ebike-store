@@ -5,7 +5,7 @@ import { STORE_CONFIG } from "@/config/store";
 
 export const metadata: Metadata = {
   title: "Om oss",
-  description: `Lær mer om ${STORE_CONFIG.brandName} – norsk nettbutikk for elsykler med base på Åfarnes i Møre og Romsdal.`,
+  description: `Lær mer om ${STORE_CONFIG.brandName} – norsk nettbutikk for gamingbord og hev/senk-bord med base på Åfarnes i Møre og Romsdal.`,
   alternates: { canonical: "/about" },
   openGraph: {
     type: "website",
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     url: `${STORE_CONFIG.siteUrl}/about`,
     siteName: STORE_CONFIG.brandName,
     title: `Om oss | ${STORE_CONFIG.brandName}`,
-    description: `Lær mer om ${STORE_CONFIG.brandName} – norsk nettbutikk for elsykler med base på Åfarnes i Møre og Romsdal.`,
+    description: `Lær mer om ${STORE_CONFIG.brandName} – norsk nettbutikk for gamingbord og hev/senk-bord med base på Åfarnes i Møre og Romsdal.`,
   },
 };
 
@@ -27,22 +27,23 @@ export default function AboutPage() {
       <div className="mt-6 space-y-5 text-base leading-relaxed text-sf-ink">
         <p>
           <strong>{STORE_CONFIG.legalBusinessName}</strong> holder til på{" "}
-          {STORE_CONFIG.businessAddress.formatted} og selger 250W elsykler
-          godkjent for norsk vei – bysykler, terrengsykler, fatbikes,
-          sammenleggbare elsykler, lastesykler og hybridsykler.
+          {STORE_CONFIG.businessAddress.formatted} og selger gamingbord,
+          hjørnebord, elektriske hev/senk-bord og skrivebord for gaming og
+          hjemmekontor.
         </p>
         <p>
-          Vårt mål er å gjøre det enkelt og trygt å kjøpe elsykkel på nett i
-          Norge. Alle sykler har 250W motor med pedalassistanse opptil 25 km/t
-          (EN 15194), leveres nye og 85 % ferdigmontert med 2 års garanti og
-          full norsk reklamasjonsrett.
+          Vårt mål er å gjøre det enkelt og trygt å kjøpe gamingbord på nett i
+          Norge. Alle bord er på lager i Norge, selges som nye i
+          originalemballasje og leveres flatpakket med verktøy og
+          monteringsanvisning, med 2 års garanti og full norsk
+          reklamasjonsrett.
         </p>
         <p>
           For å gi kundene våre en enkel og trygg handleopplevelse tilbyr vi{" "}
           <strong>{STORE_CONFIG.payment.methodLabel}</strong> med{" "}
           {STORE_CONFIG.payment.fee} kr i gebyr og gratis frakt i hele
           Fastlands-Norge. Du mottar ordrebekreftelse på e-post med en gang og
-          betaler først når sykkelen er levert.
+          betaler først når bordet er levert.
         </p>
       </div>
 
