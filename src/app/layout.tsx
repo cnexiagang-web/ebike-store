@@ -9,9 +9,9 @@ import { getSettings } from "@/lib/admin/settings";
 
 const inter = Inter({ subsets: ["latin"] });
 
-const DEFAULT_TITLE = `${STORE_CONFIG.brandName} | Elsykler i Norge – by, terreng, fatbike og lastesykkel`;
+const DEFAULT_TITLE = `${STORE_CONFIG.brandName} | Gamingbord og hev/senk-bord i Norge`;
 const DEFAULT_DESCRIPTION =
-  "Kjøp 250W elsykler godkjent for norsk vei – bysykler, terrengsykler, fatbikes, sammenleggbare elsykler, lastesykler og hybrid – med gratis levering, 30 dagers returrett og betaling kontant ved levering.";
+  "Kjøp gamingbord, hjørnebord, elektriske hev/senk-bord og skrivebord på lager i Norge – med gratis levering, 30 dagers returrett og betaling kontant ved levering.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(STORE_CONFIG.siteUrl),
@@ -23,15 +23,15 @@ export const metadata: Metadata = {
   description: DEFAULT_DESCRIPTION,
   keywords: [
     "Renform",
-    "elsykkel",
-    "elsykler på nett",
-    "el-sykkel",
-    "bysykkel",
-    "el-terrengsykkel",
-    "fatbike",
-    "sammenleggbar elsykkel",
-    "el-lastesykkel",
-    "hybrid elsykkel",
+    "gamingbord",
+    "gaming desk",
+    "hjørnebord",
+    "L-formet skrivebord",
+    "hev senk bord",
+    "elektrisk skrivebord",
+    "skrivebord",
+    "gamingbord med LED",
+    "hjemmekontor",
     "nettbutikk Norge",
     "gratis frakt",
   ],
