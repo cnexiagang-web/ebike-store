@@ -335,7 +335,7 @@ function CheckoutContent() {
                   <p className="mt-1 text-sf-muted">
                     Du betaler{" "}
                     <strong className="text-sf-ink">{formatPrice(total)}</strong>{" "}
-                    (inkl. 25 % mva) kontant til sjåføren når elsykkelen
+                    (inkl. 25 % mva) kontant til sjåføren når bordet
                     leveres. Ingen forhåndsbetaling og ingen kortopplysninger på
                     nett.
                   </p>
@@ -484,7 +484,7 @@ function CheckoutContent() {
                 <Check className="mt-0.5 h-4 w-4 shrink-0 text-sf-secondary" />
                 <span>
                   <strong className="font-semibold text-sf-ink">
-                    Betal først når sykkelen er levert
+                    Betal først når bordet er levert
                   </strong>{" "}
                   – kontant til sjåføren
                 </span>
