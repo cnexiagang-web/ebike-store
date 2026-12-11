@@ -38,12 +38,10 @@ const STATIC_BY_SLUG = new Map<string, Product>(
 );
 
 const DEFAULT_GPC_BY_CAT: Record<ProductCategory, string> = {
-  bysykler: "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-  terrengsykler: "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-  sammenleggbare: "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-  fatbike: "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-  lastesykler: "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
-  hybrid: "Sporting Goods > Outdoor Recreation > Cycling > Bicycles",
+  gamingbord: "Furniture > Office Furniture > Desks",
+  hjornebord: "Furniture > Office Furniture > Desks",
+  "hev-senk": "Furniture > Office Furniture > Desks",
+  skrivebord: "Furniture > Office Furniture > Desks",
 };
 
 function mergeAdminProduct(ap: AdminProduct): Product | null {
@@ -174,7 +172,7 @@ function mergeAdminProduct(ap: AdminProduct): Product | null {
     highlights: [],
     brand: (ap.vendor || "Renform").trim(),
     category,
-    productType: ap.type || "Elsykler",
+    productType: ap.type || "Møbler > Gamingbord",
     googleProductCategory: DEFAULT_GPC_BY_CAT[category],
     price: first.price,
     compareAtPrice: null,

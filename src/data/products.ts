@@ -1,12 +1,10 @@
 import catalogData from "./catalog.json";
 
 export type ProductCategory =
-  | "bysykler"
-  | "terrengsykler"
-  | "sammenleggbare"
-  | "fatbike"
-  | "lastesykler"
-  | "hybrid";
+  | "gamingbord"
+  | "hjornebord"
+  | "hev-senk"
+  | "skrivebord";
 
 export interface ProductOption {
   name: string;
@@ -64,34 +62,24 @@ export interface CategoryMeta {
 
 export const CATEGORIES: CategoryMeta[] = [
   {
-    id: "bysykler",
-    label: "Bysykler",
-    subtitle: "Komfortable elsykler for pendling og hverdag i byen",
+    id: "gamingbord",
+    label: "Gamingbord",
+    subtitle: "Gamingbord med LED-lys, skjermhylle og smart tilbehør",
   },
   {
-    id: "terrengsykler",
-    label: "Terrengsykler",
-    subtitle: "Elektriske terrengsykler for sti, skog og fjell",
+    id: "hjornebord",
+    label: "Hjørnebord",
+    subtitle: "L-formede hjørnebord med plass til flere skjermer",
   },
   {
-    id: "fatbike",
-    label: "Fatbike & Cruiser",
-    subtitle: "Brede dekk for snø, sand og grus – og avslappet cruising",
+    id: "hev-senk",
+    label: "Hev/senk-bord",
+    subtitle: "Elektriske hev/senk-bord for sittende og stående oppsett",
   },
   {
-    id: "hybrid",
-    label: "Landevei & Hybrid",
-    subtitle: "Lette og raske elsykler for lange turer på asfalt og grus",
-  },
-  {
-    id: "sammenleggbare",
-    label: "Sammenleggbare",
-    subtitle: "Kompakte elsykler som enkelt tas med på buss, tog og båt",
-  },
-  {
-    id: "lastesykler",
-    label: "Lastesykler",
-    subtitle: "Elektriske lastesykler for barn, handling og frakt",
+    id: "skrivebord",
+    label: "Skrivebord",
+    subtitle: "Stilrene skrivebord i tre-look for gaming og hjemmekontor",
   },
 ];
 
