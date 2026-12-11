@@ -95,7 +95,7 @@ export async function generateMetadata({
   }
 
   const title = `Alle produkter (${products.length})`;
-  const description = `Se alle ${products.length} elsykler – bysykler, terrengsykler, fatbikes, sammenleggbare, lastesykler og hybrid – hos ${STORE_CONFIG.brandName}. Gratis levering i Norge og betaling kontant ved levering.`;
+  const description = `Se alle ${products.length} bord – gamingbord, hjørnebord, hev/senk-bord og skrivebord – hos ${STORE_CONFIG.brandName}. Gratis levering i Norge og betaling kontant ved levering.`;
   return {
     title,
     description,
@@ -229,7 +229,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
             ? `${catMeta.subtitle}. `
             : matchedBrand
             ? `Originale produkter fra ${matchedBrand}. `
-            : `250W elsykler godkjent for norsk vei – for by, terreng, snø og frakt. `}
+            : `Gamingbord, hjørnebord, hev/senk-bord og skrivebord – på lager i Norge. `}
           Prisene inkluderer 25 % mva, gratis frakt i hele Norge og
           betaling kontant ved levering (0 kr i gebyr).
         </p>
