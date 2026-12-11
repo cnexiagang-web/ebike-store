@@ -1,1750 +1,360 @@
 {
   "products": [
     {
-      "handle": "fjord-s1-250w-klassisk-bysykkel",
-      "title": "Renform Fjord S1 250W Klassisk Bysykkel",
+      "handle": "nova-l-formet-gamingbord-carbon-led",
+      "title": "Renform Nova L-formet gamingbord med LED-kant – Carbon sort",
       "vendor": "Renform",
-      "type": "Elsykler > Bysykler",
-      "html": "<p>Renform Fjord S1 kombinerer klassisk skandinavisk design med moderne 250W krankmotor og integrert rammebatteri. Den matte sorte rammen med brun komfortsal og matchende holker gir et stilrent uttrykk, mens heldekkende skjermer, solid bagasjebrett og kraftig rund LED-frontlykt gjør sykkelen klar for norsk hverdagspendling året rundt.</p><p>I esken: Renform Fjord S1 (85 % ferdigmontert), 36V 14Ah integrert batteri + 2 nøkler, 230V batterilader, Bagasjebrett, skjermer og integrert LED-frontlykt, Verktøysett og brukermanual på norsk.</p>",
+      "type": "Møbler > Gamingbord > Hjørnebord",
+      "html": "<p>Renform Nova er et romslig L-formet gamingbord laget for oppsett med flere skjermer. Bordplaten har slitesterk carbon-mønstret overflate og en opplyst LED-kant som gir et rent og moderne uttrykk i gamingrommet.</p><p>Den stabile stålrammen med Y-formede bein og justerbare føtter holder bordet stødig, selv på ujevnt gulv. En integrert koppholder og headsetkrok holder drikke og headset unna arbeidsflaten.</p><p>Bordet leveres flatpakket med verktøy og monteringsanvisning.</p>",
       "tags": [
-        "bysykler",
+        "hjornebord",
         "Renform",
-        "elsykkel",
-        "stykkgods"
+        "gamingbord"
       ],
       "images": [
-        "/images/products/ebike-01.jpg"
+        "/images/products/nova-l-formet-gamingbord-carbon-led-1.jpg",
+        "/images/products/nova-l-formet-gamingbord-carbon-led-2.jpg",
+        "/images/products/nova-l-formet-gamingbord-carbon-led-3.jpg"
       ],
       "options": [],
       "variants": [
         {
-          "id": "EBK-01",
+          "id": "RF-GD01",
           "title": "Default Title",
-          "sku": "EBK-01",
-          "price": 1849000,
+          "sku": "RF-GD01",
+          "price": 249000,
           "compareAt": null,
           "available": true,
           "options": [],
-          "image": "/images/products/ebike-01.jpg"
+          "image": "/images/products/nova-l-formet-gamingbord-carbon-led-1.jpg"
         }
       ],
       "collections": [
-        "bysykler"
+        "hjornebord"
       ],
       "bulky": true,
       "gtin": "",
       "hidden": false
     },
     {
-      "handle": "nordby-w1-250w-lavt-innsteg-bysykkel",
-      "title": "Renform Nordby W1 250W Lavt Innsteg Bysykkel",
+      "handle": "apex-elektrisk-hev-senk-bord-hvit",
+      "title": "Renform Apex elektrisk hev/senk-bord – Hvit",
       "vendor": "Renform",
-      "type": "Elsykler > Bysykler",
-      "html": "<p>Renform Nordby W1 er laget for enkel av- og påstigning og avslappet, oppreist sittestilling. Den perlehvite aluminiumsrammen med stilige dekk i naturgummi, brun sal og fargematchet bagasjebrett gjør hver sykkeltur til en glede i både by og nabolag.</p><p>I esken: Renform Nordby W1 (85 % ferdigmontert), 36V 14Ah integrert batteri + 2 nøkler, 230V batterilader, Fargematchet bagasjebrett, skjermer og LED-lys, Verktøysett og brukermanual på norsk.</p>",
+      "type": "Møbler > Gamingbord > Hev/senk-bord",
+      "html": "<p>Renform Apex er et elektrisk hev/senk-bord i rent hvitt design som passer like godt til gaming som til hjemmekontor. Med kontrollpanelet under bordplaten justerer du høyden enkelt og veksler mellom sittende og stående arbeidsstilling.</p><p>Teleskopbeina i stål og de brede føttene gir et stabilt bord i alle høyder, og den avrundede bordplaten gir et rolig og minimalistisk uttrykk.</p><p>Bordet leveres flatpakket med verktøy og monteringsanvisning.</p>",
       "tags": [
-        "bysykler",
+        "hev-senk",
         "Renform",
-        "elsykkel",
-        "stykkgods"
+        "gamingbord"
       ],
       "images": [
-        "/images/products/ebike-02.jpg"
+        "/images/products/apex-elektrisk-hev-senk-bord-hvit-1.jpg",
+        "/images/products/apex-elektrisk-hev-senk-bord-hvit-2.jpg",
+        "/images/products/apex-elektrisk-hev-senk-bord-hvit-3.jpg"
       ],
       "options": [],
       "variants": [
         {
-          "id": "EBK-02",
+          "id": "RF-GD02",
           "title": "Default Title",
-          "sku": "EBK-02",
-          "price": 1799000,
+          "sku": "RF-GD02",
+          "price": 349000,
           "compareAt": null,
           "available": true,
           "options": [],
-          "image": "/images/products/ebike-02.jpg"
+          "image": "/images/products/apex-elektrisk-hev-senk-bord-hvit-1.jpg"
         }
       ],
       "collections": [
-        "bysykler"
+        "hev-senk"
       ],
       "bulky": true,
       "gtin": "",
       "hidden": false
     },
     {
-      "handle": "skagen-a1-250w-lettvekts-pendler",
-      "title": "Renform Skagen A1 250W Lettvekts Pendler",
+      "handle": "titan-160-gamingbord-med-skjermhylle-sort",
+      "title": "Renform Titan 160 gamingbord med skjermhylle – Sort",
       "vendor": "Renform",
-      "type": "Elsykler > Bysykler",
-      "html": "<p>Renform Skagen A1 er en slank og lett el-sykkel i børstet sølvaluminium for raske hverdagsreiser. Med presis giring, helintegrert batteri i underrøret og lav egenvekt på kun 18,9 kg er den enkel å bære i trapper og svært lettkjørt selv uten motorassistanse.</p><p>I esken: Renform Skagen A1 (85 % ferdigmontert), 36V 12,8Ah integrert batteri + 2 nøkler, 230V hurtiglader, Heldekkende skjermer og integrert frontlykt, Verktøysett og brukermanual på norsk.</p>",
+      "type": "Møbler > Gamingbord",
+      "html": "<p>Renform Titan 160 gir deg god plass til to skjermer, tastatur og mus. Skjermhyllen i full lengde løfter skjermene til en mer ergonomisk høyde og frigjør plass på bordplaten.</p><p>Under bordplaten sitter et kabelbrett som samler strømskinne og ledninger, slik at oppsettet blir ryddig. Den solide Z-rammen i stål gir god beinplass og et stabilt bord.</p><p>Bordet leveres flatpakket med verktøy og monteringsanvisning.</p>",
       "tags": [
-        "bysykler",
+        "gamingbord",
         "Renform",
-        "elsykkel",
-        "stykkgods"
+        "gamingbord"
       ],
       "images": [
-        "/images/products/ebike-03.jpg"
+        "/images/products/titan-160-gamingbord-med-skjermhylle-sort-1.jpg",
+        "/images/products/titan-160-gamingbord-med-skjermhylle-sort-2.jpg",
+        "/images/products/titan-160-gamingbord-med-skjermhylle-sort-3.jpg"
       ],
       "options": [],
       "variants": [
         {
-          "id": "EBK-03",
+          "id": "RF-GD03",
           "title": "Default Title",
-          "sku": "EBK-03",
-          "price": 1999000,
+          "sku": "RF-GD03",
+          "price": 229000,
           "compareAt": null,
           "available": true,
           "options": [],
-          "image": "/images/products/ebike-03.jpg"
+          "image": "/images/products/titan-160-gamingbord-med-skjermhylle-sort-1.jpg"
         }
       ],
       "collections": [
-        "bysykler"
+        "gamingbord"
       ],
       "bulky": true,
       "gtin": "",
       "hidden": false
     },
     {
-      "handle": "solvik-c1-250w-bysykkel-med-frontkurv",
-      "title": "Renform Solvik C1 250W Bysykkel med Frontkurv",
+      "handle": "vortex-gamingbord-rgb-carbon",
+      "title": "Renform Vortex gamingbord med RGB-lys – Carbon sort",
       "vendor": "Renform",
-      "type": "Elsykler > Bysykler",
-      "html": "<p>Renform Solvik C1 i dyp marineblå er den ideelle hverdagssykkelen for handel, ærend og bytur. Den solide frontkurven gir enkel tilgang til veske eller handleposer, mens det lave innsteget, brune komfortdetaljer og myk pedalassistanse sørger for bekymringsfri sykling.</p><p>I esken: Renform Solvik C1 (85 % ferdigmontert), 36V 13Ah batteri + 2 nøkler, Solid frontkurv, bagasjebrett og skjermer, 230V batterilader, Verktøysett og brukermanual på norsk.</p>",
+      "type": "Møbler > Gamingbord",
+      "html": "<p>Renform Vortex er et kompakt gamingbord med RGB-belysning under bordplaten som gir et stemningsfullt lys i rommet. Den carbon-mønstrede overflaten med røde kanter fungerer fint som underlag for mus og tastatur.</p><p>Bordet har koppholder, headsetkrok og en praktisk sidekurv for kontrollere og tilbehør. Z-rammen i stål gir god beinplass og et stabilt oppsett.</p><p>Bordet leveres flatpakket med verktøy og monteringsanvisning.</p>",
       "tags": [
-        "bysykler",
+        "gamingbord",
         "Renform",
-        "elsykkel",
-        "stykkgods"
+        "gamingbord"
       ],
       "images": [
-        "/images/products/ebike-04.jpg"
+        "/images/products/vortex-gamingbord-rgb-carbon-1.jpg",
+        "/images/products/vortex-gamingbord-rgb-carbon-2.jpg",
+        "/images/products/vortex-gamingbord-rgb-carbon-3.jpg"
       ],
       "options": [],
       "variants": [
         {
-          "id": "EBK-04",
+          "id": "RF-GD04",
           "title": "Default Title",
-          "sku": "EBK-04",
-          "price": 1699000,
+          "sku": "RF-GD04",
+          "price": 169000,
           "compareAt": null,
           "available": true,
           "options": [],
-          "image": "/images/products/ebike-04.jpg"
+          "image": "/images/products/vortex-gamingbord-rgb-carbon-1.jpg"
         }
       ],
       "collections": [
-        "bysykler"
+        "gamingbord"
+      ],
+      "bulky": false,
+      "gtin": "",
+      "hidden": false
+    },
+    {
+      "handle": "stealth-minimalistisk-skrivebord-valnott",
+      "title": "Renform Stealth minimalistisk skrivebord – Valnøtt/sort",
+      "vendor": "Renform",
+      "type": "Møbler > Skrivebord",
+      "html": "<p>Renform Stealth er et rent og minimalistisk skrivebord for deg som vil ha et diskret gaming- eller arbeidsoppsett. Bordplaten i valnøtt-look gir et varmt uttrykk, mens de sorte meiebeina i stål gir et moderne preg.</p><p>Et skjult kabelbrett under bordplaten holder ledninger og strømskinne ute av syne, slik at bordet ser ryddig ut fra alle vinkler.</p><p>Bordet leveres flatpakket med verktøy og monteringsanvisning.</p>",
+      "tags": [
+        "skrivebord",
+        "Renform",
+        "gamingbord"
+      ],
+      "images": [
+        "/images/products/stealth-minimalistisk-skrivebord-valnott-1.jpg",
+        "/images/products/stealth-minimalistisk-skrivebord-valnott-2.jpg",
+        "/images/products/stealth-minimalistisk-skrivebord-valnott-3.jpg"
+      ],
+      "options": [],
+      "variants": [
+        {
+          "id": "RF-GD05",
+          "title": "Default Title",
+          "sku": "RF-GD05",
+          "price": 219000,
+          "compareAt": null,
+          "available": true,
+          "options": [],
+          "image": "/images/products/stealth-minimalistisk-skrivebord-valnott-1.jpg"
+        }
+      ],
+      "collections": [
+        "skrivebord"
       ],
       "bulky": true,
       "gtin": "",
       "hidden": false
     },
     {
-      "handle": "enga-g1-250w-komfort-bysykkel",
-      "title": "Renform Enga G1 250W Komfort Bysykkel",
+      "handle": "blaze-hjornebord-gaming-sort-rod",
+      "title": "Renform Blaze hjørnebord for gaming med skjermhylle – Sort/rød",
       "vendor": "Renform",
-      "type": "Elsykler > Bysykler",
-      "html": "<p>Renform Enga G1 skiller seg ut med sin delikate salviegrønne lakk, brune komfortsal og varmt kontrastdesign på skjermene. Dempegaffelen foran tar opp brostein og ujevn asfalt, mens 250W krankmotor og 522 Wh batteri gir lang rekkevidde på pendlerveien.</p><p>I esken: Renform Enga G1 (85 % ferdigmontert), 36V 14,5Ah batteri + 2 nøkler, 230V batterilader, Bagasjebrett, skjermer og LED-lykter, Verktøysett og brukermanual på norsk.</p>",
+      "type": "Møbler > Gamingbord > Hjørnebord",
+      "html": "<p>Renform Blaze er et L-formet hjørnebord som utnytter hjørnet i rommet og gir stor arbeidsflate til flere skjermer. Carbon-mønstret overflate med røde kanter gir et tydelig gaminguttrykk.</p><p>Den hevede skjermhyllen gir bedre ergonomi, og koppholder og headsetkrok holder orden på tilbehøret. Den solide X-rammen i stål med tverrstag gir et stabilt bord.</p><p>Bordet leveres flatpakket med verktøy og monteringsanvisning.</p>",
       "tags": [
-        "bysykler",
+        "hjornebord",
         "Renform",
-        "elsykkel",
-        "stykkgods"
+        "gamingbord"
       ],
       "images": [
-        "/images/products/ebike-05.jpg"
+        "/images/products/blaze-hjornebord-gaming-sort-rod-1.jpg",
+        "/images/products/blaze-hjornebord-gaming-sort-rod-2.jpg",
+        "/images/products/blaze-hjornebord-gaming-sort-rod-3.jpg"
       ],
       "options": [],
       "variants": [
         {
-          "id": "EBK-05",
+          "id": "RF-GD06",
           "title": "Default Title",
-          "sku": "EBK-05",
-          "price": 1899000,
+          "sku": "RF-GD06",
+          "price": 269000,
           "compareAt": null,
           "available": true,
           "options": [],
-          "image": "/images/products/ebike-05.jpg"
+          "image": "/images/products/blaze-hjornebord-gaming-sort-rod-1.jpg"
         }
       ],
       "collections": [
-        "bysykler"
+        "hjornebord"
       ],
       "bulky": true,
       "gtin": "",
       "hidden": false
     },
     {
-      "handle": "varde-u1-250w-urban-pendler",
-      "title": "Renform Varde U1 250W Urban Pendler",
+      "handle": "frost-hvitt-gamingbord-glassplate-led",
+      "title": "Renform Frost hvitt gamingbord med glassplate og LED",
       "vendor": "Renform",
-      "type": "Elsykler > Bysykler",
-      "html": "<p>Renform Varde U1 er en moderne pendlermaskin i dyp grafittgrå. Den stive rammen med bredt integrert underrørsbatteri på 540 Wh, brede bydekk og solid bakre bagasjebrett er skreddersydd for helårspendlere som krever driftssikkerhet og kontroll.</p><p>I esken: Renform Varde U1 (85 % ferdigmontert), 36V 15Ah batteri + 2 nøkler, 230V batterilader, Skjermer, bagasjebrett, støtte og LED-lykter, Verktøysett og brukermanual på norsk.</p>",
+      "type": "Møbler > Gamingbord",
+      "html": "<p>Renform Frost er et hvitt gamingbord med bordplate i herdet glass og integrert LED-lys som gir et lyst og moderne uttrykk. Den hevede skjermhyllen gir bedre ergonomi og ekstra plass til tilbehør.</p><p>Bordet har koppholder og headsetkrok, og den hvite Z-rammen i stål gir god beinplass og stabilitet.</p><p>Bordet leveres flatpakket med verktøy og monteringsanvisning.</p>",
       "tags": [
-        "bysykler",
+        "gamingbord",
         "Renform",
-        "elsykkel",
-        "stykkgods"
+        "gamingbord"
       ],
       "images": [
-        "/images/products/ebike-06.jpg"
+        "/images/products/frost-hvitt-gamingbord-glassplate-led-1.jpg",
+        "/images/products/frost-hvitt-gamingbord-glassplate-led-2.jpg",
+        "/images/products/frost-hvitt-gamingbord-glassplate-led-3.jpg"
       ],
       "options": [],
       "variants": [
         {
-          "id": "EBK-06",
+          "id": "RF-GD07",
           "title": "Default Title",
-          "sku": "EBK-06",
-          "price": 2049000,
+          "sku": "RF-GD07",
+          "price": 299000,
           "compareAt": null,
           "available": true,
           "options": [],
-          "image": "/images/products/ebike-06.jpg"
+          "image": "/images/products/frost-hvitt-gamingbord-glassplate-led-1.jpg"
         }
       ],
       "collections": [
-        "bysykler"
+        "gamingbord"
       ],
       "bulky": true,
       "gtin": "",
       "hidden": false
     },
     {
-      "handle": "lysaker-l1-250w-lavt-innsteg-komfort",
-      "title": "Renform Lysaker L1 250W Lavt Innsteg Komfort",
+      "handle": "pulse-kompakt-gamingbord-100-gra",
+      "title": "Renform Pulse kompakt gamingbord 100 cm – Grå",
       "vendor": "Renform",
-      "type": "Elsykler > Bysykler",
-      "html": "<p>Renform Lysaker L1 byr på førsteklasses komfort i en varm champagne-gull utførelse med brune skinndetaljer. Den ergonomiske sittestillingen, dempede forgaffelen og det romslige 540 Wh-batteriet gjør den perfekt for både daglig pendling og lengre søndagsturer.</p><p>I esken: Renform Lysaker L1 (85 % ferdigmontert), 36V 15Ah integrert batteri + 2 nøkler, 230V batterilader, Fargematchet bagasjebrett, skjermer og LED-lykt, Verktøysett og brukermanual på norsk.</p>",
+      "type": "Møbler > Gamingbord",
+      "html": "<p>Renform Pulse er et kompakt gamingbord på 100 cm som passer godt på gutterommet, i hybelen eller på hjemmekontoret. Bordplaten i grå tre-look gir et nøytralt uttrykk.</p><p>To innebygde hyller på siden gir plass til konsoll, spill eller bøker, og headsetkroken holder headsettet lett tilgjengelig. Den sorte stålrammen er avstivet for god stabilitet.</p><p>Bordet leveres flatpakket med verktøy og monteringsanvisning.</p>",
       "tags": [
-        "bysykler",
+        "gamingbord",
         "Renform",
-        "elsykkel",
-        "stykkgods"
+        "gamingbord"
       ],
       "images": [
-        "/images/products/ebike-07.jpg"
+        "/images/products/pulse-kompakt-gamingbord-100-gra-1.jpg",
+        "/images/products/pulse-kompakt-gamingbord-100-gra-2.jpg",
+        "/images/products/pulse-kompakt-gamingbord-100-gra-3.jpg"
       ],
       "options": [],
       "variants": [
         {
-          "id": "EBK-07",
+          "id": "RF-GD08",
           "title": "Default Title",
-          "sku": "EBK-07",
-          "price": 1949000,
+          "sku": "RF-GD08",
+          "price": 129000,
           "compareAt": null,
           "available": true,
           "options": [],
-          "image": "/images/products/ebike-07.jpg"
+          "image": "/images/products/pulse-kompakt-gamingbord-100-gra-1.jpg"
         }
       ],
       "collections": [
-        "bysykler"
+        "gamingbord"
+      ],
+      "bulky": false,
+      "gtin": "",
+      "hidden": false
+    },
+    {
+      "handle": "command-hev-senk-bord-dobbel-motor-tradlos-lading",
+      "title": "Renform Command hev/senk-bord med to motorer og trådløs lading – Sort",
+      "vendor": "Renform",
+      "type": "Møbler > Gamingbord > Hev/senk-bord",
+      "html": "<p>Renform Command er vårt mest avanserte bord, med to motorer for jevn og stabil høydejustering. Kontrollpanelet har fire minneposisjoner, slik at du raskt bytter mellom favorittoppsettene dine.</p><p>I bordplaten er det innebygd trådløs lader for mobil, og i kanten sitter USB-A- og USB-C-porter for lading av tilbehør. Den sorte, matte bordplaten og de kraftige stålbeina gir et stilrent og stabilt bord.</p><p>Bordet leveres flatpakket med verktøy og monteringsanvisning.</p>",
+      "tags": [
+        "hev-senk",
+        "Renform",
+        "gamingbord"
+      ],
+      "images": [
+        "/images/products/command-hev-senk-bord-dobbel-motor-tradlos-lading-1.jpg",
+        "/images/products/command-hev-senk-bord-dobbel-motor-tradlos-lading-2.jpg",
+        "/images/products/command-hev-senk-bord-dobbel-motor-tradlos-lading-3.jpg"
+      ],
+      "options": [],
+      "variants": [
+        {
+          "id": "RF-GD09",
+          "title": "Default Title",
+          "sku": "RF-GD09",
+          "price": 549000,
+          "compareAt": null,
+          "available": true,
+          "options": [],
+          "image": "/images/products/command-hev-senk-bord-dobbel-motor-tradlos-lading-1.jpg"
+        }
+      ],
+      "collections": [
+        "hev-senk"
       ],
       "bulky": true,
       "gtin": "",
       "hidden": false
     },
     {
-      "handle": "oslo-stealth-250w-minimalist-bysykkel",
-      "title": "Renform Oslo Stealth 250W Minimalist Bysykkel",
+      "handle": "arena-180-skrivebord-med-hylleoverbygg-eik",
+      "title": "Renform Arena 180 skrivebord med hylleoverbygg – Mørk eik",
       "vendor": "Renform",
-      "type": "Elsykler > Bysykler",
-      "html": "<p>Renform Oslo Stealth er skapt for deg som elsker rent, kompromissløst design. Uten synlige kabler og med skjult batteri i underrøret ser den ut som en klassisk designsykkel, mens den stille 250W baknavmotoren gir rask akselerasjon gjennom bytrafikken.</p><p>I esken: Renform Oslo Stealth (85 % ferdigmontert), 36V 10Ah integrert batteri, 230V kompaktlader, Integrert front- og baklykt samt pedaler, Verktøysett og brukermanual på norsk.</p>",
+      "type": "Møbler > Skrivebord",
+      "html": "<p>Renform Arena 180 er et ekstra bredt skrivebord med hylleoverbygg som gir plass til både to skjermer, PC-kabinett og samleobjekter. Bordplaten og hyllene i mørk eik-look gir et varmt og eksklusivt uttrykk.</p><p>Hylleoverbygget har åpne hyller i to nivåer, og den sorte stålrammen med diagonalstag sørger for at bordet står stødig selv med tungt utstyr.</p><p>Bordet leveres flatpakket med verktøy og monteringsanvisning.</p>",
       "tags": [
-        "bysykler",
+        "skrivebord",
         "Renform",
-        "elsykkel",
-        "stykkgods"
+        "gamingbord"
       ],
       "images": [
-        "/images/products/ebike-08.jpg"
+        "/images/products/arena-180-skrivebord-med-hylleoverbygg-eik-1.jpg",
+        "/images/products/arena-180-skrivebord-med-hylleoverbygg-eik-2.jpg",
+        "/images/products/arena-180-skrivebord-med-hylleoverbygg-eik-3.jpg"
       ],
       "options": [],
       "variants": [
         {
-          "id": "EBK-08",
+          "id": "RF-GD10",
           "title": "Default Title",
-          "sku": "EBK-08",
-          "price": 1649000,
+          "sku": "RF-GD10",
+          "price": 329000,
           "compareAt": null,
           "available": true,
           "options": [],
-          "image": "/images/products/ebike-08.jpg"
+          "image": "/images/products/arena-180-skrivebord-med-hylleoverbygg-eik-1.jpg"
         }
       ],
       "collections": [
-        "bysykler"
-      ],
-      "bulky": true,
-      "gtin": "",
-      "hidden": false
-    },
-    {
-      "handle": "brygge-b1-250w-mid-step-pendler",
-      "title": "Renform Brygge B1 250W Mid-Step Pendler",
-      "vendor": "Renform",
-      "type": "Elsykler > Bysykler",
-      "html": "<p>Renform Brygge B1 har en balansert mid-step ramme i isblå metallic som forener stabilitet og lett påstigning. Komplett utstyrt med lakkert bagasjebrett, skjermer og driftssikker 250W krankmotor er dette en allsidig sykkel for hele familien.</p><p>I esken: Renform Brygge B1 (85 % ferdigmontert), 36V 14Ah batteri + 2 nøkler, 230V batterilader, Lakkert bagasjebrett og skjermer, Verktøysett og brukermanual på norsk.</p>",
-      "tags": [
-        "bysykler",
-        "Renform",
-        "elsykkel",
-        "stykkgods"
-      ],
-      "images": [
-        "/images/products/ebike-09.jpg"
-      ],
-      "options": [],
-      "variants": [
-        {
-          "id": "EBK-09",
-          "title": "Default Title",
-          "sku": "EBK-09",
-          "price": 1999000,
-          "compareAt": null,
-          "available": true,
-          "options": [],
-          "image": "/images/products/ebike-09.jpg"
-        }
-      ],
-      "collections": [
-        "bysykler"
-      ],
-      "bulky": true,
-      "gtin": "",
-      "hidden": false
-    },
-    {
-      "handle": "drammen-t1-250w-touring-bysykkel",
-      "title": "Renform Drammen T1 250W Touring Bysykkel",
-      "vendor": "Renform",
-      "type": "Elsykler > Bysykler",
-      "html": "<p>Renform Drammen T1 i dyp burgunder rød er bygget for deg som pendler langt eller ønsker ekstra lastekapasitet. Med romslig 576 Wh batteri, justerbar styrestamme for ergonomisk sittestilling og inkludert vanntett sykkelveske på bagasjebrettet er du klar for både jobb og helgetur.</p><p>I esken: Renform Drammen T1 (85 % ferdigmontert), 36V 16Ah batteri + 2 nøkler, Bagasjebrett med avtakbar sideveske, 230V batterilader, skjermer og LED-lykter, Verktøysett og brukermanual på norsk.</p>",
-      "tags": [
-        "bysykler",
-        "Renform",
-        "elsykkel",
-        "stykkgods"
-      ],
-      "images": [
-        "/images/products/ebike-10.jpg"
-      ],
-      "options": [],
-      "variants": [
-        {
-          "id": "EBK-10",
-          "title": "Default Title",
-          "sku": "EBK-10",
-          "price": 2149000,
-          "compareAt": null,
-          "available": true,
-          "options": [],
-          "image": "/images/products/ebike-10.jpg"
-        }
-      ],
-      "collections": [
-        "bysykler"
-      ],
-      "bulky": true,
-      "gtin": "",
-      "hidden": false
-    },
-    {
-      "handle": "tind-x1-250w-fulldempet-karbon-emtb",
-      "title": "Renform Tind X1 250W Fulldempet Karbon e-MTB",
-      "vendor": "Renform",
-      "type": "Elsykler > Terrengsykler",
-      "html": "<p>Renform Tind X1 er vår råeste fulldempede el-terrengsykkel for tekniske norske fjellstier. Den lette karbonrammen i matt sort, førsteklasses langvandrende demping, 85 Nm krankmotor og stort 720 Wh batteri gir eksepsjonell klatreevne og full kontroll i krevende utforkjøringer.</p><p>I esken: Renform Tind X1 (85 % ferdigmontert), 36V 20Ah integrert batteri + 2 nøkler, 230V hurtiglader, Plattformpedaler, reflekser og ringeklokke, Verktøysett og brukermanual på norsk.</p>",
-      "tags": [
-        "terrengsykler",
-        "Renform",
-        "elsykkel",
-        "stykkgods"
-      ],
-      "images": [
-        "/images/products/ebike-11.jpg"
-      ],
-      "options": [],
-      "variants": [
-        {
-          "id": "EBK-11",
-          "title": "Default Title",
-          "sku": "EBK-11",
-          "price": 3499000,
-          "compareAt": null,
-          "available": true,
-          "options": [],
-          "image": "/images/products/ebike-11.jpg"
-        }
-      ],
-      "collections": [
-        "terrengsykler"
-      ],
-      "bulky": true,
-      "gtin": "",
-      "hidden": false
-    },
-    {
-      "handle": "jotun-e2-250w-fulldempet-stisykkel",
-      "title": "Renform Jotun E2 250W Fulldempet Stisykkel",
-      "vendor": "Renform",
-      "type": "Elsykler > Terrengsykler",
-      "html": "<p>Renform Jotun E2 er bygget for røffe skogsstier og raske utforkjøringer. Den aggressive rammegeometrien i limegrønn og sort, kombinert med responsiv bakre spiralfjærdemper og kraftige 29-tommers knastedekk, gir maksimal grep og sykkelglede i bratt norsk terreng.</p><p>I esken: Renform Jotun E2 (85 % ferdigmontert), 36V 17,5Ah batteri + 2 nøkler, 230V batterilader, Pedaler, reflekser og ringeklokke, Verktøysett og brukermanual på norsk.</p>",
-      "tags": [
-        "terrengsykler",
-        "Renform",
-        "elsykkel",
-        "stykkgods"
-      ],
-      "images": [
-        "/images/products/ebike-12.jpg"
-      ],
-      "options": [],
-      "variants": [
-        {
-          "id": "EBK-12",
-          "title": "Default Title",
-          "sku": "EBK-12",
-          "price": 2999000,
-          "compareAt": null,
-          "available": true,
-          "options": [],
-          "image": "/images/products/ebike-12.jpg"
-        }
-      ],
-      "collections": [
-        "terrengsykler"
-      ],
-      "bulky": true,
-      "gtin": "",
-      "hidden": false
-    },
-    {
-      "handle": "dovre-h1-250w-hardtail-terrengsykkel",
-      "title": "Renform Dovre H1 250W Hardtail Terrengsykkel",
-      "vendor": "Renform",
-      "type": "Elsykler > Terrengsykler",
-      "html": "<p>Renform Dovre H1 er en solid og lettkjørt hardtail terrengsykkel i stilren matt ørkensand. Med låsbar dempegaffel, 80 Nm krankmotor og integrert 630 Wh batteri får du effektiv kraftoverføring på grusveier, stier og bratte fjellbakker.</p><p>I esken: Renform Dovre H1 (85 % ferdigmontert), 36V 17,5Ah batteri + 2 nøkler, 230V batterilader og flaskeholder, Pedaler, reflekser og ringeklokke, Verktøysett og brukermanual på norsk.</p>",
-      "tags": [
-        "terrengsykler",
-        "Renform",
-        "elsykkel",
-        "stykkgods"
-      ],
-      "images": [
-        "/images/products/ebike-13.jpg"
-      ],
-      "options": [],
-      "variants": [
-        {
-          "id": "EBK-13",
-          "title": "Default Title",
-          "sku": "EBK-13",
-          "price": 2299000,
-          "compareAt": null,
-          "available": true,
-          "options": [],
-          "image": "/images/products/ebike-13.jpg"
-        }
-      ],
-      "collections": [
-        "terrengsykler"
-      ],
-      "bulky": true,
-      "gtin": "",
-      "hidden": false
-    },
-    {
-      "handle": "galdho-r3-250w-all-mountain-emtb",
-      "title": "Renform Galdhø R3 250W All-Mountain e-MTB",
-      "vendor": "Renform",
-      "type": "Elsykler > Terrengsykler",
-      "html": "<p>Renform Galdhø R3 kombinerer dyp karmosinrød metallic-lakk med seriøs all-mountain ytelse. Den stive bakrammen, responsive dempingen og sterke 85 Nm krankmotoren gjør at du enkelt tar deg opp de bratteste stiene og ned igjen med full selvtillit.</p><p>I esken: Renform Galdhø R3 (85 % ferdigmontert), 48V 14Ah batteri + 2 nøkler, 230V batterilader, Pedaler, reflekser og ringeklokke, Verktøysett og brukermanual på norsk.</p>",
-      "tags": [
-        "terrengsykler",
-        "Renform",
-        "elsykkel",
-        "stykkgods"
-      ],
-      "images": [
-        "/images/products/ebike-14.jpg"
-      ],
-      "options": [],
-      "variants": [
-        {
-          "id": "EBK-14",
-          "title": "Default Title",
-          "sku": "EBK-14",
-          "price": 3199000,
-          "compareAt": null,
-          "available": true,
-          "options": [],
-          "image": "/images/products/ebike-14.jpg"
-        }
-      ],
-      "collections": [
-        "terrengsykler"
-      ],
-      "bulky": true,
-      "gtin": "",
-      "hidden": false
-    },
-    {
-      "handle": "breheimen-w2-250w-fulldempet-trail-emtb",
-      "title": "Renform Breheimen W2 250W Fulldempet Trail e-MTB",
-      "vendor": "Renform",
-      "type": "Elsykler > Terrengsykler",
-      "html": "<p>Renform Breheimen W2 har et skarpt nordisk uttrykk i hvit og turkis. Med justerbar luftdemping foran og bak, presis girutveksling og 80 Nm krankmotor er den ideell for lange dagsturer over fjelloverganger og raske skogsstier.</p><p>I esken: Renform Breheimen W2 (85 % ferdigmontert), 36V 17,5Ah batteri + 2 nøkler, 230V batterilader, Pedaler, reflekser og ringeklokke, Verktøysett og brukermanual på norsk.</p>",
-      "tags": [
-        "terrengsykler",
-        "Renform",
-        "elsykkel",
-        "stykkgods"
-      ],
-      "images": [
-        "/images/products/ebike-15.jpg"
-      ],
-      "options": [],
-      "variants": [
-        {
-          "id": "EBK-15",
-          "title": "Default Title",
-          "sku": "EBK-15",
-          "price": 2899000,
-          "compareAt": null,
-          "available": true,
-          "options": [],
-          "image": "/images/products/ebike-15.jpg"
-        }
-      ],
-      "collections": [
-        "terrengsykler"
-      ],
-      "bulky": true,
-      "gtin": "",
-      "hidden": false
-    },
-    {
-      "handle": "rondane-s4-250w-aluminium-fulldemper",
-      "title": "Renform Rondane S4 250W Aluminium Fulldemper",
-      "vendor": "Renform",
-      "type": "Elsykler > Terrengsykler",
-      "html": "<p>Renform Rondane S4 viser frem ren ingeniørkunst i børstet sølv aluminium. Den robuste rammen med luftdempet bakstilling, integrert 625 Wh batteri og 80 Nm krankmotor leverer en forutsigbar og stabil kjøreopplevelse i alt fra barnålsstier til steinete fjellterreng.</p><p>I esken: Renform Rondane S4 (85 % ferdigmontert), 36V 17,4Ah batteri + 2 nøkler, 230V batterilader, Pedaler, reflekser og ringeklokke, Verktøysett og brukermanual på norsk.</p>",
-      "tags": [
-        "terrengsykler",
-        "Renform",
-        "elsykkel",
-        "stykkgods"
-      ],
-      "images": [
-        "/images/products/ebike-16.jpg"
-      ],
-      "options": [],
-      "variants": [
-        {
-          "id": "EBK-16",
-          "title": "Default Title",
-          "sku": "EBK-16",
-          "price": 2799000,
-          "compareAt": null,
-          "available": true,
-          "options": [],
-          "image": "/images/products/ebike-16.jpg"
-        }
-      ],
-      "collections": [
-        "terrengsykler"
-      ],
-      "bulky": true,
-      "gtin": "",
-      "hidden": false
-    },
-    {
-      "handle": "vidda-pro-250w-fulldempet-terrengsykkel",
-      "title": "Renform Vidda Pro 250W Fulldempet Terrengsykkel",
-      "vendor": "Renform",
-      "type": "Elsykler > Terrengsykler",
-      "html": "<p>Renform Vidda Pro i koboltblå med markant oransje dempegaffel er utviklet for deg som vil sykle fort i variert terreng. Det sterke dreiemomentet på 85 Nm, 672 Wh batteri og følsom fjæring foran og bak gjør selv bratte grusbakker og røtter lekende lette.</p><p>I esken: Renform Vidda Pro (85 % ferdigmontert), 48V 14Ah batteri + 2 nøkler, 230V batterilader, Pedaler, reflekser og ringeklokke, Verktøysett og brukermanual på norsk.</p>",
-      "tags": [
-        "terrengsykler",
-        "Renform",
-        "elsykkel",
-        "stykkgods"
-      ],
-      "images": [
-        "/images/products/ebike-17.jpg"
-      ],
-      "options": [],
-      "variants": [
-        {
-          "id": "EBK-17",
-          "title": "Default Title",
-          "sku": "EBK-17",
-          "price": 3099000,
-          "compareAt": null,
-          "available": true,
-          "options": [],
-          "image": "/images/products/ebike-17.jpg"
-        }
-      ],
-      "collections": [
-        "terrengsykler"
-      ],
-      "bulky": true,
-      "gtin": "",
-      "hidden": false
-    },
-    {
-      "handle": "marka-suv-250w-fulldempet-tur-mtb",
-      "title": "Renform Marka SUV 250W Fulldempet Tur-MTB",
-      "vendor": "Renform",
-      "type": "Elsykler > Terrengsykler",
-      "html": "<p>Renform Marka SUV bygger bro mellom ekte fulldempet terrengsykkel og praktisk tursykkel. Den olivengrønne rammen er utstyrt med robust bakre bagasjebrett og kraftig frontlykt, slik at du kan ta med deg utstyr på hytteturen, fisketuren eller helårspendling på skogsvei.</p><p>I esken: Renform Marka SUV (85 % ferdigmontert), 36V 17,5Ah batteri + 2 nøkler, Integrert bagasjebrett og kraftig LED-frontlykt, 230V batterilader og pedaler, Verktøysett og brukermanual på norsk.</p>",
-      "tags": [
-        "terrengsykler",
-        "Renform",
-        "elsykkel",
-        "stykkgods"
-      ],
-      "images": [
-        "/images/products/ebike-18.jpg"
-      ],
-      "options": [],
-      "variants": [
-        {
-          "id": "EBK-18",
-          "title": "Default Title",
-          "sku": "EBK-18",
-          "price": 2849000,
-          "compareAt": null,
-          "available": true,
-          "options": [],
-          "image": "/images/products/ebike-18.jpg"
-        }
-      ],
-      "collections": [
-        "terrengsykler"
-      ],
-      "bulky": true,
-      "gtin": "",
-      "hidden": false
-    },
-    {
-      "handle": "narvik-e5-250w-enduro-fulldemper",
-      "title": "Renform Narvik E5 250W Enduro Fulldemper",
-      "vendor": "Renform",
-      "type": "Elsykler > Terrengsykler",
-      "html": "<p>Renform Narvik E5 er konstruert for bratte fjellsider og krevende enduro-løyper. Med kontrastdetaljer i neongul, solid spiralfjærdemper bak, kraftige 203 mm skivebremser og 720 Wh batteri får du lang kjøretid og kompromissløs stabilitet.</p><p>I esken: Renform Narvik E5 (85 % ferdigmontert), 36V 20Ah batteri + 2 nøkler, 230V hurtiglader, Pedaler, reflekser og ringeklokke, Verktøysett og brukermanual på norsk.</p>",
-      "tags": [
-        "terrengsykler",
-        "Renform",
-        "elsykkel",
-        "stykkgods"
-      ],
-      "images": [
-        "/images/products/ebike-19.jpg"
-      ],
-      "options": [],
-      "variants": [
-        {
-          "id": "EBK-19",
-          "title": "Default Title",
-          "sku": "EBK-19",
-          "price": 3299000,
-          "compareAt": null,
-          "available": true,
-          "options": [],
-          "image": "/images/products/ebike-19.jpg"
-        }
-      ],
-      "collections": [
-        "terrengsykler"
-      ],
-      "bulky": true,
-      "gtin": "",
-      "hidden": false
-    },
-    {
-      "handle": "femund-h2-250w-hardtail-terrengsykkel",
-      "title": "Renform Femund H2 250W Hardtail Terrengsykkel",
-      "vendor": "Renform",
-      "type": "Elsykler > Terrengsykler",
-      "html": "<p>Renform Femund H2 i varm metallisk kobber-bronse leverer kraftig terrengytelse i en lett og responsiv hardtail-pakke. Perfekt for grusveier, skogsstier og aktiv trening med pålitelig 80 Nm krankmotor og presis dempegaffel.</p><p>I esken: Renform Femund H2 (85 % ferdigmontert), 36V 17,5Ah batteri + 2 nøkler, 230V batterilader, Pedaler, reflekser og ringeklokke, Verktøysett og brukermanual på norsk.</p>",
-      "tags": [
-        "terrengsykler",
-        "Renform",
-        "elsykkel",
-        "stykkgods"
-      ],
-      "images": [
-        "/images/products/ebike-20.jpg"
-      ],
-      "options": [],
-      "variants": [
-        {
-          "id": "EBK-20",
-          "title": "Default Title",
-          "sku": "EBK-20",
-          "price": 2399000,
-          "compareAt": null,
-          "available": true,
-          "options": [],
-          "image": "/images/products/ebike-20.jpg"
-        }
-      ],
-      "collections": [
-        "terrengsykler"
-      ],
-      "bulky": true,
-      "gtin": "",
-      "hidden": false
-    },
-    {
-      "handle": "kompakt-rx-250w-sammenleggbar-fatbike",
-      "title": "Renform Kompakt RX 250W Sammenleggbar Fatbike",
-      "vendor": "Renform",
-      "type": "Elsykler > Sammenleggbare elsykler",
-      "html": "<p>Renform Kompakt RX kombinerer bred fatbike-komfort med smart sammenleggbar ramme. Perfekt i bobilen, båten eller bagasjerommet. De brede 20×4,0-tommers dekkene på kraftige magnesiumfelger ruller stødig over både asfalt, grus og snø.</p><p>I esken: Renform Kompakt RX (ferdig sammenleggbar), 48V 14Ah batteri + 2 nøkler, 230V batterilader, Bagasjebrett, skjermer og LED-frontlykt, Verktøysett og brukermanual på norsk.</p>",
-      "tags": [
-        "sammenleggbare",
-        "Renform",
-        "elsykkel",
-        "stykkgods"
-      ],
-      "images": [
-        "/images/products/ebike-21.jpg"
-      ],
-      "options": [],
-      "variants": [
-        {
-          "id": "EBK-21",
-          "title": "Default Title",
-          "sku": "EBK-21",
-          "price": 1699000,
-          "compareAt": null,
-          "available": true,
-          "options": [],
-          "image": "/images/products/ebike-21.jpg"
-        }
-      ],
-      "collections": [
-        "sammenleggbare"
-      ],
-      "bulky": true,
-      "gtin": "",
-      "hidden": false
-    },
-    {
-      "handle": "svalbard-f1-250w-fulldempet-fatbike",
-      "title": "Renform Svalbard F1 250W Fulldempet Fatbike",
-      "vendor": "Renform",
-      "type": "Elsykler > Fatbike & Cruiser",
-      "html": "<p>Renform Svalbard F1 er bygget for tøffe norske forhold gjennom alle fire årstider. Med 26×4,0-tommers brede fatbike-dekk, fulldempet aluminiumsramme i børstet sølv, stor rund LED-lykt med gitter og kraftig 720 Wh batteri tar den deg frem på snø, sand og skogsvei.</p><p>I esken: Renform Svalbard F1 (85 % ferdigmontert), 48V 15Ah batteri + 2 nøkler, 230V batterilader, Retro LED-frontlykt, støtte og pedaler, Verktøysett og brukermanual på norsk.</p>",
-      "tags": [
-        "fatbike",
-        "Renform",
-        "elsykkel",
-        "stykkgods"
-      ],
-      "images": [
-        "/images/products/ebike-22.jpg"
-      ],
-      "options": [],
-      "variants": [
-        {
-          "id": "EBK-22",
-          "title": "Default Title",
-          "sku": "EBK-22",
-          "price": 2499000,
-          "compareAt": null,
-          "available": true,
-          "options": [],
-          "image": "/images/products/ebike-22.jpg"
-        }
-      ],
-      "collections": [
-        "fatbike"
-      ],
-      "bulky": true,
-      "gtin": "",
-      "hidden": false
-    },
-    {
-      "handle": "folde-s2-250w-lavt-innsteg-sammenleggbar",
-      "title": "Renform Folde S2 250W Lavt Innsteg Sammenleggbar",
-      "vendor": "Renform",
-      "type": "Elsykler > Sammenleggbare elsykler",
-      "html": "<p>Renform Folde S2 i brent oransje gjør det ekstra enkelt å stige av og på takket være den lave innstegsrammen. Foldes sammen på sekunder for bilferie og bobil, og byr på stødig grep med 20-tommers brede dekk, skjermer og fargematchet bagasjebrett.</p><p>I esken: Renform Folde S2 (ferdig sammenleggbar), 48V 13Ah batteri + 2 nøkler, 230V batterilader, Integrert bagasjebrett, skjermer og LED-lykt, Verktøysett og brukermanual på norsk.</p>",
-      "tags": [
-        "sammenleggbare",
-        "Renform",
-        "elsykkel",
-        "stykkgods"
-      ],
-      "images": [
-        "/images/products/ebike-23.jpg"
-      ],
-      "options": [],
-      "variants": [
-        {
-          "id": "EBK-23",
-          "title": "Default Title",
-          "sku": "EBK-23",
-          "price": 1649000,
-          "compareAt": null,
-          "available": true,
-          "options": [],
-          "image": "/images/products/ebike-23.jpg"
-        }
-      ],
-      "collections": [
-        "sammenleggbare"
-      ],
-      "bulky": true,
-      "gtin": "",
-      "hidden": false
-    },
-    {
-      "handle": "aerofold-c1-250w-ultralett-sammenleggbar",
-      "title": "Renform AeroFold C1 250W Ultralett Sammenleggbar",
-      "vendor": "Renform",
-      "type": "Elsykler > Sammenleggbare elsykler",
-      "html": "<p>Renform AeroFold C1 er en fjærlett og lynrask sammenleggbar pendlersykkel i helformet mørk grafitt. Med en totalvekt på kun 15,8 kg og sømløs sammenlegging på 10 sekunder er den skreddersydd for tog, buss, leilighet og båtliv.</p><p>I esken: Renform AeroFold C1 (ferdig sammenleggbar), 36V 10Ah batteri + 2 nøkler, 230V kompaktlader, Sammenleggbare pedaler og integrerte lys, Verktøysett og brukermanual på norsk.</p>",
-      "tags": [
-        "sammenleggbare",
-        "Renform",
-        "elsykkel",
-        "stykkgods"
-      ],
-      "images": [
-        "/images/products/ebike-24.jpg"
-      ],
-      "options": [],
-      "variants": [
-        {
-          "id": "EBK-24",
-          "title": "Default Title",
-          "sku": "EBK-24",
-          "price": 1999000,
-          "compareAt": null,
-          "available": true,
-          "options": [],
-          "image": "/images/products/ebike-24.jpg"
-        }
-      ],
-      "collections": [
-        "sammenleggbare"
-      ],
-      "bulky": true,
-      "gtin": "",
-      "hidden": false
-    },
-    {
-      "handle": "villmark-o1-250w-ekspedisjon-fatbike",
-      "title": "Renform Villmark O1 250W Ekspedisjon Fatbike",
-      "vendor": "Renform",
-      "type": "Elsykler > Fatbike & Cruiser",
-      "html": "<p>Renform Villmark O1 er den ultimate el-sykkelen for jakt, fiske, hytteliv og villmarksturer. Lakkert i matt skogsgrønn med brun sal, kraftige 26-tommers fatbike-dekk, frontmontert lastekurv og bakre bagasjebrett utstyrt med praktiske turvesker.</p><p>I esken: Renform Villmark O1 (85 % ferdigmontert), 48V 15Ah batteri + 2 nøkler, Frontkurv, bakre bagasjebrett og turveskesett, 230V batterilader og pedaler, Verktøysett og brukermanual på norsk.</p>",
-      "tags": [
-        "fatbike",
-        "Renform",
-        "elsykkel",
-        "stykkgods"
-      ],
-      "images": [
-        "/images/products/ebike-25.jpg"
-      ],
-      "options": [],
-      "variants": [
-        {
-          "id": "EBK-25",
-          "title": "Default Title",
-          "sku": "EBK-25",
-          "price": 2399000,
-          "compareAt": null,
-          "available": true,
-          "options": [],
-          "image": "/images/products/ebike-25.jpg"
-        }
-      ],
-      "collections": [
-        "fatbike"
-      ],
-      "bulky": true,
-      "gtin": "",
-      "hidden": false
-    },
-    {
-      "handle": "kompakt-w3-250w-sammenleggbar-bysykkel",
-      "title": "Renform Kompakt W3 250W Sammenleggbar Bysykkel",
-      "vendor": "Renform",
-      "type": "Elsykler > Sammenleggbare elsykler",
-      "html": "<p>Renform Kompakt W3 er en lett, smidig og prisgunstig sammenleggbar bysykkel i frisk perlehvit. Den tar minimalt med plass i gangen, på toget eller i bobilen, og leveres klar til bruk med skjermer, bagasjebrett og LED-frontlykt.</p><p>I esken: Renform Kompakt W3 (ferdig sammenleggbar), 36V 10,4Ah batteri + 2 nøkler, 230V batterilader, Bagasjebrett, skjermer og LED-frontlykt, Verktøysett og brukermanual på norsk.</p>",
-      "tags": [
-        "sammenleggbare",
-        "Renform",
-        "elsykkel",
-        "stykkgods"
-      ],
-      "images": [
-        "/images/products/ebike-26.jpg"
-      ],
-      "options": [],
-      "variants": [
-        {
-          "id": "EBK-26",
-          "title": "Default Title",
-          "sku": "EBK-26",
-          "price": 1499000,
-          "compareAt": null,
-          "available": true,
-          "options": [],
-          "image": "/images/products/ebike-26.jpg"
-        }
-      ],
-      "collections": [
-        "sammenleggbare"
-      ],
-      "bulky": true,
-      "gtin": "",
-      "hidden": false
-    },
-    {
-      "handle": "solkyst-f2-250w-cruiser-fatbike",
-      "title": "Renform Solkyst F2 250W Cruiser Fatbike",
-      "vendor": "Renform",
-      "type": "Elsykler > Fatbike & Cruiser",
-      "html": "<p>Renform Solkyst F2 sprer kjøreglede med sin klare solgule cruiser-ramme, brede komfortdekk med lys sidevegg og brune skinndetaljer. Utstyrt med romslig frontkurv og bakre bagasjebrett er den like praktisk til stranda og butikken som på lange kystturer.</p><p>I esken: Renform Solkyst F2 (85 % ferdigmontert), 48V 13Ah batteri + 2 nøkler, Frontkurv, bagasjebrett og støtte, 230V batterilader og pedaler, Verktøysett og brukermanual på norsk.</p>",
-      "tags": [
-        "fatbike",
-        "Renform",
-        "elsykkel",
-        "stykkgods"
-      ],
-      "images": [
-        "/images/products/ebike-27.jpg"
-      ],
-      "options": [],
-      "variants": [
-        {
-          "id": "EBK-27",
-          "title": "Default Title",
-          "sku": "EBK-27",
-          "price": 1949000,
-          "compareAt": null,
-          "available": true,
-          "options": [],
-          "image": "/images/products/ebike-27.jpg"
-        }
-      ],
-      "collections": [
-        "fatbike"
-      ],
-      "bulky": true,
-      "gtin": "",
-      "hidden": false
-    },
-    {
-      "handle": "familietur-u2-250w-fatbike-med-passasjersete",
-      "title": "Renform Familietur U2 250W Fatbike med Passasjersete",
-      "vendor": "Renform",
-      "type": "Elsykler > Fatbike & Cruiser",
-      "html": "<p>Renform Familietur U2 i skiferblå er en ekstra stødig og brukervennlig el-sykkel med kraftig integrert bagasjebrett utstyrt med komfortpute og ryggstøtte. Det lave innsteget, dempegaffelen og brede 20-tommers dekk gir trygg balanse i by og nabolag.</p><p>I esken: Renform Familietur U2 (85 % ferdigmontert), 48V 15Ah batteri + 2 nøkler, Polstret baksete med ryggstøtte og fothvilere, 230V batterilader, skjermer og LED-lykt, Verktøysett og brukermanual på norsk.</p>",
-      "tags": [
-        "fatbike",
-        "Renform",
-        "elsykkel",
-        "stykkgods"
-      ],
-      "images": [
-        "/images/products/ebike-28.jpg"
-      ],
-      "options": [],
-      "variants": [
-        {
-          "id": "EBK-28",
-          "title": "Default Title",
-          "sku": "EBK-28",
-          "price": 2199000,
-          "compareAt": null,
-          "available": true,
-          "options": [],
-          "image": "/images/products/ebike-28.jpg"
-        }
-      ],
-      "collections": [
-        "fatbike"
-      ],
-      "bulky": true,
-      "gtin": "",
-      "hidden": false
-    },
-    {
-      "handle": "lomme-t1-250w-ultra-kompakt-sammenleggbar",
-      "title": "Renform Lomme T1 250W Ultra-Kompakt Sammenleggbar",
-      "vendor": "Renform",
-      "type": "Elsykler > Sammenleggbare elsykler",
-      "html": "<p>Renform Lomme T1 er vår mest kompakte el-sykkel noensinne. Med klassisk trippel-foldemekanisme i rå titan-sølv, 16-tommers hjul og vekt på kun 14,9 kg tar du den enkelt med deg inn på toget, kontoret, kafeen eller i båten.</p><p>I esken: Renform Lomme T1 (ferdig sammenleggbar), 36V 8,6Ah batteri + 2 nøkler, 230V kompaktlader, Skjermer, lite transportbrett med trillehjul, Verktøysett og brukermanual på norsk.</p>",
-      "tags": [
-        "sammenleggbare",
-        "Renform",
-        "elsykkel",
-        "stykkgods"
-      ],
-      "images": [
-        "/images/products/ebike-29.jpg"
-      ],
-      "options": [],
-      "variants": [
-        {
-          "id": "EBK-29",
-          "title": "Default Title",
-          "sku": "EBK-29",
-          "price": 1849000,
-          "compareAt": null,
-          "available": true,
-          "options": [],
-          "image": "/images/products/ebike-29.jpg"
-        }
-      ],
-      "collections": [
-        "sammenleggbare"
-      ],
-      "bulky": true,
-      "gtin": "",
-      "hidden": false
-    },
-    {
-      "handle": "arktis-f3-250w-fulldempet-terreng-fatbike",
-      "title": "Renform Arktis F3 250W Fulldempet Terreng-Fatbike",
-      "vendor": "Renform",
-      "type": "Elsykler > Fatbike & Cruiser",
-      "html": "<p>Renform Arktis F3 er skapt for norske vintre og krevende underlag. Den markante sorte rammen med rød dempegaffel, full bakdemping og grove 26×4,0-tommers terrengdekk gir overlegen fremkommelighet over snø, slaps, grus og skogsstier.</p><p>I esken: Renform Arktis F3 (85 % ferdigmontert), 48V 15Ah batteri + 2 nøkler, 230V batterilader, Pedaler, reflekser og ringeklokke, Verktøysett og brukermanual på norsk.</p>",
-      "tags": [
-        "fatbike",
-        "Renform",
-        "elsykkel",
-        "stykkgods"
-      ],
-      "images": [
-        "/images/products/ebike-30.jpg"
-      ],
-      "options": [],
-      "variants": [
-        {
-          "id": "EBK-30",
-          "title": "Default Title",
-          "sku": "EBK-30",
-          "price": 2699000,
-          "compareAt": null,
-          "available": true,
-          "options": [],
-          "image": "/images/products/ebike-30.jpg"
-        }
-      ],
-      "collections": [
-        "fatbike"
-      ],
-      "bulky": true,
-      "gtin": "",
-      "hidden": false
-    },
-    {
-      "handle": "retro-scrambler-s1-250w-fatbike",
-      "title": "Renform Retro Scrambler S1 250W Fatbike",
-      "vendor": "Renform",
-      "type": "Elsykler > Fatbike & Cruiser",
-      "html": "<p>Renform Retro Scrambler S1 vekker oppsikt i enhver gate. Med klassisk rørkonstruksjon i matt sort, langt ribbet brunt skinnsete, gul retro LED-frontlykt og brede 20-tommers dekk får du en rå urban cruiser som er 100 % godkjent som el-sykkel i Norge (250W / 25 km/t).</p><p>I esken: Renform Retro Scrambler S1 (85 % ferdigmontert), 48V 15Ah batteri + 2 nøkler, 230V batterilader, Retro LED-frontlykt, baklykt, skjermer og støtte, Verktøysett og brukermanual på norsk.</p>",
-      "tags": [
-        "fatbike",
-        "Renform",
-        "elsykkel",
-        "stykkgods"
-      ],
-      "images": [
-        "/images/products/ebike-31.jpg"
-      ],
-      "options": [],
-      "variants": [
-        {
-          "id": "EBK-31",
-          "title": "Default Title",
-          "sku": "EBK-31",
-          "price": 2299000,
-          "compareAt": null,
-          "available": true,
-          "options": [],
-          "image": "/images/products/ebike-31.jpg"
-        }
-      ],
-      "collections": [
-        "fatbike"
-      ],
-      "bulky": true,
-      "gtin": "",
-      "hidden": false
-    },
-    {
-      "handle": "chrome-scrambler-s2-250w-fulldemper",
-      "title": "Renform Chrome Scrambler S2 250W Fulldemper",
-      "vendor": "Renform",
-      "type": "Elsykler > Fatbike & Cruiser",
-      "html": "<p>Renform Chrome Scrambler S2 i polert sølv aluminium forener retro-estetikk med solid terrengkomfort. Dobbeltkrone dempegaffel, brede knastedekk og kraftig 720 Wh batteri sørger for myk flyt over brostein, grus og kyststier.</p><p>I esken: Renform Chrome Scrambler S2 (85 % ferdigmontert), 48V 15Ah batteri + 2 nøkler, 230V batterilader, Rund LED-frontlykt, bakskjerm og støtte, Verktøysett og brukermanual på norsk.</p>",
-      "tags": [
-        "fatbike",
-        "Renform",
-        "elsykkel",
-        "stykkgods"
-      ],
-      "images": [
-        "/images/products/ebike-32.jpg"
-      ],
-      "options": [],
-      "variants": [
-        {
-          "id": "EBK-32",
-          "title": "Default Title",
-          "sku": "EBK-32",
-          "price": 2549000,
-          "compareAt": null,
-          "available": true,
-          "options": [],
-          "image": "/images/products/ebike-32.jpg"
-        }
-      ],
-      "collections": [
-        "fatbike"
-      ],
-      "bulky": true,
-      "gtin": "",
-      "hidden": false
-    },
-    {
-      "handle": "familie-longtail-l1-250w-lastesykkel",
-      "title": "Renform Familie Longtail L1 250W Lastesykkel",
-      "vendor": "Renform",
-      "type": "Elsykler > Lastesykler",
-      "html": "<p>Renform Familie Longtail L1 erstatter bil nummer to i hverdagen. Den ekstra lange og stive rammen i petrolblå er utstyrt med fotbrett i tre, beskyttelsesramme bak for opptil to barn, solid frontbrett og sterk 85 Nm krankmotor som enkelt drar full last opp norske bakker.</p><p>I esken: Renform Familie Longtail L1 (85 % ferdigmontert), 48V 15Ah batteri + 2 nøkler, Frontbrett, sikkerhetsbøyle bak, fotbrett i tre og dobbeltstøtte, 230V hurtiglader, skjermer og integrerte LED-lys, Verktøysett og brukermanual på norsk.</p>",
-      "tags": [
-        "lastesykler",
-        "Renform",
-        "elsykkel",
-        "stykkgods"
-      ],
-      "images": [
-        "/images/products/ebike-33.jpg"
-      ],
-      "options": [],
-      "variants": [
-        {
-          "id": "EBK-33",
-          "title": "Default Title",
-          "sku": "EBK-33",
-          "price": 3199000,
-          "compareAt": null,
-          "available": true,
-          "options": [],
-          "image": "/images/products/ebike-33.jpg"
-        }
-      ],
-      "collections": [
-        "lastesykler"
-      ],
-      "bulky": true,
-      "gtin": "",
-      "hidden": false
-    },
-    {
-      "handle": "boks-cargo-b1-250w-front-lastesykkel",
-      "title": "Renform Boks Cargo B1 250W Front-Lastesykkel",
-      "vendor": "Renform",
-      "type": "Elsykler > Lastesykler",
-      "html": "<p>Renform Boks Cargo B1 er en førsteklasses to-hjuls front-lastesykkel i moderne koksgrå. Den lette og støtdempende kassen foran har ferdig montert sete og god plass til barn, ukeshandel eller hund, mens lavt tyngdepunkt og 85 Nm krankmotor gir suveren stabilitet.</p><p>I esken: Renform Boks Cargo B1 (delvis ferdigmontert), 48V 15Ah batteri + 2 nøkler, Formstøpt lastekasse med integrert barnesete og dobbeltstøtte, 230V hurtiglader, skjermer og kraftige LED-lykter, Verktøysett og brukermanual på norsk.</p>",
-      "tags": [
-        "lastesykler",
-        "Renform",
-        "elsykkel",
-        "stykkgods"
-      ],
-      "images": [
-        "/images/products/ebike-34.jpg"
-      ],
-      "options": [],
-      "variants": [
-        {
-          "id": "EBK-34",
-          "title": "Default Title",
-          "sku": "EBK-34",
-          "price": 3899000,
-          "compareAt": null,
-          "available": true,
-          "options": [],
-          "image": "/images/products/ebike-34.jpg"
-        }
-      ],
-      "collections": [
-        "lastesykler"
-      ],
-      "bulky": true,
-      "gtin": "",
-      "hidden": false
-    },
-    {
-      "handle": "heritage-v1-250w-vintage-cruiser",
-      "title": "Renform Heritage V1 250W Vintage Cruiser",
-      "vendor": "Renform",
-      "type": "Elsykler > Fatbike & Cruiser",
-      "html": "<p>Renform Heritage V1 hyller klassisk motorsykkel- og sykkeldesign fra 1950-tallet. Med lakk i dyp britisk racinggrønn, skjult batteri i tankrammen, fjæret skinnsal, kremfargede ballongdekk og krommet frontlykt får du en uforglemmelig cruise-opplevelse.</p><p>I esken: Renform Heritage V1 (85 % ferdigmontert), 36V 14Ah integrert batteri + 2 nøkler, 230V batterilader, Krommet LED-frontlykt, lakkerte skjermer og fjærsal, Verktøysett og brukermanual på norsk.</p>",
-      "tags": [
-        "fatbike",
-        "Renform",
-        "elsykkel",
-        "stykkgods"
-      ],
-      "images": [
-        "/images/products/ebike-35.jpg"
-      ],
-      "options": [],
-      "variants": [
-        {
-          "id": "EBK-35",
-          "title": "Default Title",
-          "sku": "EBK-35",
-          "price": 2199000,
-          "compareAt": null,
-          "available": true,
-          "options": [],
-          "image": "/images/products/ebike-35.jpg"
-        }
-      ],
-      "collections": [
-        "fatbike"
-      ],
-      "bulky": true,
-      "gtin": "",
-      "hidden": false
-    },
-    {
-      "handle": "neon-street-x1-250w-urban-moto-elsykkel",
-      "title": "Renform Neon Street X1 250W Urban Cruiser",
-      "vendor": "Renform",
-      "type": "Elsykler > Fatbike & Cruiser",
-      "html": "<p>Renform Neon Street X1 leverer et unikt, futuristisk uttrykk i matt sort med diskrete LED-linjer, kraftig fulldemping og lavt tyngdepunkt. Utstyrt med EN 15194-godkjent 250W pedalassistanse opptil 25 km/t og et stort 840 Wh batteri for lange kveldsturer i byen.</p><p>I esken: Renform Neon Street X1 (85 % ferdigmontert), 48V 17,5Ah batteri + 2 nøkler, 230V hurtiglader, Integrert LED-lyssystem og pedaler, Verktøysett og brukermanual på norsk.</p>",
-      "tags": [
-        "fatbike",
-        "Renform",
-        "elsykkel",
-        "stykkgods"
-      ],
-      "images": [
-        "/images/products/ebike-36.jpg"
-      ],
-      "options": [],
-      "variants": [
-        {
-          "id": "EBK-36",
-          "title": "Default Title",
-          "sku": "EBK-36",
-          "price": 2999000,
-          "compareAt": null,
-          "available": true,
-          "options": [],
-          "image": "/images/products/ebike-36.jpg"
-        }
-      ],
-      "collections": [
-        "fatbike"
-      ],
-      "bulky": true,
-      "gtin": "",
-      "hidden": false
-    },
-    {
-      "handle": "byfrakt-c2-250w-kompakt-lastesykkel",
-      "title": "Renform Byfrakt C2 250W Kompakt Lastesykkel",
-      "vendor": "Renform",
-      "type": "Elsykler > Lastesykler",
-      "html": "<p>Renform Byfrakt C2 er smidig som en bysykkel, men sterk som en lastesykkel. Den synlige signaloransje rammen har kraftig frontmontert lastekasse, solid bakre bagasjebrett, stabil midtstøtte og 20-tommers forsterkede hjul – perfekt til både dagligvarer og budkjøring.</p><p>I esken: Renform Byfrakt C2 (85 % ferdigmontert), 48V 14Ah batteri + 2 nøkler, Frontkasse, bakre bagasjebrett og kraftig midtstøtte, 230V batterilader, skjermer og LED-lykter, Verktøysett og brukermanual på norsk.</p>",
-      "tags": [
-        "lastesykler",
-        "Renform",
-        "elsykkel",
-        "stykkgods"
-      ],
-      "images": [
-        "/images/products/ebike-37.jpg"
-      ],
-      "options": [],
-      "variants": [
-        {
-          "id": "EBK-37",
-          "title": "Default Title",
-          "sku": "EBK-37",
-          "price": 2499000,
-          "compareAt": null,
-          "available": true,
-          "options": [],
-          "image": "/images/products/ebike-37.jpg"
-        }
-      ],
-      "collections": [
-        "lastesykler"
-      ],
-      "bulky": true,
-      "gtin": "",
-      "hidden": false
-    },
-    {
-      "handle": "nomad-d1-250w-langrekkevidde-scrambler",
-      "title": "Renform Nomad D1 250W Langrekkevidde Scrambler",
-      "vendor": "Renform",
-      "type": "Elsykler > Fatbike & Cruiser",
-      "html": "<p>Renform Nomad D1 er bygget for lange eventyr uten rekkeviddeangst. Med dobbelt batterisystem på hele 960 Wh, fulldempet ramme i ørkenkhaki, kraftig bagasjebrett og stor rund LED-lykt tar denne sykkelen deg opptil 140 km på én lading.</p><p>I esken: Renform Nomad D1 (85 % ferdigmontert), Dobbelt 48V batterisystem (960 Wh) + nøkler, 230V hurtiglader, Bakre bagasjebrett, rund LED-lykt og støtte, Verktøysett og brukermanual på norsk.</p>",
-      "tags": [
-        "fatbike",
-        "Renform",
-        "elsykkel",
-        "stykkgods"
-      ],
-      "images": [
-        "/images/products/ebike-38.jpg"
-      ],
-      "options": [],
-      "variants": [
-        {
-          "id": "EBK-38",
-          "title": "Default Title",
-          "sku": "EBK-38",
-          "price": 2799000,
-          "compareAt": null,
-          "available": true,
-          "options": [],
-          "image": "/images/products/ebike-38.jpg"
-        }
-      ],
-      "collections": [
-        "fatbike"
-      ],
-      "bulky": true,
-      "gtin": "",
-      "hidden": false
-    },
-    {
-      "handle": "sommer-breeze-250w-strandcruiser",
-      "title": "Renform Sommer Breeze 250W Strandcruiser",
-      "vendor": "Renform",
-      "type": "Elsykler > Fatbike & Cruiser",
-      "html": "<p>Renform Sommer Breeze bringer ekte feriefølelse til hver sykkeltur. Den lekne korallrosa og mintgrønne rammen med lavt innsteg, flettet frontkurv, kremhvite dekk og myk brun sal gjør den til en favoritt langs kysten, i parken og til sommerhytta.</p><p>I esken: Renform Sommer Breeze (85 % ferdigmontert), 36V 13Ah batteri + 2 nøkler, Flettet frontkurv, lakkert bagasjebrett og skjermer, 230V batterilader og pedaler, Verktøysett og brukermanual på norsk.</p>",
-      "tags": [
-        "fatbike",
-        "Renform",
-        "elsykkel",
-        "stykkgods"
-      ],
-      "images": [
-        "/images/products/ebike-39.jpg"
-      ],
-      "options": [],
-      "variants": [
-        {
-          "id": "EBK-39",
-          "title": "Default Title",
-          "sku": "EBK-39",
-          "price": 1699000,
-          "compareAt": null,
-          "available": true,
-          "options": [],
-          "image": "/images/products/ebike-39.jpg"
-        }
-      ],
-      "collections": [
-        "fatbike"
-      ],
-      "bulky": true,
-      "gtin": "",
-      "hidden": false
-    },
-    {
-      "handle": "apex-m1-250w-fulldempet-street-fatbike",
-      "title": "Renform Apex M1 250W Fulldempet Street-Fatbike",
-      "vendor": "Renform",
-      "type": "Elsykler > Fatbike & Cruiser",
-      "html": "<p>Renform Apex M1 skiller seg ut med sin markante opp-ned gullgaffel, kraftige fulldemping og åpne sølv-og-sorte aluminiumsramme. Med bredt grep, god bakkeklaring og 720 Wh batteri får du en leken og solid el-sykkel for både asfalt og grus.</p><p>I esken: Renform Apex M1 (85 % ferdigmontert), 48V 15Ah batteri + 2 nøkler, 230V batterilader, Kraftig rund LED-frontlykt, bakskjerm og pedaler, Verktøysett og brukermanual på norsk.</p>",
-      "tags": [
-        "fatbike",
-        "Renform",
-        "elsykkel",
-        "stykkgods"
-      ],
-      "images": [
-        "/images/products/ebike-40.jpg"
-      ],
-      "options": [],
-      "variants": [
-        {
-          "id": "EBK-40",
-          "title": "Default Title",
-          "sku": "EBK-40",
-          "price": 2899000,
-          "compareAt": null,
-          "available": true,
-          "options": [],
-          "image": "/images/products/ebike-40.jpg"
-        }
-      ],
-      "collections": [
-        "fatbike"
-      ],
-      "bulky": true,
-      "gtin": "",
-      "hidden": false
-    },
-    {
-      "handle": "aero-karbon-r1-250w-landevei-elsykkel",
-      "title": "Renform Aero Karbon R1 250W Landevei El-sykkel",
-      "vendor": "Renform",
-      "type": "Elsykler > Landevei & Hybrid",
-      "html": "<p>Renform Aero Karbon R1 er en lynrask landeveissykkel med skjult 250W hjelpemotor som kun hjelper deg når bakkene blir bratte eller motvinden tar i. Med helkarbonramme, høyprofilhjul og vekt på kun 14,8 kg føles den som en rendyrket racingsykkel.</p><p>I esken: Renform Aero Karbon R1 (85 % ferdigmontert), 36V 10Ah integrert batteri, 230V kompaktlader og flaskeholder, Reflekser og ringeklokke, Verktøysett og brukermanual på norsk.</p>",
-      "tags": [
-        "hybrid",
-        "Renform",
-        "elsykkel",
-        "stykkgods"
-      ],
-      "images": [
-        "/images/products/ebike-41.jpg"
-      ],
-      "options": [],
-      "variants": [
-        {
-          "id": "EBK-41",
-          "title": "Default Title",
-          "sku": "EBK-41",
-          "price": 3499000,
-          "compareAt": null,
-          "available": true,
-          "options": [],
-          "image": "/images/products/ebike-41.jpg"
-        }
-      ],
-      "collections": [
-        "hybrid"
-      ],
-      "bulky": true,
-      "gtin": "",
-      "hidden": false
-    },
-    {
-      "handle": "grus-g1-250w-karbon-gravel-elsykkel",
-      "title": "Renform Grus G1 250W Karbon Gravel El-sykkel",
-      "vendor": "Renform",
-      "type": "Elsykler > Landevei & Hybrid",
-      "html": "<p>Renform Grus G1 i dyp smaragdgrønn metallic er skapt for norske grusveier, fjelloverganger og langpendling i høyt tempo. Karbonrammen demper vibrasjoner fra grusen, mens 420 Wh batteri og 55 Nm lettvektsmotor gir uanstrengt klatring hele dagen.</p><p>I esken: Renform Grus G1 (85 % ferdigmontert), 36V 11,6Ah integrert batteri, 230V batterilader og flaskeholdere, Pedaler, reflekser og ringeklokke, Verktøysett og brukermanual på norsk.</p>",
-      "tags": [
-        "hybrid",
-        "Renform",
-        "elsykkel",
-        "stykkgods"
-      ],
-      "images": [
-        "/images/products/ebike-42.jpg"
-      ],
-      "options": [],
-      "variants": [
-        {
-          "id": "EBK-42",
-          "title": "Default Title",
-          "sku": "EBK-42",
-          "price": 3199000,
-          "compareAt": null,
-          "available": true,
-          "options": [],
-          "image": "/images/products/ebike-42.jpg"
-        }
-      ],
-      "collections": [
-        "hybrid"
-      ],
-      "bulky": true,
-      "gtin": "",
-      "hidden": false
-    },
-    {
-      "handle": "langtur-t2-250w-premium-touring-hybrid",
-      "title": "Renform Langtur T2 250W Premium Touring Hybrid",
-      "vendor": "Renform",
-      "type": "Elsykler > Landevei & Hybrid",
-      "html": "<p>Renform Langtur T2 er den komplette helårssykkelen for krevende pendlere og sykkelturister. Vedlikeholdsfri beltdrift, 630 Wh integrert batteri, kraftig frontdemping, heldekkende skjermer og medfølgende vanntett sideveske gjør den klar for tusenvis av problemfrie kilometer.</p><p>I esken: Renform Langtur T2 (85 % ferdigmontert), 36V 17,5Ah batteri + 2 nøkler, Bagasjebrett med vanntett sideveske, skjermer og LED-lys, 230V batterilader og pedaler, Verktøysett og brukermanual på norsk.</p>",
-      "tags": [
-        "hybrid",
-        "Renform",
-        "elsykkel",
-        "stykkgods"
-      ],
-      "images": [
-        "/images/products/ebike-43.jpg"
-      ],
-      "options": [],
-      "variants": [
-        {
-          "id": "EBK-43",
-          "title": "Default Title",
-          "sku": "EBK-43",
-          "price": 2599000,
-          "compareAt": null,
-          "available": true,
-          "options": [],
-          "image": "/images/products/ebike-43.jpg"
-        }
-      ],
-      "collections": [
-        "hybrid"
-      ],
-      "bulky": true,
-      "gtin": "",
-      "hidden": false
-    },
-    {
-      "handle": "corsa-r2-250w-karbon-aero-landevei",
-      "title": "Renform Corsa R2 250W Karbon Aero Landevei",
-      "vendor": "Renform",
-      "type": "Elsykler > Landevei & Hybrid",
-      "html": "<p>Renform Corsa R2 i glødende metallic rubinrød kombinerer aerodynamisk karbonkonstruksjon med diskret elektrisk hjelp i stigningene. Med 14,6 kg egenvekt og responsiv geometri holder du enkelt følge med treningsgruppa over lange distanser.</p><p>I esken: Renform Corsa R2 (85 % ferdigmontert), 36V 10Ah integrert batteri, 230V hurtiglader, Reflekser og ringeklokke, Verktøysett og brukermanual på norsk.</p>",
-      "tags": [
-        "hybrid",
-        "Renform",
-        "elsykkel",
-        "stykkgods"
-      ],
-      "images": [
-        "/images/products/ebike-44.jpg"
-      ],
-      "options": [],
-      "variants": [
-        {
-          "id": "EBK-44",
-          "title": "Default Title",
-          "sku": "EBK-44",
-          "price": 3599000,
-          "compareAt": null,
-          "available": true,
-          "options": [],
-          "image": "/images/products/ebike-44.jpg"
-        }
-      ],
-      "collections": [
-        "hybrid"
-      ],
-      "bulky": true,
-      "gtin": "",
-      "hidden": false
-    },
-    {
-      "handle": "stigrus-g2-250w-karbon-gravel-elsykkel",
-      "title": "Renform StiGrus G2 250W Karbon Gravel El-sykkel",
-      "vendor": "Renform",
-      "type": "Elsykler > Landevei & Hybrid",
-      "html": "<p>Renform StiGrus G2 i matt sandbeige er en allsidig el-grussykkel med rikelig dekklaring og solid hjulsett. Enten du utforsker øde fjellveier, pendler raskt eller planlegger bikepacking-helg, gir karbonrammen og 420 Wh-batteriet maksimal frihet.</p><p>I esken: Renform StiGrus G2 (85 % ferdigmontert), 36V 11,6Ah integrert batteri, 230V batterilader, Pedaler, reflekser og ringeklokke, Verktøysett og brukermanual på norsk.</p>",
-      "tags": [
-        "hybrid",
-        "Renform",
-        "elsykkel",
-        "stykkgods"
-      ],
-      "images": [
-        "/images/products/ebike-45.jpg"
-      ],
-      "options": [],
-      "variants": [
-        {
-          "id": "EBK-45",
-          "title": "Default Title",
-          "sku": "EBK-45",
-          "price": 3099000,
-          "compareAt": null,
-          "available": true,
-          "options": [],
-          "image": "/images/products/ebike-45.jpg"
-        }
-      ],
-      "collections": [
-        "hybrid"
-      ],
-      "bulky": true,
-      "gtin": "",
-      "hidden": false
-    },
-    {
-      "handle": "kystvei-t3-250w-lavt-innsteg-touring",
-      "title": "Renform Kystvei T3 250W Lavt Innsteg Touring",
-      "vendor": "Renform",
-      "type": "Elsykler > Landevei & Hybrid",
-      "html": "<p>Renform Kystvei T3 kombinerer enkel påstigning med ekte tursykkel-kapasitet. Den stålblå rammen har kraftig integrert 576 Wh batteri, låsbar dempegaffel, fullt skjermsett og solid bagasjebrett som takler både sykkelvesker og barnesete.</p><p>I esken: Renform Kystvei T3 (85 % ferdigmontert), 36V 16Ah batteri + 2 nøkler, Bagasjebrett, skjermer og integrerte LED-lykter, 230V batterilader og pedaler, Verktøysett og brukermanual på norsk.</p>",
-      "tags": [
-        "hybrid",
-        "Renform",
-        "elsykkel",
-        "stykkgods"
-      ],
-      "images": [
-        "/images/products/ebike-46.jpg"
-      ],
-      "options": [],
-      "variants": [
-        {
-          "id": "EBK-46",
-          "title": "Default Title",
-          "sku": "EBK-46",
-          "price": 2299000,
-          "compareAt": null,
-          "available": true,
-          "options": [],
-          "image": "/images/products/ebike-46.jpg"
-        }
-      ],
-      "collections": [
-        "hybrid"
-      ],
-      "bulky": true,
-      "gtin": "",
-      "hidden": false
-    },
-    {
-      "handle": "mono-carbon-u1-250w-design-elsykkel",
-      "title": "Renform Mono Carbon U1 250W Design El-sykkel",
-      "vendor": "Renform",
-      "type": "Elsykler > Landevei & Hybrid",
-      "html": "<p>Renform Mono Carbon U1 er et blikkfang uten sidestykke. Støpt i ett stykke karbonfiber med 3-eikers karbonhjul, sømløst integrert rødt LED-baklys og vekt på kun 15,2 kg, gir den en elektrisk og lynrask kjøreopplevelse i toppklassen.</p><p>I esken: Renform Mono Carbon U1 (85 % ferdigmontert), 36V 11,1Ah integrert batteri, 230V hurtiglader, Integrert LED-baklys og pedaler, Verktøysett og brukermanual på norsk.</p>",
-      "tags": [
-        "hybrid",
-        "Renform",
-        "elsykkel",
-        "stykkgods"
-      ],
-      "images": [
-        "/images/products/ebike-47.jpg"
-      ],
-      "options": [],
-      "variants": [
-        {
-          "id": "EBK-47",
-          "title": "Default Title",
-          "sku": "EBK-47",
-          "price": 3699000,
-          "compareAt": null,
-          "available": true,
-          "options": [],
-          "image": "/images/products/ebike-47.jpg"
-        }
-      ],
-      "collections": [
-        "hybrid"
-      ],
-      "bulky": true,
-      "gtin": "",
-      "hidden": false
-    },
-    {
-      "handle": "terra-suv-250w-fulldempet-touring-hybrid",
-      "title": "Renform Terra SUV 250W Fulldempet Touring Hybrid",
-      "vendor": "Renform",
-      "type": "Elsykler > Landevei & Hybrid",
-      "html": "<p>Renform Terra SUV gir deg maksimal komfort på både hullete asfalt, grusveier og skogsstier. Den fulldempede rammen i metallic bronse kommer ferdig utstyrt med heldekkende skjermer, bagasjebrett, kraftig belysning og stort 672 Wh batteri.</p><p>I esken: Renform Terra SUV (85 % ferdigmontert), 48V 14Ah batteri + 2 nøkler, Skjermer, bagasjebrett og integrerte LED-lykter, 230V batterilader og pedaler, Verktøysett og brukermanual på norsk.</p>",
-      "tags": [
-        "hybrid",
-        "Renform",
-        "elsykkel",
-        "stykkgods"
-      ],
-      "images": [
-        "/images/products/ebike-48.jpg"
-      ],
-      "options": [],
-      "variants": [
-        {
-          "id": "EBK-48",
-          "title": "Default Title",
-          "sku": "EBK-48",
-          "price": 2949000,
-          "compareAt": null,
-          "available": true,
-          "options": [],
-          "image": "/images/products/ebike-48.jpg"
-        }
-      ],
-      "collections": [
-        "hybrid"
-      ],
-      "bulky": true,
-      "gtin": "",
-      "hidden": false
-    },
-    {
-      "handle": "veloce-r3-250w-endurance-landevei",
-      "title": "Renform Veloce R3 250W Endurance Landevei",
-      "vendor": "Renform",
-      "type": "Elsykler > Landevei & Hybrid",
-      "html": "<p>Renform Veloce R3 i kontrastrik hvit og karbon sort er utviklet for lange landeveisturer der komfort og fart går hånd i hånd. Med lav vekt på 15,1 kg, bukkestyre og sømløs elektrisk assistanse blir motbakker og langetapper en ren fornøyelse.</p><p>I esken: Renform Veloce R3 (85 % ferdigmontert), 36V 10,5Ah integrert batteri, 230V kompaktlader, Reflekser og ringeklokke, Verktøysett og brukermanual på norsk.</p>",
-      "tags": [
-        "hybrid",
-        "Renform",
-        "elsykkel",
-        "stykkgods"
-      ],
-      "images": [
-        "/images/products/ebike-49.jpg"
-      ],
-      "options": [],
-      "variants": [
-        {
-          "id": "EBK-49",
-          "title": "Default Title",
-          "sku": "EBK-49",
-          "price": 3299000,
-          "compareAt": null,
-          "available": true,
-          "options": [],
-          "image": "/images/products/ebike-49.jpg"
-        }
-      ],
-      "collections": [
-        "hybrid"
-      ],
-      "bulky": true,
-      "gtin": "",
-      "hidden": false
-    },
-    {
-      "handle": "titan-classic-250w-touring-pendler",
-      "title": "Renform Titan Classic 250W Touring Pendler",
-      "vendor": "Renform",
-      "type": "Elsykler > Landevei & Hybrid",
-      "html": "<p>Renform Titan Classic forener varig håndverksfølelse med lett vekt på kun 19,6 kg. Den børstede sølvrammen med klassisk brun skinnsal, matchende holker, kraftig frontlykt og praktisk bagasjebrett passer perfekt til stilbevisste pendlere som vil ha kvalitet i hvert ledd.</p><p>I esken: Renform Titan Classic (85 % ferdigmontert), 36V 14Ah batteri + 2 nøkler, Bagasjebrett, skjermer og LED-frontlykt, 230V batterilader og pedaler, Verktøysett og brukermanual på norsk.</p>",
-      "tags": [
-        "hybrid",
-        "Renform",
-        "elsykkel",
-        "stykkgods"
-      ],
-      "images": [
-        "/images/products/ebike-50.jpg"
-      ],
-      "options": [],
-      "variants": [
-        {
-          "id": "EBK-50",
-          "title": "Default Title",
-          "sku": "EBK-50",
-          "price": 2349000,
-          "compareAt": null,
-          "available": true,
-          "options": [],
-          "image": "/images/products/ebike-50.jpg"
-        }
-      ],
-      "collections": [
-        "hybrid"
+        "skrivebord"
       ],
       "bulky": true,
       "gtin": "",
@@ -1753,102 +363,46 @@
   ],
   "collections": [
     {
-      "handle": "bysykler",
-      "title": "Bysykler",
-      "description": "Komfortable elsykler for pendling og hverdag i byen",
+      "handle": "gamingbord",
+      "title": "Gamingbord",
+      "description": "Gamingbord med LED-lys, skjermhylle og smart tilbehør",
       "products": [
-        "fjord-s1-250w-klassisk-bysykkel",
-        "nordby-w1-250w-lavt-innsteg-bysykkel",
-        "skagen-a1-250w-lettvekts-pendler",
-        "solvik-c1-250w-bysykkel-med-frontkurv",
-        "enga-g1-250w-komfort-bysykkel",
-        "varde-u1-250w-urban-pendler",
-        "lysaker-l1-250w-lavt-innsteg-komfort",
-        "oslo-stealth-250w-minimalist-bysykkel",
-        "brygge-b1-250w-mid-step-pendler",
-        "drammen-t1-250w-touring-bysykkel"
+        "titan-160-gamingbord-med-skjermhylle-sort",
+        "vortex-gamingbord-rgb-carbon",
+        "frost-hvitt-gamingbord-glassplate-led",
+        "pulse-kompakt-gamingbord-100-gra"
       ],
-      "image": "/images/products/ebike-01.jpg"
+      "image": "/images/products/titan-160-gamingbord-med-skjermhylle-sort-1.jpg"
     },
     {
-      "handle": "terrengsykler",
-      "title": "Terrengsykler",
-      "description": "Elektriske terrengsykler for sti, skog og fjell",
+      "handle": "hjornebord",
+      "title": "Hjørnebord",
+      "description": "L-formede hjørnebord med plass til flere skjermer",
       "products": [
-        "tind-x1-250w-fulldempet-karbon-emtb",
-        "jotun-e2-250w-fulldempet-stisykkel",
-        "dovre-h1-250w-hardtail-terrengsykkel",
-        "galdho-r3-250w-all-mountain-emtb",
-        "breheimen-w2-250w-fulldempet-trail-emtb",
-        "rondane-s4-250w-aluminium-fulldemper",
-        "vidda-pro-250w-fulldempet-terrengsykkel",
-        "marka-suv-250w-fulldempet-tur-mtb",
-        "narvik-e5-250w-enduro-fulldemper",
-        "femund-h2-250w-hardtail-terrengsykkel"
+        "nova-l-formet-gamingbord-carbon-led",
+        "blaze-hjornebord-gaming-sort-rod"
       ],
-      "image": "/images/products/ebike-11.jpg"
+      "image": "/images/products/nova-l-formet-gamingbord-carbon-led-1.jpg"
     },
     {
-      "handle": "sammenleggbare",
-      "title": "Sammenleggbare elsykler",
-      "description": "Kompakte elsykler som enkelt tas med på buss, tog og båt",
+      "handle": "hev-senk",
+      "title": "Hev/senk-bord",
+      "description": "Elektriske hev/senk-bord for sittende og stående oppsett",
       "products": [
-        "kompakt-rx-250w-sammenleggbar-fatbike",
-        "folde-s2-250w-lavt-innsteg-sammenleggbar",
-        "aerofold-c1-250w-ultralett-sammenleggbar",
-        "kompakt-w3-250w-sammenleggbar-bysykkel",
-        "lomme-t1-250w-ultra-kompakt-sammenleggbar"
+        "apex-elektrisk-hev-senk-bord-hvit",
+        "command-hev-senk-bord-dobbel-motor-tradlos-lading"
       ],
-      "image": "/images/products/ebike-21.jpg"
+      "image": "/images/products/apex-elektrisk-hev-senk-bord-hvit-1.jpg"
     },
     {
-      "handle": "fatbike",
-      "title": "Fatbike & Cruiser",
-      "description": "Brede dekk for snø, sand og grus – og avslappet cruising",
+      "handle": "skrivebord",
+      "title": "Skrivebord",
+      "description": "Stilrene skrivebord i tre-look for gaming og hjemmekontor",
       "products": [
-        "svalbard-f1-250w-fulldempet-fatbike",
-        "villmark-o1-250w-ekspedisjon-fatbike",
-        "solkyst-f2-250w-cruiser-fatbike",
-        "familietur-u2-250w-fatbike-med-passasjersete",
-        "arktis-f3-250w-fulldempet-terreng-fatbike",
-        "retro-scrambler-s1-250w-fatbike",
-        "chrome-scrambler-s2-250w-fulldemper",
-        "heritage-v1-250w-vintage-cruiser",
-        "neon-street-x1-250w-urban-moto-elsykkel",
-        "nomad-d1-250w-langrekkevidde-scrambler",
-        "sommer-breeze-250w-strandcruiser",
-        "apex-m1-250w-fulldempet-street-fatbike"
+        "stealth-minimalistisk-skrivebord-valnott",
+        "arena-180-skrivebord-med-hylleoverbygg-eik"
       ],
-      "image": "/images/products/ebike-22.jpg"
-    },
-    {
-      "handle": "lastesykler",
-      "title": "Lastesykler",
-      "description": "Elektriske lastesykler for barn, handling og frakt",
-      "products": [
-        "familie-longtail-l1-250w-lastesykkel",
-        "boks-cargo-b1-250w-front-lastesykkel",
-        "byfrakt-c2-250w-kompakt-lastesykkel"
-      ],
-      "image": "/images/products/ebike-33.jpg"
-    },
-    {
-      "handle": "hybrid",
-      "title": "Landevei & Hybrid",
-      "description": "Lette og raske elsykler for lange turer på asfalt og grus",
-      "products": [
-        "aero-karbon-r1-250w-landevei-elsykkel",
-        "grus-g1-250w-karbon-gravel-elsykkel",
-        "langtur-t2-250w-premium-touring-hybrid",
-        "corsa-r2-250w-karbon-aero-landevei",
-        "stigrus-g2-250w-karbon-gravel-elsykkel",
-        "kystvei-t3-250w-lavt-innsteg-touring",
-        "mono-carbon-u1-250w-design-elsykkel",
-        "terra-suv-250w-fulldempet-touring-hybrid",
-        "veloce-r3-250w-endurance-landevei",
-        "titan-classic-250w-touring-pendler"
-      ],
-      "image": "/images/products/ebike-41.jpg"
+      "image": "/images/products/stealth-minimalistisk-skrivebord-valnott-1.jpg"
     }
   ]
 }
