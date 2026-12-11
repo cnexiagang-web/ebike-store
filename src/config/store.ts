@@ -41,7 +41,7 @@ export const STORE_CONFIG = {
     timezone: "CET/CEST (Oslo)",
     shippingRate: 0,
     carrierNote:
-      "Elsykler leveres 85 % ferdigmontert i solid emballasje som stykkgods til fortauskant eller avtalt leveringspunkt med sporingsnummer og forhåndsvarsel fra transportør.",
+      "Alle bord sendes fra vårt lager i Norge og leveres flatpakket i solid emballasje med verktøy og monteringsanvisning. Større bord sendes som stykkgods/hjemlevering med sporingsnummer og forhåndsvarsel fra transportør.",
   },
   returns: {
     returnWindowDays: 30,
