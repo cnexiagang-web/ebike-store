@@ -93,7 +93,7 @@ export default function OpenGraphImage() {
               lineHeight: 1.4,
             }}
           >
-            På lager i Norge · Alle priser inkl. 25 % mva
+            På lager i Norge · Gratis frakt i hele Norge
           </div>
         </div>
 
