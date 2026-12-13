@@ -100,7 +100,7 @@ export default function TermsOfServicePage() {
           <p className="mt-2">
             Kjøper har {STORE_CONFIG.returns.returnWindowDays} dagers åpent kjøp
             og full reklamasjonsrett etter norsk forbrukerkjøpslov (5 år for
-            varer ment å vare vesentlig lenger enn 2 år) samt 2 års garanti. Se
+            varer ment å vare vesentlig lenger enn 2 år). Se
             vår{" "}
             <Link
               href="/return-policy"
@@ -126,7 +126,8 @@ export default function TermsOfServicePage() {
             </a>
             . Partene skal forsøke å løse eventuelle tvister i minnelighet.
             Dersom dette ikke lykkes, kan kjøperen ta kontakt med
-            Forbrukertilsynet for mekling.
+            Forbrukerrådet for mekling. Saker som ikke løses ved mekling kan
+            bringes inn for Forbrukerklageutvalget.
           </p>
         </section>
       </div>
