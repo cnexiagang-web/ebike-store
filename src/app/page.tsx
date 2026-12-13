@@ -129,10 +129,10 @@ export default async function HomePage() {
           },
           {
             "@type": "Question",
-            name: "Hvilken garanti og reklamasjonsrett får jeg?",
+            name: "Hvilken reklamasjonsrett får jeg?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Alle produkter selges som helt nye i originalemballasje med 2 års garanti og full norsk forbrukerreklamasjonsrett (opptil 5 år etter forbrukerkjøpsloven på varer ment å vare vesentlig lenger enn 2 år).",
+              text: "Alle produkter selges som nye i originalemballasje. Som forbruker har du reklamasjonsrett i 2 år, og inntil 5 år for varer som er ment å vare vesentlig lenger, etter forbrukerkjøpsloven.",
             },
           },
         ],
@@ -272,11 +272,11 @@ export default async function HomePage() {
               <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-sf-accent-on-dark" />
               <div>
                 <h2 className="text-sm font-semibold text-white">
-                  På lager i Norge · Norsk garanti
+                  På lager i Norge · Norsk reklamasjonsrett
                 </h2>
                 <p className="mt-1 text-xs text-sf-on-dark-muted">
-                  Sendes fra norsk lager. 2 års garanti og norsk
-                  reklamasjonsrett.
+                  Sendes fra norsk lager. Reklamasjonsrett i inntil
+                  5 år etter forbrukerkjøpsloven.
                 </p>
               </div>
             </div>
