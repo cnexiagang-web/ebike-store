@@ -22,8 +22,8 @@ const FAQ_ITEMS = [
     a: `Du har ${STORE_CONFIG.returns.returnWindowDays} dagers åpent kjøp og 0 kr i returgebyr. Send oss en e-post på ${STORE_CONFIG.supportEmail} med ordrenummeret ditt. Når returen er mottatt og kontrollert, tilbakebetaler vi hele beløpet via ${STORE_CONFIG.returns.refundMethod} innen ${STORE_CONFIG.returns.refundProcessingDays} virkedager.`,
   },
   {
-    q: "Hvilken garanti og reklamasjonsrett får jeg?",
-    a: "Alle produkter selges som helt nye i originalemballasje med 2 års garanti og full norsk forbrukerreklamasjonsrett (opptil 5 år etter forbrukerkjøpsloven på varer ment å vare vesentlig lenger enn 2 år).",
+    q: "Hvilken reklamasjonsrett får jeg?",
+    a: "Alle produkter selges som nye i originalemballasje. Som forbruker har du reklamasjonsrett i 2 år, og inntil 5 år for varer som er ment å vare vesentlig lenger, etter forbrukerkjøpsloven.",
   },
 ];
 
