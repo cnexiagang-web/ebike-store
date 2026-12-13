@@ -54,7 +54,7 @@ export default function PaymentPolicyPage() {
           <p className="mt-2">
             Alle priser oppgis i{" "}
             <strong>norske kroner ({STORE_CONFIG.currency})</strong> og
-            inkluderer {STORE_CONFIG.vatRatePercent} % merverdiavgift (mva).
+            er totalpriser uten ekstra avgifter eller gebyrer.
             Totalbeløpet som vises i kassen er det eksakte beløpet du betaler
             ved levering.
           </p>
@@ -75,8 +75,7 @@ export default function PaymentPolicyPage() {
           </h2>
           <p className="mt-2">
             Du mottar ordrebekreftelse på e-post straks bestillingen er
-            registrert, og kvittering med {STORE_CONFIG.vatRatePercent} % mva.
-            når betalingen er mottatt ved levering.
+            registrert, og kvittering når betalingen er mottatt ved levering.
           </p>
         </section>
 
