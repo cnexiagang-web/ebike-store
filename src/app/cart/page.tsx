@@ -141,7 +141,7 @@ export default function CartPage() {
 
           <dl className="mt-5 space-y-3 text-sm">
             <div className="flex justify-between">
-              <dt className="text-sf-muted">Delsum (inkl. mva)</dt>
+              <dt className="text-sf-muted">Delsum</dt>
               <dd className="font-medium text-sf-ink">
                 {formatPrice(subtotal)}
               </dd>
@@ -159,7 +159,7 @@ export default function CartPage() {
               <dd className="font-medium text-sf-secondary">0 kr</dd>
             </div>
             <div className="flex justify-between border-t border-sf-border pt-3 text-base font-bold text-sf-ink">
-              <dt>Totalt (inkl. 25 % mva)</dt>
+              <dt>Totalt å betale</dt>
               <dd>{formatPrice(total)}</dd>
             </div>
           </dl>
