@@ -258,7 +258,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         ? "Stykkgods / hjemlevering (0 kr i Norge)"
         : "Standard pakke med sporing (0 kr i Norge)",
     ],
-    ["Garanti & reklamasjon", "2 års garanti · Norsk forbrukerkjøpslov"],
+    ["Reklamasjonsrett", "Inntil 5 år etter forbrukerkjøpsloven"],
   ];
 
   const dynamicSpecRows: Array<[string, string]> = Object.entries(
@@ -367,7 +367,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 `${STORE_CONFIG.returns.returnWindowDays} dagers åpent kjøp og enkel retur`,
                 "25 % norsk mva inkludert i prisen",
                 "Helt ny vare i forseglet originalemballasje",
-                "2 års garanti og norsk reklamasjonsrett",
+                "Reklamasjonsrett i inntil 5 år etter forbrukerkjøpsloven",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-sf-secondary" />
