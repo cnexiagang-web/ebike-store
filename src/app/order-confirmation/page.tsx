@@ -228,7 +228,7 @@ function OrderConfirmationContent() {
                 </dd>
               </div>
               <div className="flex justify-between border-t border-sf-border pt-2 text-base font-bold text-sf-ink">
-                <dt>Å betale ved levering (inkl. 25 % mva)</dt>
+                <dt>Å betale ved levering</dt>
                 <dd>{formatPrice(order.total)}</dd>
               </div>
             </dl>
