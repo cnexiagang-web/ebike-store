@@ -335,7 +335,7 @@ function CheckoutContent() {
                   <p className="mt-1 text-sf-muted">
                     Du betaler{" "}
                     <strong className="text-sf-ink">{formatPrice(total)}</strong>{" "}
-                    (inkl. 25 % mva) kontant til sjåføren når bordet
+                    (totalpris) kontant til sjåføren når bordet
                     leveres. Ingen forhåndsbetaling og ingen kortopplysninger på
                     nett.
                   </p>
@@ -447,7 +447,7 @@ function CheckoutContent() {
 
             <dl className="mt-4 space-y-2.5 border-t border-sf-border pt-4 text-sm">
               <div className="flex justify-between">
-                <dt className="text-sf-muted">Delsum (inkl. mva)</dt>
+                <dt className="text-sf-muted">Delsum</dt>
                 <dd className="font-medium text-sf-ink">
                   {formatPrice(subtotal)}
                 </dd>
@@ -471,7 +471,7 @@ function CheckoutContent() {
             </dl>
 
             <p className="mt-4 text-xs text-sf-muted">
-              Inkluderer {STORE_CONFIG.vatRatePercent} % norsk mva.
+              Totalpris – ingen ekstra avgifter eller gebyrer.
             </p>
           </div>
 
@@ -508,7 +508,7 @@ function CheckoutContent() {
                 <Check className="mt-0.5 h-4 w-4 shrink-0 text-sf-secondary" />
                 <span>
                   <strong className="font-semibold text-sf-ink">
-                    Kvittering med {STORE_CONFIG.vatRatePercent} % mva.
+                    Kvittering
                   </strong>{" "}
                   ved levering
                 </span>
