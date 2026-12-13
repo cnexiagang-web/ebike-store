@@ -91,6 +91,9 @@ ${priceXml}
       )}</g:google_product_category>
       <g:product_type>${escapeXml(product.productType)}</g:product_type>
       <g:shipping_weight>${product.weightKg} kg</g:shipping_weight>
+      <g:ships_from_country>${escapeXml(
+        STORE_CONFIG.businessAddress.countryCode
+      )}</g:ships_from_country>
       <g:shipping>
         <g:country>${escapeXml(
           STORE_CONFIG.businessAddress.countryCode
