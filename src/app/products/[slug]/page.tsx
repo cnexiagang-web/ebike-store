@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -311,15 +310,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
       </nav>
 
       {/* Main interactive gallery + variant selector + purchase column */}
-      <Suspense
-        fallback={
-          <div className="rounded-2xl border border-sf-border bg-sf-surface p-10 text-center text-sm text-sf-muted">
-            Laster produkt…
-          </div>
-        }
-      >
-        <ProductInteractiveView product={product} />
-      </Suspense>
+      <ProductInteractiveView product={product} />
 
       {/* Product description + Technical Specs */}
       <div className="mt-16 grid grid-cols-1 gap-10 border-t border-sf-border pt-12 lg:grid-cols-3">
