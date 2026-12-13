@@ -35,8 +35,8 @@ export default function AboutPage() {
           Vårt mål er å gjøre det enkelt og trygt å kjøpe gamingbord på nett i
           Norge. Alle bord er på lager i Norge, selges som nye i
           originalemballasje og leveres flatpakket med verktøy og
-          monteringsanvisning, med 2 års garanti og full norsk
-          reklamasjonsrett.
+          monteringsanvisning. Som forbruker har du full reklamasjonsrett
+          etter forbrukerkjøpsloven (inntil 5 år).
         </p>
         <p>
           For å gi kundene våre en enkel og trygg handleopplevelse tilbyr vi{" "}
