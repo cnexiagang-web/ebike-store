@@ -56,7 +56,7 @@ export function HomepageCatalogSection({
             Utforsk hele utvalget
           </h2>
           <p className="mt-2 text-sm text-sf-muted">
-            Alle priser inkluderer 25 % mva og gratis levering til din adresse i
+            Alle priser er totalpriser med gratis levering til din adresse i
             Norge.
           </p>
         </div>

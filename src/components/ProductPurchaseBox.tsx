@@ -369,7 +369,7 @@ export function ProductInteractiveView({
 
         {/* VAT, free shipping & SKU line */}
         <p className="text-xs text-sf-muted">
-          Inkl. {STORE_CONFIG.vatRatePercent} % mva.,{" "}
+          Totalpris uten ekstra avgifter,{" "}
           <Link
             href="/shipping-policy"
             className="font-medium text-sf-ink underline underline-offset-2 hover:text-sf-accent-text"
@@ -517,7 +517,7 @@ export function ProductInteractiveView({
               <Check className="mt-0.5 h-4 w-4 shrink-0 text-sf-secondary" />
               <span>
                 <strong className="font-semibold text-sf-ink">
-                  Kvittering med {STORE_CONFIG.vatRatePercent} % mva.
+                  Kvittering
                 </strong>{" "}
                 sendes på e-post
               </span>

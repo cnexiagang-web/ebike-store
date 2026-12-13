@@ -22,8 +22,8 @@ export function Footer() {
             </Link>
             <p className="text-sm leading-relaxed text-sf-on-dark-muted">
               Norsk nettbutikk for gamingbord, hjørnebord, elektriske
-              hev/senk-bord og skrivebord – på lager i Norge. Alle priser
-              inkluderer 25 % mva og gratis levering i hele Norge.
+              hev/senk-bord og skrivebord – på lager i Norge. Alle priser er
+              totalpriser med gratis levering i hele Norge.
             </p>
             <div className="inline-flex items-center gap-2 rounded-md border border-white/15 bg-sf-primary-hover px-3 py-2 text-xs text-sf-accent-on-dark">
               <Banknote className="h-4 w-4 shrink-0" />

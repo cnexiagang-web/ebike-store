@@ -28,7 +28,7 @@ export function ComparisonTable({ products }: ComparisonTableProps) {
               <th className="px-5 py-3.5">Kategori</th>
               <th className="px-5 py-3.5">Levering</th>
               <th className="px-5 py-3.5">Førpris</th>
-              <th className="px-5 py-3.5">Pris (inkl. mva)</th>
+              <th className="px-5 py-3.5">Pris</th>
               <th className="px-5 py-3.5 text-right">Handling</th>
             </tr>
           </thead>
