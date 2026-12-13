@@ -20,8 +20,9 @@ export const STORE_CONFIG = {
   language: "nb",
   locale: "nb-NO",
   currency: "NOK",
-  vatIncluded: true,
-  vatRatePercent: 25,
+  // Not registered in Merverdiavgiftsregisteret: no MVA is charged or shown.
+  vatIncluded: false,
+  vatRatePercent: 0,
   payment: {
     providerName: "Betaling ved levering",
     methodLabel: "Kontant ved levering (oppkrav)",

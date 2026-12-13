@@ -143,7 +143,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
           <div className="border-t border-sf-border bg-sf-surface-alt px-6 py-5">
             <div className="space-y-2 text-sm">
               <div className="flex justify-between text-sf-muted">
-                <span>Delsum (inkl. mva)</span>
+                <span>Delsum</span>
                 <span className="font-medium text-sf-ink">
                   {formatPrice(subtotal)}
                 </span>
@@ -155,7 +155,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                 </span>
               </div>
               <div className="flex justify-between border-t border-sf-border pt-2 text-base font-bold text-sf-ink">
-                <span>Totalt (inkl. mva)</span>
+                <span>Totalt å betale</span>
                 <span>{formatPrice(total)}</span>
               </div>
             </div>

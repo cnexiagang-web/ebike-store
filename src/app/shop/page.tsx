@@ -47,7 +47,7 @@ export async function generateMetadata({
   if (catMeta) {
     const count = products.filter((p) => p.category === catMeta.id).length;
     const title = `${catMeta.label} (${count}) – Gratis frakt i Norge`;
-    const description = `${catMeta.subtitle}. Kjøp ${catMeta.label.toLowerCase()} hos ${STORE_CONFIG.brandName} med gratis levering i Norge, 25 % mva og ${STORE_CONFIG.returns.returnWindowDays} dagers åpent kjøp.`;
+    const description = `${catMeta.subtitle}. Kjøp ${catMeta.label.toLowerCase()} hos ${STORE_CONFIG.brandName} med gratis levering i Norge og ${STORE_CONFIG.returns.returnWindowDays} dagers åpent kjøp.`;
     const canonical = `/shop?category=${encodeURIComponent(catMeta.id)}`;
     return {
       title,
@@ -230,7 +230,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
             : matchedBrand
             ? `Originale produkter fra ${matchedBrand}. `
             : `Gamingbord, hjørnebord, hev/senk-bord og skrivebord – på lager i Norge. `}
-          Prisene inkluderer 25 % mva, gratis frakt i hele Norge og
+          Prisene er totalpriser med gratis frakt i hele Norge og
           betaling kontant ved levering (0 kr i gebyr).
         </p>
       </div>

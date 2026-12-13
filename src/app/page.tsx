@@ -217,7 +217,6 @@ export default async function HomePage() {
                 </span>
               </div>
             </div>
-
             {/* Automatic Hero Product Showcase */}
             <div className="lg:col-span-6">
               <HeroProductShowcase
@@ -388,7 +387,7 @@ export default async function HomePage() {
             </h2>
             <p className="mt-2 text-sm text-sf-muted">
               Hos {STORE_CONFIG.brandName} handler du trygt med betaling ved
-              levering, tydelige priser inkl. 25 % mva og gratis frakt.
+              levering, tydelige totalpriser og gratis frakt.
             </p>
           </div>
 
@@ -396,7 +395,7 @@ export default async function HomePage() {
             {[
               {
                 step: "1. Velg produkter",
-                desc: `Utforsk våre ${CATEGORIES.length} kategorier med gamingbord, hjørnebord, hev/senk-bord og skrivebord, legg bordet i handlekurven og gå videre til kassen. Alle priser inkluderer 25 % mva og gratis frakt.`,
+                desc: `Utforsk våre ${CATEGORIES.length} kategorier med gamingbord, hjørnebord, hev/senk-bord og skrivebord, legg bordet i handlekurven og gå videre til kassen. Alle priser er totalpriser med gratis frakt.`,
               },
               {
                 step: "2. Bekreft bestillingen – ingen forhåndsbetaling",

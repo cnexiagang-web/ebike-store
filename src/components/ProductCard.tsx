@@ -116,7 +116,7 @@ export function ProductCard({ product }: ProductCardProps) {
                 </p>
               )}
             </div>
-            <span className="text-xs text-sf-muted">Inkl. 25 % mva</span>
+            <span className="text-xs text-sf-muted">Totalpris</span>
           </div>
           <p className="mt-1 text-xs text-sf-muted">
             Gratis frakt · {STORE_CONFIG.payment.shortLabel}

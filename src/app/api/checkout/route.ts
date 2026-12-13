@@ -201,7 +201,7 @@ export async function POST(request: Request) {
           to: customer.email,
           replyTo: STORE_CONFIG.supportEmail,
           subject: `Ordrebekreftelse #${number} – ${STORE_CONFIG.brandName}`,
-          text: `Hei ${customer.name},\n\nTakk for bestillingen hos ${STORE_CONFIG.brandName}!\n\n${lines}\nFrakt: Gratis\nÅ betale ved levering: ${total} (inkl. 25 % mva)\n\nBetaling: kontant ved levering. Ha beløpet klart når sjåføren kommer.\n\nLeveringsadresse:\n${addr}\n\nSpørsmål? Svar på denne e-posten eller skriv til ${STORE_CONFIG.supportEmail}.`,
+          text: `Hei ${customer.name},\n\nTakk for bestillingen hos ${STORE_CONFIG.brandName}!\n\n${lines}\nFrakt: Gratis\nÅ betale ved levering: ${total} (totalpris, ingen ekstra avgifter)\n\nBetaling: kontant ved levering. Ha beløpet klart når sjåføren kommer.\n\nLeveringsadresse:\n${addr}\n\nSpørsmål? Svar på denne e-posten eller skriv til ${STORE_CONFIG.supportEmail}.`,
         }),
         resend.emails.send({
           from,

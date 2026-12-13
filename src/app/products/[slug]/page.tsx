@@ -40,7 +40,7 @@ export async function generateMetadata({
     : `${product.title} – ${product.brand}`;
 
   const rawDesc = (product.shortTagline || product.description).trim();
-  const suffix = ` ${formatPrice(product.price)} inkl. mva · Gratis frakt i Norge · ${STORE_CONFIG.returns.returnWindowDays} dagers åpent kjøp.`;
+  const suffix = ` ${formatPrice(product.price)} · Gratis frakt i Norge · ${STORE_CONFIG.returns.returnWindowDays} dagers åpent kjøp.`;
   const combined = `${rawDesc}${rawDesc.endsWith(".") ? "" : "."}${suffix}`;
   const description =
     combined.length <= 165 ? combined : rawDesc.slice(0, 160);
@@ -356,7 +356,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 "Gratis frakt i hele Fastlands-Norge (0 kr)",
                 "Betal kontant ved levering – ingen forhåndsbetaling (0 kr gebyr)",
                 `${STORE_CONFIG.returns.returnWindowDays} dagers åpent kjøp og enkel retur`,
-                "25 % norsk mva inkludert i prisen",
+                "Totalpris – ingen ekstra avgifter",
                 "Helt ny vare i forseglet originalemballasje",
                 "Reklamasjonsrett i inntil 5 år etter forbrukerkjøpsloven",
               ].map((item) => (
