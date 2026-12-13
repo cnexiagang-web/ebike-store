@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import {
   Check,
   ChevronLeft,
@@ -40,17 +40,15 @@ export function ProductInteractiveView({
   product,
 }: ProductInteractiveViewProps) {
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const variantParam = searchParams.get("variant");
 
-  const initialVariantIdx = variantParam
-    ? Math.max(
-        0,
-        product.variants.findIndex(
-          (v) => v.sku.toLowerCase() === variantParam.toLowerCase()
-        )
-      )
-    : 0;
+  // Read ?variant= on the client only (avoids useSearchParams, so the price,
+  // gallery and buy box are fully server-rendered for shoppers and crawlers).
+  const [variantParam, setVariantParam] = useState<string | null>(null);
+  useEffect(() => {
+    setVariantParam(new URLSearchParams(window.location.search).get("variant"));
+  }, []);
+
+  const initialVariantIdx = 0;
 
   const [selectedIdx, setSelectedIdx] = useState(initialVariantIdx);
   const activeVariant = product.variants[selectedIdx] ?? product.variants[0];
@@ -561,4 +559,4 @@ export function ProductInteractiveView({
       </div>
     </div>
   );
-              }
+}
