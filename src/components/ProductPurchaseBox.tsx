@@ -528,7 +528,7 @@ export function ProductInteractiveView({
               <Check className="mt-0.5 h-4 w-4 shrink-0 text-sf-secondary" />
               <span>
                 <strong className="font-semibold text-sf-ink">
-                  2 års garanti og reklamasjonsrett
+                  Reklamasjonsrett i inntil 5 år
                 </strong>{" "}
                 etter norsk forbrukerkjøpslov
               </span>
@@ -561,4 +561,4 @@ export function ProductInteractiveView({
       </div>
     </div>
   );
-}
+              }

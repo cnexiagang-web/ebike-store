@@ -136,7 +136,6 @@ export function ShopCatalog({
                 <option value="featured">Anbefalt</option>
                 <option value="price-asc">Pris: lav til høy</option>
                 <option value="price-desc">Pris: høy til lav</option>
-                <option value="discount-desc">Størst rabatt</option>
                 <option value="title-asc">Navn: A–Å</option>
               </select>
             </div>

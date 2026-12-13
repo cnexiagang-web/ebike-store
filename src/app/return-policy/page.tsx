@@ -54,8 +54,7 @@ export default function ReturnPolicyPage() {
             <li>
               <strong>Defekt eller transportskadet vare:</strong> Dersom varen
               har produksjonsfeil eller skade ved levering, har du full
-              reklamasjonsrett etter forbrukerkjøpsloven (opptil 5 år) og 2 års
-              garanti.
+              reklamasjonsrett etter forbrukerkjøpsloven (inntil 5 år).
             </li>
           </ul>
         </section>
@@ -117,7 +116,43 @@ export default function ReturnPolicyPage() {
 
         <section>
           <h2 className="text-lg font-semibold text-sf-ink">
-            5. Tilbakebetaling (refusjon)
+            5. Angrerettskjema
+          </h2>
+          <p className="mt-2">
+            Du kan benytte angreretten ved å sende oss en tydelig melding på
+            e-post, eller ved å kopiere og fylle ut skjemaet under og sende det
+            til{" "}
+            <a
+              href={`mailto:${STORE_CONFIG.supportEmail}`}
+              className="font-medium text-sf-accent-text underline hover:text-sf-accent-hover"
+            >
+              {STORE_CONFIG.supportEmail}
+            </a>
+            .
+          </p>
+          <div className="mt-3 rounded-xl border border-sf-border bg-sf-surface-alt p-4 text-sm">
+            <p>
+              Til: {STORE_CONFIG.legalBusinessName},{" "}
+              {STORE_CONFIG.businessAddress.formatted},{" "}
+              {STORE_CONFIG.supportEmail}
+            </p>
+            <p className="mt-2">
+              Jeg/vi meddeler herved at jeg/vi ønsker å gå fra min/vår avtale
+              om kjøp av følgende varer:
+            </p>
+            <ul className="mt-2 list-disc space-y-1 pl-5">
+              <li>Ordrenummer og varenavn:</li>
+              <li>Bestilt den / mottatt den:</li>
+              <li>Forbrukerens navn og adresse:</li>
+              <li>Kontonummer for tilbakebetaling:</li>
+              <li>Dato og underskrift (kun ved innsending på papir):</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 className="text-lg font-semibold text-sf-ink">
+            6. Tilbakebetaling (refusjon)
           </h2>
           <p className="mt-2">
             Refusjon skjer via{" "}
@@ -130,4 +165,4 @@ export default function ReturnPolicyPage() {
       </div>
     </div>
   );
-}
+      }
